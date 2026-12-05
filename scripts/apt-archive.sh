@@ -2,6 +2,23 @@
 # Distributions Debian qui ne sont plus maintenues : leurs paquets (sécurité comprise) sont sur
 # archive.debian.org. À sourcer avant le premier « apt-get update » dans un conteneur debian:<dist>.
 #   . scripts/apt-archive.sh <distribution>
+# Définit aussi apt_update_retry : apt-get update réessayé (pannes DNS passagères des runners).
+
+apt_update_retry() {
+  local i
+  for i in 1 2 3 4 5; do
+    if apt-get update -q > /tmp/apt-update.log 2>&1 && ! grep -qE '^(Err|W: Failed|E: )' /tmp/apt-update.log; then
+      cat /tmp/apt-update.log
+      return 0
+    fi
+    echo "apt-get update : échec passager, nouvel essai dans 15 s ($i/5)"
+    grep -E '^(Err|W: Failed|E: )' /tmp/apt-update.log | head -3
+    sleep 15
+  done
+  cat /tmp/apt-update.log
+  return 1
+}
+
 case ${1:?distribution} in
   jessie|stretch|buster|bullseye)
     rm -f /etc/apt/sources.list.d/debian.sources

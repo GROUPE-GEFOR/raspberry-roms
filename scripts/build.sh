@@ -47,7 +47,7 @@ done
 log "Préparation d'APT"
 export DEBIAN_FRONTEND=noninteractive
 . "$ROOT/scripts/apt-archive.sh" "$DIST"
-apt-get update -q
+apt_update_retry
 apt-get install -y -q --no-install-recommends \
   build-essential devscripts quilt curl ca-certificates gpg gpgv jq xz-utils bzip2 python3 dpkg-dev
 ARCH=$(dpkg --print-architecture)

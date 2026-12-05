@@ -47,14 +47,18 @@ SHADOW=$(command -v freerdp-shadow-cli || command -v freerdp-shadow-cli3) || fai
 # Un serveur neuf pour chaque session, sur un port neuf : une session terminée par timeout n'est pas
 # toujours libérée, et le port précédent peut rester occupé quelques instants
 shadow_start() {
-  pkill -f freerdp-shadow-cli 2> /dev/null || true
-  PORT=$((PORT + 1))
-  DISPLAY=:1 "$SHADOW" /bind-address:127.0.0.1 /port:$PORT -auth > /tmp/shadow.log 2>&1 &
-  for i in $(seq 1 30); do
-    (exec 3<> /dev/tcp/127.0.0.1/$PORT) 2> /dev/null && return 0
+  local essai
+  for essai in 1 2 3; do
+    pkill -f freerdp-shadow-cli 2> /dev/null || true
     sleep 1
+    PORT=$((PORT + 1))
+    DISPLAY=:1 "$SHADOW" /bind-address:127.0.0.1 /port:$PORT -auth > /tmp/shadow.log 2>&1 &
+    for i in $(seq 1 30); do
+      (exec 3<> /dev/tcp/127.0.0.1/$PORT) 2> /dev/null && return 0
+      sleep 1
+    done
+    echo "serveur freerdp-shadow-cli absent sur le port $PORT (essai $essai) :"; tail -5 /tmp/shadow.log
   done
-  cat /tmp/shadow.log
   fail "le serveur freerdp-shadow-cli ne répond pas"
 }
 shadow_start
