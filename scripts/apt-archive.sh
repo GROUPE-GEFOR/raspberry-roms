@@ -7,6 +7,17 @@
 # Téléchargements des paquets réessayés (coupures passagères d'archive.debian.org, surtout sous QEMU)
 echo 'Acquire::Retries "5";' > /etc/apt/apt.conf.d/80retries
 
+# armhf sous QEMU, Debian 10 et plus ancien : les liens par empreinte de /etc/ssl/certs ne sont pas
+# créés (lecture du répertoire en 32 bits sur le système de fichiers du runner), curl ne trouve
+# alors aucune autorité : il utilise directement le fichier des autorités (même contenu)
+case ${1:-} in
+  stretch|buster)
+    if [ "$(dpkg --print-architecture)" = armhf ]; then
+      export CURL_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+    fi
+    ;;
+esac
+
 apt_update_retry() {
   local i
   for i in 1 2 3 4 5; do
