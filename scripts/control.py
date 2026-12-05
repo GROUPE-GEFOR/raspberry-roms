@@ -5,6 +5,8 @@
   control.py relation <paquet|source> <champ> <valeur>
                                                 ajoute <valeur> au champ (Depends, Breaks,
                                                 Build-Depends…), créé s'il n'existe pas
+
+Compatible Python 3.4 (Debian 8) : pas de f-string.
 """
 import sys
 
@@ -46,7 +48,7 @@ def find(stanzas, pkg):
     for i, s in enumerate(stanzas):
         if name_of(s) == pkg:
             return i
-    sys.exit(f"control.py : paquet {pkg} absent de debian/control")
+    sys.exit("control.py : paquet {} absent de debian/control".format(pkg))
 
 
 def drop(pkg):
@@ -64,15 +66,15 @@ def relation(pkg, field, value):
             start = i
             break
     if start is None:
-        s.insert(1, f"{field}: {value}")
+        s.insert(1, "{}: {}".format(field, value))
     else:
         end = start + 1
         while end < len(s) and (s[end][0].isspace() or s[end].startswith("#")):
             end += 1
         parts = [s[start].split(":", 1)[1]] + [l for l in s[start + 1:end] if not l.startswith("#")]
         old = " ".join(p.strip() for p in parts).strip().rstrip(",").strip()
-        new = f"{old}, {value}" if old else value
-        s[start:end] = [f"{s[start].split(':', 1)[0]}: {new}"]
+        new = "{}, {}".format(old, value) if old else value
+        s[start:end] = ["{}: {}".format(s[start].split(':', 1)[0], new)]
     write_stanzas(stanzas)
 
 
@@ -94,12 +96,12 @@ def unrelation(pkg, name):
             kept = [x for x in items if x.split()[0] != name]
             found = found or len(kept) != len(items)
             if kept:
-                out.append(f"{field}: {', '.join(kept)}")
+                out.append("{}: {}".format(field, ', '.join(kept)))
         else:
             out.extend(s[i:end])
         i = end
     if not found:
-        sys.exit(f"control.py : pas de dépendance sur {name} dans {pkg}")
+        sys.exit("control.py : pas de dépendance sur {} dans {}".format(name, pkg))
     stanzas[find(stanzas, pkg)] = out
     write_stanzas(stanzas)
 
