@@ -11,6 +11,14 @@ freerdp_floatbar_off
 sed_once client/X11/xf_client.c \
   's/^([[:space:]]*!freerdp_settings_get_bool\(settings, FreeRDP_SmartcardLogon\))\)$/\1 \&\& 0)/'
 
+# CMake < 3.15 (Debian 10 : 3.13) : FreeRDP 3 utilise list(PREPEND), CMake des backports
+cm=$(apt-cache policy cmake | awk '/Candidate:/ {print $2}')
+if dpkg --compare-versions "$cm" lt 3.15; then
+  echo "::notice::freerdp3 : CMake $cm sur $DIST (3.15 demandé), CMake des backports"
+  apt-get install -y -q --no-install-recommends -t "$DIST-backports" cmake \
+    || die "freerdp3 : CMake >= 3.15 introuvable pour $DIST"
+fi
+
 # Dépendances du packaging unstable absentes des distributions plus anciennes
 drop_builddep_if_missing libsso-mib-dev -DWITH_SSO_MIB=OFF
 # SDL3 (Debian 13 et suivants) : sans lui, pas de client sdl-freerdp (xfreerdp reste le client utilisé)
