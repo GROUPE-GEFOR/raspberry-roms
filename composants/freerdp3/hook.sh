@@ -36,7 +36,7 @@ rules_target execute_before_dh_link \
 
 # Les paquets de transition freerdp3-* ne fournissent plus les liens des programmes
 # clients présents (freerdp-sdl retiré sans SDL3)
-CLIENTS=$(for p in x11 wayland sdl; do grep -qx "Package: freerdp-$p" debian/control && echo "$p"; done)
+CLIENTS=$(for p in x11 wayland sdl; do if grep -qx "Package: freerdp-$p" debian/control; then echo "$p"; fi; done)
 for p in $CLIENTS; do
   [ -f "debian/freerdp3-$p.links" ] && sed -i '/^usr\/bin\//d' "debian/freerdp3-$p.links"
   # xfreerdp3 (etc.) appartenait à freerdp3-x11 dans Debian 13
