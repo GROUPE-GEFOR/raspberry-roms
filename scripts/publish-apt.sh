@@ -24,14 +24,29 @@ REPREPRO=(reprepro --basedir "$SITE/.reprepro" --outdir "$SITE")
 mkdir -p "$SITE/.reprepro/conf"
 sed "s/@KEYID@/$KEYID/" "$ROOT/apt/distributions" > "$SITE/.reprepro/conf/distributions"
 
+ALL_SEEN=()
 for dir in "$DL"/debs-*; do
   name=${dir##*/debs-}
   dist=${name%-*}
   arch=${name##*-}
   grep -q "^Codename: $dist\$" "$ROOT/apt/distributions" \
     || { echo "::error::distribution $dist absente de apt/distributions" >&2; exit 1; }
-  mapfile -t debs < <(ls "$dir"/*.deb | grep -v -- '-dbgsym_')
+  # Paquets « all » : compilés sur chaque architecture, à l'octet près différents. Un seul
+  # exemplaire par version : celui déjà dans le dépôt, sinon le premier rencontré.
+  debs=()
+  for deb in "$dir"/*.deb; do
+    f=${deb##*/}
+    case $f in *-dbgsym_*) continue ;; esac
+    if [[ $f == *_all.deb ]]; then
+      if [ -n "$(find "$SITE/pool" -name "$f" -print -quit 2> /dev/null)" ] || printf '%s\n' "${ALL_SEEN[@]:-}" | grep -qxF "$dist/$f"; then
+        continue
+      fi
+      ALL_SEEN+=("$dist/$f")
+    fi
+    debs+=("$deb")
+  done
   echo "--- $dist / $arch : ${#debs[@]} paquets"
+  [ ${#debs[@]} -gt 0 ] || continue
   "${REPREPRO[@]}" -C main includedeb "$dist" "${debs[@]}"
 done
 # Composant retiré de targets.conf pour une distribution (ex. freerdp2 sur trixie) : ses paquets

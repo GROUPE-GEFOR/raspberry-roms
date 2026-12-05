@@ -24,9 +24,14 @@ on:
         description: "Publier : Release GitHub + dépôt APT"
         type: boolean
         default: true
+      reprise:
+        description: "Publier les paquets d'un run précédent (son numéro), sans recompiler (optionnel)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   prepare:
@@ -64,6 +69,7 @@ jobs:
           echo "matrix={\"include\":[$(IFS=,; echo "${items[*]}")]}" >> "$GITHUB_OUTPUT"
 
   build:
+    if: inputs.reprise == ''
     needs: prepare
     strategy:
       fail-fast: false
@@ -95,6 +101,7 @@ jobs:
           retention-days: 30
 
   test:
+    if: inputs.reprise == ''
     needs: [prepare, build]
     strategy:
       fail-fast: false
@@ -121,7 +128,10 @@ jobs:
             bash scripts/smoke-test.sh "$DIST"
 
   publish:
-    if: inputs.publish
+    # reprise : paquets d'un run précédent déjà compilés et testés
+    if: >-
+      !cancelled() && inputs.publish &&
+      (needs.test.result == 'success' || (inputs.reprise != '' && needs.test.result == 'skipped'))
     needs: test
     runs-on: ubuntu-latest
     container: debian:trixie
@@ -150,6 +160,8 @@ jobs:
         with:
           pattern: debs-*
           path: dl
+          run-id: ${{ inputs.reprise || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Un dossier par cible
         run: |
           # un seul artefact : download-artifact l'extrait directement dans dl/
