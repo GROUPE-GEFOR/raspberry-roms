@@ -34,7 +34,7 @@ log() { echo; echo "===== $* ====="; }
 die() { echo "::error::$*" >&2; exit 1; }
 
 # --- composants demandés, dans l'ordre de targets.conf (ordre de compilation)
-mapfile -t ALL < <(awk -v d="$DIST" '!/^[[:space:]]*#/ && NF && $2 == d {print $1}' "$ROOT/targets.conf")
+mapfile -t ALL < <(awk -v d="$DIST" '!/^[ 	]*#/ && NF && $2 == d {print $1}' "$ROOT/targets.conf")
 [ ${#ALL[@]} -gt 0 ] || die "aucun composant pour $DIST dans targets.conf"
 for w in "$@"; do
   printf '%s\n' "${ALL[@]}" | grep -qxF "$w" || die "composant $w absent de targets.conf pour $DIST"
@@ -184,7 +184,7 @@ rules_execute_to_override() {
 
 build_component() {
   local c=$1 donor upstream
-  read -r _ _ donor upstream < <(awk -v c="$c" -v d="$DIST" '!/^[[:space:]]*#/ && $1 == c && $2 == d' "$ROOT/targets.conf")
+  read -r _ _ donor upstream < <(awk -v c="$c" -v d="$DIST" '!/^[ 	]*#/ && $1 == c && $2 == d' "$ROOT/targets.conf")
   [ -f "$ROOT/composants/$c/conf" ] || die "composants/$c/conf absent"
   local SRC="" URL="" URL2="" SIG="" SUM="" ARCHES=""
   # shellcheck source=/dev/null

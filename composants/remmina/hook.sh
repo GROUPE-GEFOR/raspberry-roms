@@ -16,7 +16,7 @@ candidate() { apt-cache policy "$1" 2> /dev/null | awk '/Candidate:/ && $2 != "(
 drop_builddep_if_missing libsso-mib-dev
 
 # Pas de FreeRDP 3 sur la distribution (Debian 8 et 9) : Remmina lié à FreeRDP 2
-if ! awk -v d="$DIST" '!/^[[:space:]]*#/ && $1 == "freerdp3" && $2 == d' "$ROOT/targets.conf" | grep -q .; then
+if ! awk -v d="$DIST" '!/^[ 	]*#/ && $1 == "freerdp3" && $2 == d' "$ROOT/targets.conf" | grep -q .; then
   echo "::notice::remmina : pas de FreeRDP 3 sur $DIST, Remmina lié à FreeRDP 2"
   del_relation source freerdp3-dev
   add_relation source Build-Depends "freerdp2-dev"

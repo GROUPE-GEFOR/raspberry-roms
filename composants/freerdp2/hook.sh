@@ -31,7 +31,7 @@ tar -xzf "$W/usbrdr.tgz" -C channels --strip-components=4 --wildcards '*/rdp/Fre
 echo 'usr/lib/*/freerdp2/libusbrdr-client.a' >> debian/not-installed
 echo "freerdp2 : canal usbrdr ajouté (USB Redirector, $(sed -n 's/.*Copyright \(.*\)/\1/p' channels/usbrdr/client/usbrdr_main.c | head -1))"
 
-if awk -v d="$DIST" '!/^[[:space:]]*#/ && $1 == "freerdp3" && $2 == d' "$ROOT/targets.conf" | grep -q .; then
+if awk -v d="$DIST" '!/^[ 	]*#/ && $1 == "freerdp3" && $2 == d' "$ROOT/targets.conf" | grep -q .; then
   drop_package winpr-utils
   drop_package freerdp2-shadow-x11
   del_relation freerdp2-dev winpr-utils
