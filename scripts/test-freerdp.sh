@@ -122,8 +122,11 @@ session() {   # $1 = client, $2 = libellé, reste = arguments audio
   done
   shadow_start
   echo "--- $client ($label) : ${args[*]} $* /v:127.0.0.1:$PORT /cert:ignore"
+  # FreeRDP 2 n'applique pas les filtres de journal avec joker : tout le journal en DEBUG
+  local logs=("${LOGS[@]}")
+  if [ "$client" = xfreerdp2 ]; then logs=(/log-level:DEBUG); fi
   set +e
-  DISPLAY=:2 timeout $DUREE "$client" "${args[@]}" "$@" /v:127.0.0.1:$PORT /cert:ignore "${LOGS[@]}" > "$log" 2>&1
+  DISPLAY=:2 timeout $DUREE "$client" "${args[@]}" "$@" /v:127.0.0.1:$PORT /cert:ignore "${logs[@]}" > "$log" 2>&1
   rc=$?
   set -e
   local why=""
