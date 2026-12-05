@@ -32,8 +32,11 @@ fi
 # passe par OpenH264, les codecs audio FFmpeg (AAC, MP3…) restent
 sws=$(apt-cache policy libswscale-dev | awk '/Candidate:/ {print $2}')
 if [ -n "$sws" ] && dpkg --compare-versions "$sws" lt 7:6.4; then
-  echo "::notice::libswscale $sws sur $DIST : H.264 par OpenH264 seul, codecs audio FFmpeg gardés"
-  printf '\n# raspberry-roms : FFmpeg trop ancien pour le H.264 sur %s\nDEB_CMAKE_EXTRA_FLAGS += -DWITH_FFMPEG=OFF -DWITH_VIDEO_FFMPEG=OFF -DWITH_SWSCALE=OFF -DWITH_DSP_FFMPEG=ON\n' "$DIST" >> debian/rules
+  # sws_scale_frame n'existe pas : sws_scale à la place (chemin du décodage matériel seulement,
+  # indisponible avec ce FFmpeg ; FFmpeg reste utilisé pour l'audio et le H.264 logiciel)
+  echo "::notice::libswscale $sws sur $DIST : sws_scale à la place de sws_scale_frame"
+  sed_once libfreerdp/codec/h264_ffmpeg.c \
+    's|^#error "Need SWScale >= 6.4.100"$|status = sws_scale(sys->swsctx, (const uint8_t* const*)target->data, target->linesize, 0, target->height, sys->videoFrame->data, sys->videoFrame->linesize);|'
 fi
 # json-c < 0.16 (Debian 11) : cJSON à la place
 jsonc=$(apt-cache policy libjson-c-dev | awk '/Candidate:/ {print $2}')
