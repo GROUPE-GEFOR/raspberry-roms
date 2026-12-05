@@ -44,10 +44,11 @@ if command -v pcscd > /dev/null && [ ! -S /run/pcscd/pcscd.comm ]; then
 fi
 
 SHADOW=$(command -v freerdp-shadow-cli || command -v freerdp-shadow-cli3) || fail "freerdp-shadow-cli introuvable"
-# Un serveur neuf pour chaque session : une session terminée par timeout n'est pas toujours libérée
+# Un serveur neuf pour chaque session, sur un port neuf : une session terminée par timeout n'est pas
+# toujours libérée, et le port précédent peut rester occupé quelques instants
 shadow_start() {
   pkill -f freerdp-shadow-cli 2> /dev/null || true
-  sleep 1
+  PORT=$((PORT + 1))
   DISPLAY=:1 "$SHADOW" /bind-address:127.0.0.1 /port:$PORT -auth > /tmp/shadow.log 2>&1 &
   for i in $(seq 1 30); do
     (exec 3<> /dev/tcp/127.0.0.1/$PORT) 2> /dev/null && return 0
@@ -69,8 +70,8 @@ LOGS=(/log-level:INFO "/log-filters:com.freerdp.channels.rdpsnd*:DEBUG,com.freer
 session() {   # $1 = client, $2 = libellé, reste = arguments audio
   local client=$1 label=$2 log="/tmp/test-$1-$2.log" rc
   shift 2
-  echo "--- $client ($label) : ${BASE[*]} $* /v:127.0.0.1:$PORT /cert:ignore"
   shadow_start
+  echo "--- $client ($label) : ${BASE[*]} $* /v:127.0.0.1:$PORT /cert:ignore"
   set +e
   DISPLAY=:2 timeout $DUREE "$client" "${BASE[@]}" "$@" /v:127.0.0.1:$PORT /cert:ignore "${LOGS[@]}" > "$log" 2>&1
   rc=$?
