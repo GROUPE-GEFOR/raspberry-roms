@@ -108,7 +108,10 @@ fi
 
 if has pcscd; then
   pcscd --version | head -1
-  ! grep -q -- '--auto-exit' /usr/lib/systemd/system/pcscd.service || fail "pcscd.service garde --auto-exit"
+  # /usr/lib/systemd depuis Debian 13, /lib/systemd avant
+  unit=$(ls /usr/lib/systemd/system/pcscd.service /lib/systemd/system/pcscd.service 2> /dev/null | head -1)
+  [ -n "$unit" ] || fail "pcscd.service absent"
+  ! grep -q -- '--auto-exit' "$unit" || fail "pcscd.service garde --auto-exit"
   ok "pcscd.service sans --auto-exit"
   mkdir -p /run/pcscd
   pcscd --foreground > /tmp/pcscd.log 2>&1 &
