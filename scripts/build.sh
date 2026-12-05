@@ -258,6 +258,18 @@ build_component() {
     python3 "$CONTROL" relation source Build-Depends systemd
   fi
 
+  # Avant Debian 13, systemd.pc et udev.pc placent les unités et règles dans /lib (pas /usr/lib)
+  if [ "$DEBN" -lt 13 ]; then
+    local f
+    for f in debian/rules debian/*.install debian/*.links debian/*.dirs debian/not-installed; do
+      [ -f "$f" ] || continue
+      if grep -qE 'usr/lib/(systemd|udev)/' "$f"; then
+        sed -i -E 's#usr/lib/(systemd|udev)/#lib/\1/#g' "$f"
+        echo "::notice::$c : $f, chemins systemd/udev en /lib ($DIST)"
+      fi
+    done
+  fi
+
   # Le donneur peut être plus ancien que la version compilée : nouveaux symboles acceptés,
   # disparition de symbole (rupture d'ABI) toujours refusée
   sed -i -E 's/^(export[[:space:]]+DPKG_GENSYMBOLS_CHECK_LEVEL[[:space:]]*\??=).*/\1 1/' debian/rules
