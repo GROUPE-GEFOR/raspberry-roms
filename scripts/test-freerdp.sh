@@ -140,7 +140,7 @@ session() {   # $1 = client, $2 = libellé, reste = arguments audio
   elif ! grep -q 'com.freerdp.channels.audin' "$log"; then why="canal micro (audin) non chargé"
   fi
   if [ -n "$why" ]; then
-    echo "--- journal de $client ($label)"; tail -60 "$log"
+    echo "--- journal de $client ($label)"; tail -60 "$log"; echo "--- lignes audio de $client ($label)"; grep -iE "rdpsnd|audin|sound" "$log" | head -30
     echo "--- journal du serveur"; tail -20 /tmp/shadow.log
     diagnostic "$client" "$@"
     fail "$client ($label) : $why"
