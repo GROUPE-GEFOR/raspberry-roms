@@ -266,7 +266,8 @@ build_component() {
   # le plus haut disponible
   local want max
   want=$(grep -oE 'debhelper-compat \(= *[0-9]+\)' debian/control | grep -oE '[0-9]+' | head -1 || true)
-  max=$(apt-cache show debhelper | grep -oE 'debhelper-compat \(= *[0-9]+\)' | grep -oE '[0-9]+' | sort -n | tail -1 || true)
+  # version candidate seulement (les backports, à la demande, ne comptent pas)
+  max=$(apt-cache show "debhelper=$(apt-cache policy debhelper | awk '/Candidate:/ {print $2}')" | grep -oE 'debhelper-compat \(= *[0-9]+\)' | grep -oE '[0-9]+' | sort -n | tail -1 || true)
   if [ -n "$want" ] && [ -n "$max" ] && [ "$want" -gt "$max" ]; then
     echo "::notice::$c : debhelper-compat $want ramené à $max (debhelper de $DIST)"
     sed -i -E "s/debhelper-compat \(= *$want\)/debhelper-compat (= $max)/" debian/control
