@@ -46,6 +46,13 @@ if [ -n "$sws" ] && dpkg --compare-versions "$sws" lt 7:6.4; then
   sed_once libfreerdp/codec/h264_ffmpeg.c \
     's|^#error "Need SWScale >= 6.4.100"$|status = sws_scale(sys->swsctx, (const uint8_t* const*)target->data, target->linesize, 0, target->height, sys->videoFrame->data, sys->videoFrame->linesize);|'
 fi
+# FFmpeg < 4.3 (Debian 10) : formats de pixels absents (AV_PIX_FMT_YUVA422P12…) : pas de décodage
+# H.264 par FFmpeg, le H.264 passe par OpenH264 ; les codecs audio FFmpeg restent (WITH_DSP_FFMPEG)
+avc=$(apt-cache policy libavcodec-dev | awk '/Candidate:/ {print $2}')
+if [ -n "$avc" ] && dpkg --compare-versions "$avc" lt 7:4.3; then
+  echo "::notice::FFmpeg $avc sur $DIST : H.264 par OpenH264 seulement (WITH_VIDEO_FFMPEG=OFF)"
+  printf '\n# raspberry-roms : FFmpeg trop ancien pour le H.264 sur %s\nDEB_CMAKE_EXTRA_FLAGS += -DWITH_VIDEO_FFMPEG=OFF\n' "$DIST" >> debian/rules
+fi
 # json-c < 0.16 (Debian 11) : cJSON à la place
 jsonc=$(apt-cache policy libjson-c-dev | awk '/Candidate:/ {print $2}')
 if [ -n "$jsonc" ] && dpkg --compare-versions "$jsonc" lt 0.16; then
