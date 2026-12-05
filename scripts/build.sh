@@ -50,6 +50,10 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update -q
 apt-get install -y -q --no-install-recommends \
   build-essential devscripts quilt curl ca-certificates gpg gpgv jq xz-utils bzip2 python3 dpkg-dev
+# Distributions anciennes : debhelper des backports (modules et niveaux de compatibilité récents)
+if [ "$DEBN" -le 11 ]; then
+  apt-get install -y -q -t "$DIST-backports" debhelper || echo "::warning::debhelper des backports indisponible pour $DIST"
+fi
 ARCH=$(dpkg --print-architecture)
 OUT="$ROOT/out/$DIST-$ARCH"
 mkdir -p "$OUT"
