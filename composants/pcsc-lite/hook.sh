@@ -9,6 +9,20 @@ if grep -qE '(^|[ ,])polkitd([ ,(]|$)' debian/control \
   sed -i -E 's/(^|[ ,])polkitd([ ,(]|$)/\1polkitd | policykit-1\2/' debian/control
 fi
 
+# Packaging autotools (donneur ancien) : pcsc-lite récent active polkit par défaut et demande
+# polkit >= 0.111, absent avant Debian 12 (0.105) : contrôle d'accès polkit désactivé, comme
+# dans les pcsc-lite de ces distributions
+pk=$(apt-cache policy libpolkit-gobject-1-dev 2> /dev/null | awk '/Candidate:/ {print $2}')
+if [ -f configure.ac ] && grep -q 'polkit-gobject-1' configure.ac && ! grep -q meson debian/control \
+   && { [ -z "$pk" ] || [ "$pk" = "(none)" ] || dpkg --compare-versions "$pk" lt 0.111; }; then
+  echo "::notice::polkit ${pk:-absent} sur $DIST (0.111 demandé) : pcsc-lite sans polkit"
+  sed_once debian/rules 's/(dh_auto_configure +--)/\1 --disable-polkit/'
+  if grep -q libpolkit-gobject-1-dev debian/control; then
+    python3 "$CONTROL" unrelation source libpolkit-gobject-1-dev
+  fi
+  for f in debian/*.install; do [ -f "$f" ] && sed -i '/polkit-1/d' "$f"; done
+fi
+
 # Compte pcscd : « u! » (compte verrouillé) n'est compris que par systemd-sysusers 256 et suivants
 sd=$(apt-cache policy systemd | awk '/Candidate:/ {print $2}')
 if [ -n "$sd" ] && dpkg --compare-versions "$sd" lt 256 && grep -q '^u!' etc/pcscd-sysusers.conf; then
