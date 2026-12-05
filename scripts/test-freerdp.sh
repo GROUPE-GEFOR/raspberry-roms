@@ -44,12 +44,19 @@ if command -v pcscd > /dev/null && [ ! -S /run/pcscd/pcscd.comm ]; then
 fi
 
 SHADOW=$(command -v freerdp-shadow-cli || command -v freerdp-shadow-cli3) || fail "freerdp-shadow-cli introuvable"
-DISPLAY=:1 "$SHADOW" /bind-address:127.0.0.1 /port:$PORT -auth > /tmp/shadow.log 2>&1 &
-for i in $(seq 1 30); do
-  (exec 3<> /dev/tcp/127.0.0.1/$PORT) 2> /dev/null && break
+# Un serveur neuf pour chaque session : une session terminée par timeout n'est pas toujours libérée
+shadow_start() {
+  pkill -f freerdp-shadow-cli 2> /dev/null || true
   sleep 1
-done
-(exec 3<> /dev/tcp/127.0.0.1/$PORT) 2> /dev/null || { cat /tmp/shadow.log; fail "le serveur freerdp-shadow-cli ne répond pas"; }
+  DISPLAY=:1 "$SHADOW" /bind-address:127.0.0.1 /port:$PORT -auth > /tmp/shadow.log 2>&1 &
+  for i in $(seq 1 30); do
+    (exec 3<> /dev/tcp/127.0.0.1/$PORT) 2> /dev/null && return 0
+    sleep 1
+  done
+  cat /tmp/shadow.log
+  fail "le serveur freerdp-shadow-cli ne répond pas"
+}
+shadow_start
 ok "serveur RDP de test (freerdp-shadow-cli) sur 127.0.0.1:$PORT"
 
 # Arguments des raccourcis : /u:"" /p:"" des fichiers .desktop deviennent /u: /p: sans les guillemets
@@ -63,6 +70,7 @@ session() {   # $1 = client, $2 = libellé, reste = arguments audio
   local client=$1 label=$2 log="/tmp/test-$1-$2.log" rc
   shift 2
   echo "--- $client ($label) : ${BASE[*]} $* /v:127.0.0.1:$PORT /cert:ignore"
+  shadow_start
   set +e
   DISPLAY=:2 timeout $DUREE "$client" "${BASE[@]}" "$@" /v:127.0.0.1:$PORT /cert:ignore "${LOGS[@]}" > "$log" 2>&1
   rc=$?
