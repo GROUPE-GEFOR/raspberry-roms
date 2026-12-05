@@ -14,6 +14,14 @@ printf '\n# raspberry-roms : OpenH264 en plus de FFmpeg\nDEB_CMAKE_EXTRA_FLAGS +
 # GCC 14 (Debian 13) : ces avertissements sont devenus des erreurs, le code de FreeRDP 2 les déclenche
 printf '\n# raspberry-roms : FreeRDP 2 avec GCC 14 et suivants\nCFLAGS += -Wno-error=incompatible-pointer-types -Wno-error=int-conversion\n' >> debian/rules
 
+# FFmpeg 7 et suivants (Debian 13) : l'API audio utilisée par dsp_ffmpeg.c de FreeRDP 2 n'existe plus.
+# Codecs audio par FFmpeg désactivés ; le H.264 par FFmpeg et OpenH264 reste actif.
+avc=$(apt-cache policy libavcodec-dev | awk '/Candidate:/ {print $2}')
+if [ -n "$avc" ] && dpkg --compare-versions "$avc" ge 7:7; then
+  echo "::notice::freerdp2 : FFmpeg $avc, codecs audio FFmpeg désactivés (WITH_DSP_FFMPEG=OFF)"
+  printf '\n# raspberry-roms : FFmpeg >= 7\nDEB_CMAKE_EXTRA_FLAGS += -DWITH_DSP_FFMPEG=OFF\n' >> debian/rules
+fi
+
 drop_package winpr-utils
 drop_package freerdp2-shadow-x11
 
