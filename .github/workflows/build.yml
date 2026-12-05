@@ -207,8 +207,18 @@ jobs:
             done
           } > notes.md
           gh release create "$TAG" --title "raspberry-roms $TAG" --notes-file notes.md
-          # noms de fichiers uniques entre architectures (les paquets « all » sont identiques)
-          gh release upload "$TAG" --clobber $(ls dl/debs-*/*.deb | sort -u -t/ -k3,3)
+          # noms de fichiers uniques entre architectures (les paquets « all » sont identiques) ;
+          # envoi par lots de 20, réessayé : limite secondaire de l'API GitHub (nombreux fichiers)
+          ls dl/debs-*/*.deb | sort -u -t/ -k3,3 | split -l 20 - lot.
+          for l in lot.*; do
+            for essai in 1 2 3 4 5 6; do
+              # shellcheck disable=SC2046
+              if gh release upload "$TAG" --clobber $(cat "$l"); then break; fi
+              [ "$essai" -lt 6 ] || exit 1
+              echo "envoi refusé (limite de l'API), nouvel essai dans 90 s"; sleep 90
+            done
+            sleep 10
+          done
       - name: Dépôt APT (gh-pages)
         if: steps.ok.outputs.rien != '1'
         env:
