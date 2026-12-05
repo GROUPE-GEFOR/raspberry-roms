@@ -29,7 +29,8 @@ case ${1:?distribution} in
       echo "deb http://archive.debian.org/debian $1 main"
       echo "deb http://archive.debian.org/debian-security $1-security main"
       echo "deb http://archive.debian.org/debian-security $1/updates main"
-      [ "$1" = jessie ] || echo "deb http://archive.debian.org/debian $1-updates main"
+      # pas de <dist>-updates archivé pour jessie et stretch
+      case $1 in jessie|stretch) ;; *) echo "deb http://archive.debian.org/debian $1-updates main" ;; esac
       # backports : outils de compilation plus récents (meson…), seulement à la demande (-t)
       echo "deb http://archive.debian.org/debian $1-backports main"
     } > /etc/apt/sources.list
