@@ -20,6 +20,7 @@ fail() { echo "::error::ÉCHEC $*" >&2; exit 1; }
 has()  { ls "$OUT"/"$1"_*.deb > /dev/null 2>&1; }
 
 export DEBIAN_FRONTEND=noninteractive
+. /src/scripts/apt-archive.sh "$DIST"
 apt-get update -q
 apt-get install -y -q --no-install-recommends dpkg-dev ca-certificates file
 
