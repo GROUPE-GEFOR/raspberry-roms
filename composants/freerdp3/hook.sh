@@ -13,6 +13,20 @@ sed_once client/X11/xf_client.c \
 
 # Dépendances du packaging unstable absentes des distributions plus anciennes
 drop_builddep_if_missing libsso-mib-dev -DWITH_SSO_MIB=OFF
+# SDL3 (Debian 13 et suivants) : sans lui, pas de client sdl-freerdp (xfreerdp reste le client utilisé)
+if [ -z "$(apt-cache policy libsdl3-dev 2> /dev/null | awk '/Candidate:/ && $2 != "(none)" {print $2}')" ]; then
+  for p in libsdl3-dev libsdl3-image-dev libsdl3-ttf-dev; do drop_builddep_if_missing "$p"; done
+  printf '\n# raspberry-roms : pas de SDL3 sur %s\nDEB_CMAKE_EXTRA_FLAGS += -DWITH_CLIENT_SDL=OFF -DWITH_CLIENT_SDL3=OFF\n' "$DIST" >> debian/rules
+  drop_package freerdp3-sdl
+  drop_package freerdp-sdl
+fi
+# dpkg-dev >= 1.22.5 demandé par le packaging unstable : la version de la distribution suffit
+dpkgdev=$(apt-cache policy dpkg-dev | awk '/Candidate:/ {print $2}')
+if dpkg --compare-versions "$dpkgdev" lt 1.22.5; then
+  echo "::notice::dpkg-dev $dpkgdev sur $DIST : contrainte >= 1.22.5 retirée"
+  del_relation source dpkg-dev
+  add_relation source Build-Depends dpkg-dev
+fi
 
 add_relation source Build-Depends "libopenh264-dev"
 printf '\n# raspberry-roms : OpenH264 en plus de FFmpeg\nDEB_CMAKE_EXTRA_FLAGS += -DWITH_OPENH264=ON\n' >> debian/rules
@@ -21,7 +35,9 @@ rules_target execute_before_dh_link \
   'for p in x11 wayland sdl; do for b in xfreerdp wlfreerdp sdl-freerdp; do f=debian/freerdp-$$p/usr/bin/$$b; if [ -e $$f ]; then mv $$f $${f}3; fi; done; done'
 
 # Les paquets de transition freerdp3-* ne fournissent plus les liens des programmes
-for p in x11 wayland sdl; do
+# clients présents (freerdp-sdl retiré sans SDL3)
+CLIENTS=$(for p in x11 wayland sdl; do grep -qx "Package: freerdp-$p" debian/control && echo "$p"; done)
+for p in $CLIENTS; do
   [ -f "debian/freerdp3-$p.links" ] && sed -i '/^usr\/bin\//d' "debian/freerdp3-$p.links"
   # xfreerdp3 (etc.) appartenait à freerdp3-x11 dans Debian 13
   add_relation "freerdp-$p" Breaks "freerdp3-$p (<< \${source:Version}~)"
@@ -35,7 +51,7 @@ ALT='if [ "$1" = configure ] && [ -e /usr/bin/freerdp3 ]; then
 		--slave /usr/bin/wlfreerdp wlfreerdp /usr/bin/wlfreerdp3 \
 		--slave /usr/bin/sdl-freerdp sdl-freerdp /usr/bin/sdl-freerdp3
 fi'
-for p in x11 wayland sdl; do add_maintscript "freerdp-$p" postinst "$ALT"; done
+for p in $CLIENTS; do add_maintscript "freerdp-$p" postinst "$ALT"; done
 add_maintscript freerdp-x11 prerm 'if [ "$1" = remove ] || [ "$1" = deconfigure ]; then
 	update-alternatives --remove freerdp /usr/bin/freerdp3
 fi'
