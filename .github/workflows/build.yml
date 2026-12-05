@@ -119,6 +119,9 @@ jobs:
     concurrency: publication
     permissions:
       contents: write
+    defaults:
+      run:
+        shell: bash
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -138,6 +141,15 @@ jobs:
         with:
           pattern: debs-*
           path: dl
+      - name: Un dossier par cible
+        run: |
+          # un seul artefact : download-artifact l'extrait directement dans dl/
+          if [ -f dl/cible ]; then
+            t=$(cat dl/cible)
+            mkdir -p "dl/debs-$t"
+            find dl -maxdepth 1 -type f -exec mv -t "dl/debs-$t" {} +
+          fi
+          ls -d dl/debs-*
       - name: Release GitHub
         run: |
           TAG="r$(date -u +%Y%m%d)-${GITHUB_RUN_NUMBER}"

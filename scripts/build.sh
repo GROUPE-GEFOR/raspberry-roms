@@ -53,6 +53,7 @@ ARCH=$(dpkg --print-architecture)
 OUT="$ROOT/out/$DIST-$ARCH"
 mkdir -p "$OUT"
 touch "$OUT/build-info.txt"
+echo "$DIST-$ARCH" > "$OUT/cible"
 
 # Dépôt local prioritaire : les paquets déjà compilés remplacent ceux de Debian
 echo "deb [trusted=yes] file:$OUT ./" > /etc/apt/sources.list.d/local.list
