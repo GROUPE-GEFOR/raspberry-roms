@@ -157,6 +157,28 @@ rules_target() {
   grep -qE "^$t:" debian/rules && die "debian/rules définit déjà $t : adapter le hook"
   { echo; echo "$t:"; printf '\t%s\n' "$@"; } >> debian/rules
 }
+# Avant debhelper 12.8 (Debian 8 à 10), les cibles execute_before_dh_* / execute_after_dh_* ne
+# sont pas appelées : elles deviennent override_dh_* (la commande debhelper avant ou après).
+rules_execute_to_override() {
+  local t
+  for t in $(grep -oE '^execute_(before|after)_dh_[a-z_]+(-arch|-indep)?:' debian/rules | tr -d :); do
+    local o=override_${t#execute_*_}
+    grep -qE "^$o:" debian/rules && die "$c : debian/rules définit $t et $o (debhelper $DH_VERSION) : adapter le hook"
+    echo "::notice::$c : debhelper $DH_VERSION, $t devient $o"
+  done
+  awk '
+    function flush() { if (cible != "") { if (avant) print recette "\t" cmd; else print "\t" cmd "\n" recette; cible = "" } }
+    cible != "" && /^\t/ { recette = recette $0 "\n"; next }
+    { flush() }
+    match($0, /^execute_(before|after)_dh_[a-z_]+(-arch|-indep)?:/) {
+      t = substr($0, 1, RLENGTH - 1); avant = (t ~ /^execute_before_/)
+      sub(/^execute_(before|after)_/, "", t); cmd = t; sub(/-(arch|indep)$/, "", cmd)
+      print "override_" t ":" substr($0, RLENGTH + 1); cible = t; recette = ""; next
+    }
+    { print }
+    END { flush() }' debian/rules > debian/rules.new
+  cat debian/rules.new > debian/rules && rm -f debian/rules.new
+}
 
 build_component() {
   local c=$1 donor upstream
@@ -297,6 +319,19 @@ build_component() {
     echo "::notice::$c : debhelper-compat $want ramené à $max (debhelper de $DIST)"
     sed -i -E "s/debhelper-compat \(= *$want\)/debhelper-compat (= $max)/" debian/control
   fi
+  # debhelper sans paquet virtuel debhelper-compat (avant 11.1.5 : Debian 8 et 9) : niveau dans
+  # debian/compat, au plus 9 (debhelper 9) ou 10 (debhelper 10)
+  if [ -n "$want" ] && [ -z "$max" ]; then
+    local dhv lvl=$want
+    dhv=$(apt-cache policy debhelper | awk '/Candidate:/ {print $2}')
+    if dpkg --compare-versions "$dhv" lt 10; then max=9; else max=10; fi
+    [ "$lvl" -le "$max" ] || lvl=$max
+    echo "::notice::$c : debhelper $dhv sans debhelper-compat, niveau $lvl dans debian/compat (au lieu de $want)"
+    python3 "$CONTROL" unrelation source debhelper-compat
+    python3 "$CONTROL" relation source Build-Depends "debhelper (>= 9)"
+    echo "$lvl" > debian/compat
+  fi
+  DH_VERSION=$(apt-cache policy debhelper | awk '/Candidate:/ {print $2}')
 
   # systemd-dev (Debian 13 et suivants) : avant, systemd.pc est dans le paquet systemd et udev.pc dans udev
   if grep -qE '(^|[[:space:],:])systemd-dev([[:space:],(]|$)' debian/control \
@@ -344,6 +379,9 @@ build_component() {
     log "$c : adaptations roms"
     # shellcheck source=/dev/null
     . "$ROOT/composants/$c/hook.sh"
+  fi
+  if dpkg --compare-versions "$DH_VERSION" lt 12.8 && grep -qE '^execute_(before|after)_dh_' debian/rules; then
+    rules_execute_to_override
   fi
 
   dch --preserve --newversion "$newv" --distribution "$DIST" --force-distribution --force-bad-version \
