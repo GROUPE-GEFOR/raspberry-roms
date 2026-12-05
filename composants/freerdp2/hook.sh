@@ -11,6 +11,8 @@ sed_once client/X11/xf_client.c \
 
 add_relation source Build-Depends "libopenh264-dev"
 printf '\n# raspberry-roms : OpenH264 en plus de FFmpeg\nDEB_CMAKE_EXTRA_FLAGS += -DWITH_OPENH264=ON\n' >> debian/rules
+# GCC 14 (Debian 13) : ces avertissements sont devenus des erreurs, le code de FreeRDP 2 les déclenche
+printf '\n# raspberry-roms : FreeRDP 2 avec GCC 14 et suivants\nCFLAGS += -Wno-error=incompatible-pointer-types -Wno-error=int-conversion\n' >> debian/rules
 
 drop_package winpr-utils
 drop_package freerdp2-shadow-x11
