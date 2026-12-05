@@ -250,6 +250,14 @@ build_component() {
     sed -i -E "s/debhelper-compat \(= *$want\)/debhelper-compat (= $max)/" debian/control
   fi
 
+  # systemd-dev (Debian 13 et suivants) : avant, ses fichiers pkg-config sont dans le paquet systemd
+  if grep -q 'systemd-dev' debian/control \
+     && [ -z "$(apt-cache policy systemd-dev 2> /dev/null | awk '/Candidate:/ && $2 != "(none)" {print $2}')" ]; then
+    echo "::notice::$c : systemd-dev absent de $DIST, remplacé par systemd"
+    python3 "$CONTROL" unrelation source systemd-dev
+    python3 "$CONTROL" relation source Build-Depends systemd
+  fi
+
   # Le donneur peut être plus ancien que la version compilée : nouveaux symboles acceptés,
   # disparition de symbole (rupture d'ABI) toujours refusée
   sed -i -E 's/^(export[[:space:]]+DPKG_GENSYMBOLS_CHECK_LEVEL[[:space:]]*\??=).*/\1 1/' debian/rules
