@@ -250,12 +250,12 @@ build_component() {
     sed -i -E "s/debhelper-compat \(= *$want\)/debhelper-compat (= $max)/" debian/control
   fi
 
-  # systemd-dev (Debian 13 et suivants) : avant, ses fichiers pkg-config sont dans le paquet systemd
+  # systemd-dev (Debian 13 et suivants) : avant, systemd.pc est dans le paquet systemd et udev.pc dans udev
   if grep -q 'systemd-dev' debian/control \
      && [ -z "$(apt-cache policy systemd-dev 2> /dev/null | awk '/Candidate:/ && $2 != "(none)" {print $2}')" ]; then
-    echo "::notice::$c : systemd-dev absent de $DIST, remplacé par systemd"
+    echo "::notice::$c : systemd-dev absent de $DIST, remplacé par systemd et udev"
     python3 "$CONTROL" unrelation source systemd-dev
-    python3 "$CONTROL" relation source Build-Depends systemd
+    python3 "$CONTROL" relation source Build-Depends "systemd, udev"
   fi
 
   # Avant Debian 13, systemd.pc et udev.pc placent les unités et règles dans /lib (pas /usr/lib)
