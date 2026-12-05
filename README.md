@@ -8,7 +8,7 @@ Raspberry Pi OS utilise les mêmes paquets : armhf pour les Pi 3 et 4 en 32 bits
 
 FreeRDP 2 n'est pas compilé pour Debian 13 : la version 2.11 ne gère pas l'audio de FFmpeg 7, et sans son elle ne sert à rien. Sur Debian 8 et 9, seul FreeRDP 2 est compilé (FreeRDP 3 demande des bibliothèques plus récentes).
 
-> Validation en cours : Debian 13 trixie (amd64, puis armhf et arm64), puis les versions précédentes de Debian.
+> Validation en cours : Debian 13 trixie est publié (amd64, armhf, arm64) ; viennent ensuite les versions précédentes de Debian.
 
 ## Compiler
 
@@ -21,6 +21,9 @@ Onglet **Actions** → **Compilation raspberry-roms** → **Run workflow** :
 | `composants` | *(vide)* | composants, séparés par des espaces ; vide = tous ceux de [`targets.conf`](targets.conf) |
 | `roms_rev` | `1` | révision roms ; à augmenter pour recompiler une version déjà publiée |
 | `publish` | coché | crée la Release GitHub et met à jour le dépôt APT |
+| `reprise` | *(vide)* | numéro d'un run précédent : publie ses paquets (déjà compilés et testés) sans recompiler |
+
+amd64 et i386 sont compilés sur les runners x86 de GitHub, arm64 sur ses runners ARM. Ces derniers n'exécutent pas le 32 bits ARM : armhf passe par l'émulation QEMU, environ une heure pour tous les composants au lieu de quelques minutes.
 
 ```bash
 gh workflow run build.yml -R GROUPE-GEFOR/raspberry-roms -f distributions=trixie -f architectures=amd64
