@@ -6,7 +6,9 @@
 # Installation depuis un dépôt local prioritaire (comme le dépôt raspberry-roms sur les postes),
 # bibliothèques toutes résolues, FreeRDP 2 et 3 côte à côte avec update-alternatives, OpenH264,
 # pcscd, ccid et Remmina.
-set -euo pipefail
+# Sans pipefail : « commande | grep -q » est jugé sur grep seul (grep -q s'arrête au premier
+# résultat, la commande reçoit alors SIGPIPE).
+set -eu
 
 DIST=${1:?distribution}
 ARCH=$(dpkg --print-architecture)
