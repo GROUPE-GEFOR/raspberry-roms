@@ -48,8 +48,10 @@ log "Préparation d'APT"
 export DEBIAN_FRONTEND=noninteractive
 . "$ROOT/scripts/apt-archive.sh" "$DIST"
 apt_update_retry
+# paquet gpg seulement depuis Debian 10 (avant : gnupg ; celui des backports de stretch est incompatible)
+GPG=gpg; [ "$DEBN" -ge 10 ] || GPG=gnupg
 apt-get install -y -q --no-install-recommends \
-  build-essential devscripts quilt curl ca-certificates gpg gpgv jq xz-utils bzip2 python3 dpkg-dev
+  build-essential devscripts quilt curl ca-certificates "$GPG" gpgv jq xz-utils bzip2 python3 dpkg-dev
 ARCH=$(dpkg --print-architecture)
 OUT="$ROOT/out/$DIST-$ARCH"
 mkdir -p "$OUT"
