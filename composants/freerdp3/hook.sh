@@ -51,6 +51,9 @@ if dpkg --compare-versions "$dpkgdev" lt 1.22.5; then
   add_relation source Build-Depends dpkg-dev
 fi
 
+# tests unitaires non lancés (nocheck) : pas compilés (ils ne compilent pas avec les GCC anciens)
+printf '\n# raspberry-roms : tests unitaires non compilés\nDEB_CMAKE_EXTRA_FLAGS += -DBUILD_TESTING=OFF\n' >> debian/rules
+
 add_relation source Build-Depends "libopenh264-dev"
 printf '\n# raspberry-roms : OpenH264 en plus de FFmpeg\nDEB_CMAKE_EXTRA_FLAGS += -DWITH_OPENH264=ON\n' >> debian/rules
 
