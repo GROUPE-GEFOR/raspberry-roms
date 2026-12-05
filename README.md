@@ -1,14 +1,38 @@
 # raspberry-roms
 
-Compilation automatique des composants des postes de connexion RDP (Raspberry Pi et PC) pour **Debian 8 à 13**, en **i386, amd64, armhf et arm64** : FreeRDP 2 et FreeRDP 3 installables côte à côte, Remmina, OpenH264, pcsc-lite, ccid, pcsc-tools et libusb. Les paquets sont testés, puis publiés dans un dépôt APT signé :
+Compilation automatique des composants des postes de connexion RDP (Raspberry Pi et PC) pour **Debian 9 à 13** (rien pour Debian 8, voir plus bas), en **i386, amd64, armhf et arm64** : FreeRDP 2 et FreeRDP 3 installables côte à côte, Remmina, OpenH264, pcsc-lite, ccid, pcsc-tools et libusb. Les paquets sont testés, puis publiés dans un dépôt APT signé :
 
 **https://groupe-gefor.github.io/raspberry-roms/**
 
 Raspberry Pi OS utilise les mêmes paquets : armhf pour les Pi 3 et 4 en 32 bits, arm64 pour les Pi 3, 4 et 5 en 64 bits.
 
-FreeRDP 2 n'est pas compilé pour Debian 13 : la version 2.11 ne gère pas l'audio de FFmpeg 7, et sans son elle ne sert à rien. Sur Debian 8 et 9, seul FreeRDP 2 est compilé (FreeRDP 3 demande des bibliothèques plus récentes).
+FreeRDP 2 n'est pas compilé pour Debian 13 : la version 2.11 ne gère pas l'audio de FFmpeg 7, et sans son elle ne sert à rien. Sur Debian 9, seul FreeRDP 2 est compilé (FreeRDP 3 demande des bibliothèques plus récentes).
 
-> Validation en cours : Debian 13 trixie est publié (amd64, armhf, arm64) ; viennent ensuite les versions précédentes de Debian.
+## Versions par distribution
+
+Pour les distributions anciennes, chaque composant est à la version la plus récente qui compile et passe les tests (plafond dans [`targets.conf`](targets.conf)). Liste exacte des paquets publiés : [paquets.txt](https://groupe-gefor.github.io/raspberry-roms/paquets.txt).
+
+| Composant | trixie (13) | bookworm (12) | bullseye (11) | buster (10) | stretch (9) |
+|---|---|---|---|---|---|
+| libusb | 1.0.30 | 1.0.30 | 1.0.30 | 1.0.30 | 1.0.30 |
+| pcsc-lite | 2.5.4 | 2.5.4 | 2.5.4 | 2.4.1 ¹ | 2.4.1 ¹ |
+| ccid | 1.8.4 | 1.8.4 | 1.8.4 | 1.7.1 ² | 1.7.1 ² |
+| pcsc-tools | 1.7.5 | 1.7.5 | 1.7.5 | 1.7.5 | 1.7.5 |
+| OpenH264 | 2.7.0 | 2.7.0 | 2.7.0 | 2.7.0 | 2.7.0 |
+| FreeRDP 2 | — ³ | 2.11.8 | 2.11.8 | 2.11.8 | 2.11.8 |
+| FreeRDP 3 | 3.34.1 | 3.34.1 | 3.34.1 | 3.34.1 ⁴ | — ⁵ |
+| Remmina | 1.4.44 | 1.4.44 | 1.4.44 | 1.4.44 | — ⁶ |
+| usb-redirector | 3.13 | 3.13 | 3.13 | 3.13 | 3.13 |
+| Architectures | amd64, armhf, arm64 | i386, amd64, armhf, arm64 | i386, amd64, armhf, arm64 | i386, amd64, armhf, arm64 | i386, amd64, armhf, arm64 |
+
+1. Dernière version compilable sans meson récent (packaging Debian 1.9.9, autotools) ; sans contrôle d'accès polkit (polkit 0.105 < 0.111 demandé), comme le pcsc-lite d'origine de ces distributions.
+2. Compilée par autotools (packaging Debian 1.5.2) : mêmes sources que la compilation meson, version annoncée corrigée.
+3. FreeRDP 2.11 ne gère pas l'audio de FFmpeg 7.
+4. H.264 par OpenH264 seulement (FFmpeg 4.1 trop ancien pour le décodage H.264 de FreeRDP 3 ; les codecs audio FFmpeg restent), sans canal WebAuthn (libcbor trop ancienne), cJSON à la place de json-c, CMake des backports.
+5. FreeRDP 3 seulement à partir de Debian 10 (bibliothèques trop anciennes) ; sur stretch, FreeRDP 2 est seul et fournit aussi `winpr-utils` et `freerdp2-shadow-x11`.
+6. Remmina 1.4.33 (version minimale retenue) et suivantes demandent GLib ≥ 2.58 et CMake ≥ 3.10 (stretch : GLib 2.50, CMake 3.7 ; le CMake des backports demande une libarchive plus récente).
+
+**Debian 8 jessie : aucun composant.** Toutes les signatures de l'archive de jessie (archive.debian.org) sont faites par des clés expirées : les paquets nécessaires à la compilation ne peuvent pas être authentifiés, et compiler avec des paquets non vérifiés n'a pas été retenu.
 
 ## Compiler
 
@@ -53,7 +77,7 @@ Les adaptations roms sont dans `composants/<composant>/hook.sh` :
 | Composant | Adaptation |
 |---|---|
 | freerdp3 | barre flottante désactivée par défaut (vérifié à chaque compilation) ; clients `xfreerdp3`, `wlfreerdp3`, `sdl-freerdp3` et `/usr/bin/freerdp3` ; `freerdp`, `xfreerdp`, `wlfreerdp` par `update-alternatives` (priorité 30) ; OpenH264 en plus de FFmpeg ; pas de nom d'utilisateur local par défaut |
-| freerdp2 | pas sur Debian 13 (arrêt si FFmpeg ≥ 7) ; barre flottante désactivée par défaut ; clients `xfreerdp2`, `wlfreerdp2` et `/usr/bin/freerdp2` ; mêmes alternatives (priorité 20) ; OpenH264 ; pas de nom d'utilisateur local par défaut ; `winpr-utils` et `freerdp2-shadow-x11` non produits (fichiers communs avec FreeRDP 3) |
+| freerdp2 | pas sur Debian 13 (arrêt si FFmpeg ≥ 7) ; barre flottante désactivée par défaut ; clients `xfreerdp2`, `wlfreerdp2` et `/usr/bin/freerdp2` ; mêmes alternatives (priorité 20) ; OpenH264 ; pas de nom d'utilisateur local par défaut ; `winpr-utils` et `freerdp2-shadow-x11` non produits quand FreeRDP 3 l'est (fichiers communs) ; `libusbrdr-client.a` dans `freerdp2-dev` |
 | openh264 | `libopenh264-cisco8` non produit : comme Debian, on distribue notre compilation |
 | ccid | `ifdDriverOptions` à `0x0037` |
 | pcsc-lite | `pcscd` sans arrêt automatique (`--auto-exit`) ; compte sysusers compatible avec systemd < 256 |
@@ -70,7 +94,7 @@ Les adaptations roms sont dans `composants/<composant>/hook.sh` :
    - **test fonctionnel de FreeRDP** ([`scripts/test-freerdp.sh`](scripts/test-freerdp.sh)) : vrai serveur RDP dans le conteneur (`freerdp-shadow-cli` sur un écran Xvfb), PulseAudio factice ; pour FreeRDP 3 et FreeRDP 2, codecs audio FFmpeg compilés et liés, puis sessions avec **toutes les options des raccourcis des postes** (`gen-xfreerdp-desktop.sh`, `/video`), son et micro par ALSA puis par PulseAudio (canaux rdpsnd et audin chargés sans erreur) ; canal `usbrdr` de FreeRDP 2. En cas d'échec, un diagnostic ajoute les options une à une pour trouver celle qui bloque. Seule exception : `/multitransport` avec FreeRDP 2 est vérifié hors session, le serveur de test de FreeRDP 3 ne permettant pas l'activation dans ce cas ;
    - bascule `update-alternatives` dans les deux sens et désinstallation de FreeRDP 2 ;
    - `pcscd` (démarrage, sans `--auto-exit`), réglage de ccid, `remmina --version` ;
-   - usb-redirector installé, `tusbd` compilé par DKMS pour le noyau Debian de la distribution.
+   - usb-redirector installé ; scripts de `tusbd-dkms` complets (plus de `@VERSION@`) ; `tusbd` compilé **et installé** par DKMS, par le postinst du paquet, pour le noyau Debian de la distribution.
 3. **Publication** ([`scripts/publish-apt.sh`](scripts/publish-apt.sh), [`scripts/apt-index.py`](scripts/apt-index.py)) : Release GitHub avec tous les paquets, et dépôt APT signé sur la branche `gh-pages`, composant `main`. Le dépôt APT garde les **3 dernières versions** de chaque paquet source par distribution ; les plus anciennes restent dans les Releases. Un composant retiré de `targets.conf` pour une distribution est retiré du dépôt APT à la publication suivante. (Le reprepro de Debian 13 ne sait garder qu'une version par paquet : les index sont faits par `apt-index.py` et `apt-ftparchive`.)
 
 ## Installer sur un poste
