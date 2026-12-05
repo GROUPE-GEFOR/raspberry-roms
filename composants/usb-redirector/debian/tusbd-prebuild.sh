@@ -5,7 +5,9 @@
 # il faut alors utiliser .driver directement.
 # Debian répartit les en-têtes : .../build (architecture) et .../source (commun, avec include/linux).
 k=$1
-for h in "$k/include/linux/usb.h" "$k/../source/include/linux/usb.h"; do
+r=$(readlink -f "$k")
+for h in "$k/include/linux/usb.h" "$k/../source/include/linux/usb.h" \
+         "${r%-*}-common/include/linux/usb.h" "${r%-*-*}-common/include/linux/usb.h"; do
 	[ -f "$h" ] || continue
 	if ! grep -q 'drvwrap' "$h"; then
 		sed -i 's/\.drvwrap\.driver/.driver/g' tusbd/*.c
