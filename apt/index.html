@@ -70,6 +70,16 @@ update-alternatives --set freerdp /usr/bin/freerdp2   # passer à FreeRDP 2
 update-alternatives --auto freerdp               # revenir au choix par défaut (FreeRDP 3)</code></pre>
 <p>Remmina utilise FreeRDP 3 (FreeRDP 2 sur Debian 8 et 9), quel que soit ce choix.</p>
 
+<h2>Revenir à une version précédente</h2>
+<p>Le dépôt garde les 3 dernières versions de chaque composant (<a href="paquets.txt">paquets.txt</a>). Pour fixer une version, par exemple FreeRDP 3.33.1 :</p>
+<pre><code>cat &gt; /etc/apt/preferences.d/raspberry-roms-freerdp3 &lt;&lt;EOF
+Package: src:freerdp3
+Pin: version 3.33.1-roms*
+Pin-Priority: 1002
+EOF
+apt update &amp;&amp; apt upgrade</code></pre>
+<p>Pour revenir à la dernière version, supprimer ce fichier, puis <code>apt update &amp;&amp; apt upgrade</code>.</p>
+
 <h2>Sources</h2>
 <p>Compilation automatique, tests et publication : <a href="https://github.com/GROUPE-GEFOR/raspberry-roms">github.com/GROUPE-GEFOR/raspberry-roms</a>. Chaque compilation est conservée dans les Releases du dépôt.</p>
 </main>

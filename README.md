@@ -56,7 +56,7 @@ Les adaptations roms sont dans `composants/<composant>/hook.sh` :
    - les patches Debian déjà intégrés dans la version upstream sont retirés ; un patch qui ne s'applique plus arrête la compilation ;
    - adaptations roms, puis `dpkg-buildpackage -b` (tests désactivés : `nocheck`).
 2. **Test** ([`scripts/smoke-test.sh`](scripts/smoke-test.sh)), dans un conteneur neuf : installation depuis un dépôt local prioritaire, bibliothèques toutes résolues, `xfreerdp2` et `xfreerdp3`, bascule `update-alternatives` dans les deux sens et désinstallation de FreeRDP 2, lien avec OpenH264, démarrage de `pcscd`, réglage de ccid, `remmina --version`.
-3. **Publication** ([`scripts/publish-apt.sh`](scripts/publish-apt.sh)) : Release GitHub avec tous les paquets, et dépôt APT signé (reprepro) sur la branche `gh-pages`, composant `main`. Le dépôt APT ne garde que la dernière version de chaque paquet ; les précédentes restent dans les Releases. Un composant retiré de `targets.conf` pour une distribution est retiré du dépôt APT à la publication suivante.
+3. **Publication** ([`scripts/publish-apt.sh`](scripts/publish-apt.sh), [`scripts/apt-index.py`](scripts/apt-index.py)) : Release GitHub avec tous les paquets, et dépôt APT signé sur la branche `gh-pages`, composant `main`. Le dépôt APT garde les **3 dernières versions** de chaque paquet source par distribution ; les plus anciennes restent dans les Releases. Un composant retiré de `targets.conf` pour une distribution est retiré du dépôt APT à la publication suivante. (Le reprepro de Debian 13 ne sait garder qu'une version par paquet : les index sont faits par `apt-index.py` et `apt-ftparchive`.)
 
 ## Installer sur un poste
 
@@ -67,3 +67,18 @@ update-alternatives --display freerdp                 # version utilisée
 update-alternatives --set freerdp /usr/bin/freerdp2   # passer à FreeRDP 2
 update-alternatives --auto freerdp                    # revenir à FreeRDP 3 (par défaut)
 ```
+
+## Revenir à une version précédente
+
+Les 3 dernières versions de chaque composant restent dans le dépôt ([paquets.txt](https://groupe-gefor.github.io/raspberry-roms/paquets.txt)). Pour fixer une version, par exemple FreeRDP 3.33.1, sur un poste ou sur tout le parc :
+
+```bash
+cat > /etc/apt/preferences.d/raspberry-roms-freerdp3 <<EOF
+Package: src:freerdp3
+Pin: version 3.33.1-roms*
+Pin-Priority: 1002
+EOF
+apt update && apt upgrade
+```
+
+Tous les paquets de FreeRDP 3 redescendent ensemble. Pour revenir à la dernière version : `rm /etc/apt/preferences.d/raspberry-roms-freerdp3 && apt update && apt upgrade`.
