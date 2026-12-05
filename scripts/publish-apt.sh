@@ -4,13 +4,16 @@
 #   APT_GPG_PRIVATE_KEY=... scripts/publish-apt.sh <dossier gh-pages> <dossier des artefacts debs-*>
 #
 # Artefacts : debs-<distribution>-<architecture>/. Un seul composant APT, main.
-# reprepro refuse de republier une version déjà présente avec un contenu différent :
-# dans ce cas, relancer la compilation avec une révision roms supérieure.
+# Le dépôt garde les 3 dernières versions de chaque paquet source par distribution (retour
+# arrière possible avec apt) ; les plus anciennes restent dans les Releases GitHub.
+# Pool et index : scripts/apt-index.py. Release : apt-ftparchive, signé par gpg (InRelease, Release.gpg).
+# Le reprepro de Debian 13 (5.3.2) ne sait garder qu'une version par paquet : il n'est plus utilisé.
 set -euo pipefail
 
 SITE=$(realpath "${1:?dossier gh-pages}")
 DL=$(realpath "${2:?dossier des artefacts}")
 ROOT=$(pwd)
+KEEP=3
 
 [ -n "${APT_GPG_PRIVATE_KEY:-}" ] || { echo "::error::secret APT_GPG_PRIVATE_KEY absent" >&2; exit 1; }
 GNUPGHOME=$(mktemp -d)
@@ -20,48 +23,28 @@ echo "$APT_GPG_PRIVATE_KEY" | gpg --batch --quiet --import
 KEYID=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr/ {print $10; exit}')
 echo "Clé de signature : $KEYID"
 
-REPREPRO=(reprepro --basedir "$SITE/.reprepro" --outdir "$SITE")
-mkdir -p "$SITE/.reprepro/conf"
-sed "s/@KEYID@/$KEYID/" "$ROOT/apt/distributions" > "$SITE/.reprepro/conf/distributions"
+# Ancienne base reprepro : plus utilisée (le pool est conservé tel quel)
+rm -rf "$SITE/.reprepro"
 
-ALL_SEEN=()
-for dir in "$DL"/debs-*; do
-  name=${dir##*/debs-}
-  dist=${name%-*}
-  arch=${name##*-}
-  grep -q "^Codename: $dist\$" "$ROOT/apt/distributions" \
-    || { echo "::error::distribution $dist absente de apt/distributions" >&2; exit 1; }
-  # Paquets « all » : compilés sur chaque architecture, à l'octet près différents. Un seul
-  # exemplaire par version : celui déjà dans le dépôt, sinon le premier rencontré.
-  debs=()
-  for deb in "$dir"/*.deb; do
-    f=${deb##*/}
-    case $f in *-dbgsym_*) continue ;; esac
-    if [[ $f == *_all.deb ]]; then
-      if [ -n "$(find "$SITE/pool" -name "$f" -print -quit 2> /dev/null)" ] || printf '%s\n' "${ALL_SEEN[@]:-}" | grep -qxF "$dist/$f"; then
-        continue
-      fi
-      ALL_SEEN+=("$dist/$f")
-    fi
-    debs+=("$deb")
-  done
-  echo "--- $dist / $arch : ${#debs[@]} paquets"
-  [ ${#debs[@]} -gt 0 ] || continue
-  "${REPREPRO[@]}" -C main includedeb "$dist" "${debs[@]}"
-done
-# Composant retiré de targets.conf pour une distribution (ex. freerdp2 sur trixie) : ses paquets
-# sont retirés du dépôt APT (ils restent dans les Releases)
+python3 "$ROOT/scripts/apt-index.py" "$SITE" "$DL" "$ROOT" "$KEEP"
+
+# Release signé, par distribution (champs de apt/distributions)
 for dist in $(awk '/^Codename:/ {print $2}' "$ROOT/apt/distributions"); do
-  allowed=$(awk -v d="$dist" '!/^[[:space:]]*#/ && NF && $2 == d {print $1}' "$ROOT/targets.conf" \
-            | while read -r c; do (SRC=""; . "$ROOT/composants/$c/conf"; echo "$SRC"); done)
-  for src in $("${REPREPRO[@]}" --list-format '${$source}\n' list "$dist" | sort -u); do
-    if ! printf '%s\n' "$allowed" | grep -qxF "$src"; then
-      echo "--- $dist : paquet source $src retiré du dépôt (absent de targets.conf)"
-      "${REPREPRO[@]}" removesrc "$dist" "$src"
-    fi
-  done
+  get() { awk -v RS= -v d="$dist" -v k="$1" '$0 ~ "Codename: " d "\n" {n = split($0, l, "\n"); for (i = 1; i <= n; i++) if (index(l[i], k ": ") == 1) print substr(l[i], length(k) + 3)}' "$ROOT/apt/distributions"; }
+  rel="$SITE/dists/$dist"
+  apt-ftparchive \
+    -o APT::FTPArchive::Release::Origin="$(get Origin)" \
+    -o APT::FTPArchive::Release::Label="$(get Label)" \
+    -o APT::FTPArchive::Release::Suite="$(get Suite)" \
+    -o APT::FTPArchive::Release::Codename="$dist" \
+    -o APT::FTPArchive::Release::Architectures="$(get Architectures)" \
+    -o APT::FTPArchive::Release::Components=main \
+    -o APT::FTPArchive::Release::Description="$(get Description)" \
+    release "$rel" > "$SITE/Release.tmp"
+  mv "$SITE/Release.tmp" "$rel/Release"
+  gpg --batch --yes --default-key "$KEYID" --digest-algo SHA512 --clearsign -o "$rel/InRelease" "$rel/Release"
+  gpg --batch --yes --default-key "$KEYID" --digest-algo SHA512 -abs -o "$rel/Release.gpg" "$rel/Release"
 done
-"${REPREPRO[@]}" export
 
 gpg --export-options export-minimal --export "$KEYID" > "$SITE/raspberry-roms.gpg"
 gpg --export-options export-minimal --armor --export "$KEYID" > "$SITE/raspberry-roms.asc"
@@ -72,10 +55,4 @@ if gpg --list-packets "$SITE/raspberry-roms.gpg" | grep -q 'digest algo 2,'; the
 fi
 cp "$ROOT/apt/index.html" "$SITE/index.html"
 touch "$SITE/.nojekyll"
-{
-  for dist in $(awk '/^Codename:/ {print $2}' "$ROOT/apt/distributions"); do
-    echo "== $dist"
-    "${REPREPRO[@]}" list "$dist" || true
-  done
-} > "$SITE/paquets.txt"
 cat "$SITE/paquets.txt"
