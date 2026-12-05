@@ -280,6 +280,16 @@ build_component() {
     python3 "$CONTROL" relation source Build-Depends "systemd, udev"
   fi
 
+  # Séquences debhelper optionnelles absentes de la distribution (ex. dh-sequence-runit avant
+  # Debian 12) : retirées, seule l'intégration correspondante manque
+  local seq
+  for seq in $(grep -oE 'dh-sequence-[a-z0-9-]+' debian/control | sort -u); do
+    if ! apt-get -s -q install "$seq" > /dev/null 2>&1; then
+      echo "::notice::$c : $seq absent de $DIST, retiré"
+      python3 "$CONTROL" unrelation source "$seq"
+    fi
+  done
+
   # Avant Debian 13, systemd.pc et udev.pc placent les unités et règles dans /lib (pas /usr/lib)
   if [ "$DEBN" -lt 13 ]; then
     local f
