@@ -225,8 +225,9 @@ build_component() {
       echo "::notice::$c : $url absent, archive du tag ${URL2//@V@/$up}"
       url=${URL2//@V@/$up}; tarball=$(basename "$url"); SIG=""; SUM=""
       curl -fsSL --retry 4 --retry-delay 10 -o "$tarball" "$url" || die "téléchargement de $url impossible"
+      mkdir -p src/m4   # dossier créé par les archives officielles, absent du dépôt git (autoreconf)
     fi
-    mkdir src
+    mkdir -p src
     tar -xf "$tarball" -C src --strip-components=1
     tar -xf "$debtar" -C src
 
