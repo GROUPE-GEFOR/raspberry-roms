@@ -423,6 +423,17 @@ build_component() {
     fi
   fi
 
+  # Distributions anciennes : CMake des backports si le projet en demande un plus récent
+  if [ -f CMakeLists.txt ] && grep -q cmake debian/control; then
+    local creq chave
+    creq=$(grep -ioE 'cmake_minimum_required *\( *VERSION +[0-9.]+' CMakeLists.txt | grep -oE '[0-9.]+$' | head -1)
+    chave=$(dpkg-query -W -f '${Version}' cmake 2> /dev/null | sed 's/-.*//')
+    if [ -n "$creq" ] && [ -n "$chave" ] && dpkg --compare-versions "$chave" lt "$creq"; then
+      echo "::notice::$c : CMake $chave < $creq demandé, CMake des backports de $DIST"
+      apt-get install -y -q --no-install-recommends -t "$DIST-backports" cmake || die "$c : CMake >= $creq introuvable pour $DIST"
+    fi
+  fi
+
   log "$c : compilation ($(nproc) processeurs)"
   export DEB_BUILD_OPTIONS="nocheck noautodbgsym parallel=$(nproc)"
   export DPKG_GENSYMBOLS_CHECK_LEVEL=1
