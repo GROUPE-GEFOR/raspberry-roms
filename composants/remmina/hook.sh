@@ -54,20 +54,3 @@ if grep -q 'libssh-dev' debian/control && { [ -z "$v" ] || dpkg --compare-versio
   del_relation source libssh-dev
   cmake_opt WITH_LIBSSH=OFF
 fi
-
-# CMake < 3.10 (Debian 9 : 3.7 ; celui des backports demande une libarchive plus recente) :
-# Remmina essaye avec la version de la distribution, sans le greffon Python (FindPython3 de CMake 3.12)
-cm=$(candidate cmake)
-if [ -n "$cm" ] && dpkg --compare-versions "$cm" lt 3.10; then
-  cmv=$(echo "$cm" | grep -oE '^[0-9]+\.[0-9]+')
-  echo "::notice::remmina : CMake $cm sur $DIST, cmake_minimum_required ramene a $cmv, sans greffon Python"
-  sed_once CMakeLists.txt "s/^cmake_minimum_required\(VERSION [0-9.]+\)/cmake_minimum_required(VERSION $cmv)/"
-  cmake_opt WITH_PYTHONLIBS=OFF
-  if grep -q 'python3-dev' debian/control; then del_relation source python3-dev; fi
-  # project(DESCRIPTION …) : CMake 3.9 et suivants
-  if dpkg --compare-versions "$cm" lt 3.9; then sed_once CMakeLists.txt '/^ *DESCRIPTION "[^"]*" *$/d'; fi
-  # add_compile_definitions : CMake 3.12 et suivants (add_definitions avant)
-  for f in $(grep -rlE --include=CMakeLists.txt --include='*.cmake' 'add_compile_definitions\(' . || true); do
-    sed_once "$f" 's/add_compile_definitions\(([^)]*)\)/add_definitions(-D\1)/'
-  done
-fi
