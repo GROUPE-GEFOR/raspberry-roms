@@ -91,9 +91,10 @@ session() {   # $1 = client, $2 = libellé, reste = arguments audio
 for client in "$@"; do
   # 1. codecs audio FFmpeg
   bin=$(readlink -f "$(command -v "$client")")
-  "$client" /buildconfig > "/tmp/buildconfig-$client.txt" 2>&1 || true
+  # FreeRDP 2 ouvre l'affichage même pour /buildconfig
+  DISPLAY=:2 "$client" /buildconfig > "/tmp/buildconfig-$client.txt" 2>&1 || true
   grep -qE 'WITH_DSP_FFMPEG[=:]ON' "/tmp/buildconfig-$client.txt" \
-    || { grep -iE 'ffmpeg|dsp' "/tmp/buildconfig-$client.txt" | head; fail "$client : codecs audio FFmpeg non compilés (WITH_DSP_FFMPEG)"; }
+    || { head -20 "/tmp/buildconfig-$client.txt"; fail "$client : codecs audio FFmpeg non compilés (WITH_DSP_FFMPEG)"; }
   ldd "$bin" /usr/lib/*/libfreerdp[23].so.[23] 2> /dev/null | grep -q libavcodec \
     || fail "$client : FreeRDP n'est pas lié à libavcodec (pas de codecs audio FFmpeg)"
   ok "$client : codecs audio FFmpeg compilés et liés (libavcodec)"
