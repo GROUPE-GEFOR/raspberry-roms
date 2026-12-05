@@ -130,14 +130,23 @@ if has usb-redirector; then
   ok "usb-redirector : usbsrv, usbsrvd → usbsrvd-srv, unité usbsrvd.service"
   v=$(dpkg-query -W -f '${Version}' tusbd-dkms); v=${v%%-*}
   dkms status | grep -q "^tusbd/$v" || dkms status | grep -q "^tusbd, $v" || fail "tusbd $v absent de dkms"
-  # module compilé pour le noyau Debian de la distribution
+  # scripts du paquet : version remplacée partout (un « @VERSION@ » restant empêche l'installation du module)
+  for s in postinst prerm; do
+    ! grep -q '@VERSION@' /var/lib/dpkg/info/tusbd-dkms.$s || fail "tusbd-dkms.$s contient encore @VERSION@"
+  done
+  [ -f /usr/src/tusbd-"$v"/dkms.conf ] && ! grep -q '@VERSION@' /usr/src/tusbd-"$v"/dkms.conf || fail "dkms.conf de tusbd incomplet"
+  ok "tusbd-dkms : postinst, prerm et dkms.conf sans @VERSION@"
+  # module compilé ET installé pour le noyau Debian de la distribution, par le postinst du paquet
+  # (comme sur un poste : en-têtes du noyau présents, puis configuration de tusbd-dkms)
   case $ARCH in amd64) fl=amd64 ;; arm64) fl=arm64 ;; i386) fl=686-pae ;; armhf) fl=armmp ;; esac
   if apt-get install -y -q "linux-headers-$fl" > /tmp/headers.log 2>&1; then
     kver=$(ls -d /usr/src/linux-headers-*-"$fl" | sort -V | tail -1); kver=${kver##*/linux-headers-}
-    dkms build -m tusbd -v "$v" -k "$kver" > /tmp/dkms.log 2>&1 || true
-    dkms status -m tusbd -v "$v" -k "$kver" | grep -qE 'built|installed' \
-      || { tail -30 /tmp/dkms.log; cat /var/lib/dkms/tusbd/"$v"/build/make.log 2> /dev/null | tail -30; fail "tusbd $v ne compile pas pour le noyau $kver"; }
-    ok "tusbd $v compilé par DKMS pour le noyau Debian $kver"
+    mkdir -p "/lib/modules/$kver"
+    [ -e "/lib/modules/$kver/build" ] || ln -s "/usr/src/linux-headers-$kver" "/lib/modules/$kver/build"
+    /var/lib/dpkg/info/tusbd-dkms.postinst configure > /tmp/dkms.log 2>&1 || true
+    dkms status -m tusbd -v "$v" -k "$kver" | grep -q 'installed' \
+      || { dkms status; tail -30 /tmp/dkms.log; cat /var/lib/dkms/tusbd/"$v"/build/make.log 2> /dev/null | tail -30; fail "tusbd $v non installé par le postinst pour le noyau $kver"; }
+    ok "tusbd $v compilé et installé par DKMS (postinst du paquet) pour le noyau Debian $kver"
   else
     echo "::warning::linux-headers-$fl indisponible : compilation de tusbd non vérifiée"
   fi
