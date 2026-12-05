@@ -24,6 +24,9 @@ fi
 
 drop_package winpr-utils
 drop_package freerdp2-shadow-x11
+del_relation freerdp2-dev winpr-utils
+# freerdp-x11 était le paquet de FreeRDP 1 ; c'est maintenant celui de FreeRDP 3 (packaging unstable)
+del_relation freerdp2-x11 freerdp-x11
 
 rules_target execute_before_dh_link \
   'for b in xfreerdp wlfreerdp; do for p in x11 wayland; do d=debian/freerdp2-$$p; if [ -e $$d/usr/bin/$$b ]; then mv $$d/usr/bin/$$b $$d/usr/bin/$${b}2; fi; for m in $$d/usr/share/man/man1/$$b.1*; do if [ -e $$m ]; then mv $$m $$d/usr/share/man/man1/$${b}2$${m##*/$$b}; fi; done; done; done'

@@ -105,6 +105,9 @@ drop_package() {
 }
 # add_relation <paquet|source> <champ> <valeur>
 add_relation() { python3 "$CONTROL" relation "$@"; }
+# del_relation <paquet|source> <nom> : retire toutes les relations du paquet sur <nom>
+# (Depends, Conflicts, Breaks, Replaces, Provides…)
+del_relation() { python3 "$CONTROL" unrelation "$@"; }
 # drop_builddep_if_missing <paquet> <option cmake> : dépendance de compilation absente de la
 # distribution → retirée, et la fonction correspondante désactivée (option ajoutée à DEB_CMAKE_EXTRA_FLAGS)
 drop_builddep_if_missing() {

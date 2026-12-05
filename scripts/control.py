@@ -87,12 +87,14 @@ def unrelation(pkg, name):
         while end < len(s) and (s[end][0].isspace() or s[end].startswith("#")):
             end += 1
         field = line.split(":", 1)[0]
-        if field.lower().startswith(("depends", "build-depends", "recommends", "suggests", "pre-depends")):
+        if field.lower().startswith(("depends", "build-depends", "recommends", "suggests", "pre-depends",
+                                     "conflicts", "breaks", "replaces", "provides")):
             parts = [line.split(":", 1)[1]] + [l for l in s[i + 1:end] if not l.startswith("#")]
             items = [x.strip() for x in " ".join(p.strip() for p in parts).split(",") if x.strip()]
             kept = [x for x in items if x.split()[0] != name]
             found = found or len(kept) != len(items)
-            out.append(f"{field}: {', '.join(kept)}")
+            if kept:
+                out.append(f"{field}: {', '.join(kept)}")
         else:
             out.extend(s[i:end])
         i = end
