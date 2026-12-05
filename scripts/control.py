@@ -76,9 +76,37 @@ def relation(pkg, field, value):
     write_stanzas(stanzas)
 
 
+def unrelation(pkg, name):
+    """Retire de tous les champs du paquet les dépendances sur <name> (ex. libsso-mib-dev [linux-any])."""
+    stanzas = read_stanzas()
+    s = stanzas[find(stanzas, pkg)]
+    out, i, found = [], 0, False
+    while i < len(s):
+        line = s[i]
+        end = i + 1
+        while end < len(s) and (s[end][0].isspace() or s[end].startswith("#")):
+            end += 1
+        field = line.split(":", 1)[0]
+        if field.lower().startswith(("depends", "build-depends", "recommends", "suggests", "pre-depends")):
+            parts = [line.split(":", 1)[1]] + [l for l in s[i + 1:end] if not l.startswith("#")]
+            items = [x.strip() for x in " ".join(p.strip() for p in parts).split(",") if x.strip()]
+            kept = [x for x in items if x.split()[0] != name]
+            found = found or len(kept) != len(items)
+            out.append(f"{field}: {', '.join(kept)}")
+        else:
+            out.extend(s[i:end])
+        i = end
+    if not found:
+        sys.exit(f"control.py : pas de dépendance sur {name} dans {pkg}")
+    stanzas[find(stanzas, pkg)] = out
+    write_stanzas(stanzas)
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "drop":
         drop(sys.argv[2])
+    elif len(sys.argv) == 4 and sys.argv[1] == "unrelation":
+        unrelation(sys.argv[2], sys.argv[3])
     elif len(sys.argv) == 5 and sys.argv[1] == "relation":
         relation(sys.argv[2], sys.argv[3], sys.argv[4])
     else:

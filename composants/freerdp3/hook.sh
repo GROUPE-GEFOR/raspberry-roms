@@ -9,6 +9,9 @@
 sed_once client/X11/xf_client.c \
   's/^([[:space:]]*!freerdp_settings_get_bool\(settings, FreeRDP_SmartcardLogon\))\)$/\1 \&\& 0)/'
 
+# Dépendances du packaging unstable absentes des distributions plus anciennes
+drop_builddep_if_missing libsso-mib-dev -DWITH_SSO_MIB=OFF
+
 add_relation source Build-Depends "libopenh264-dev"
 printf '\n# raspberry-roms : OpenH264 en plus de FFmpeg\nDEB_CMAKE_EXTRA_FLAGS += -DWITH_OPENH264=ON\n' >> debian/rules
 
