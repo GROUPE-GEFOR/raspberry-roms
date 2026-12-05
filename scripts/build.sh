@@ -219,7 +219,7 @@ build_component() {
 
     local url=${URL//@V@/$up} tarball
     tarball=$(basename "$url")
-    curl -fsSL --retry 4 --retry-all-errors --retry-delay 10 -o "$tarball" "$url" || die "téléchargement de $url impossible"
+    curl -fsSL --retry 4 --retry-delay 10 -o "$tarball" "$url" || die "téléchargement de $url impossible"
     mkdir src
     tar -xf "$tarball" -C src --strip-components=1
     tar -xf "$debtar" -C src
