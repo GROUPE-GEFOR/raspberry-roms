@@ -28,7 +28,7 @@ fi
 # Donneur ancien : documents qu'un pcsc-lite récent n'installe plus (ex. install_spy.sh) retirés
 for f in debian/*.docs; do
   [ -f "$f" ] || continue
-  for d in $(grep -oE '^usr/share/doc/pcsc-lite/[^[:space:]]+' "$f" || true); do
+  for d in $(grep -oE '^(debian/tmp/)?usr/share/doc/pcsc-lite/[^[:space:]]+' "$f" || true); do
     n=${d##*/}
     if ! grep -rqsF --include=Makefile.am --include=meson.build --exclude-dir=debian "$n" .; then
       echo "::notice::$f : $n n'est plus installé par pcsc-lite $up, retiré"
