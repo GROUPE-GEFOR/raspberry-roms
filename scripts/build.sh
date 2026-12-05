@@ -212,6 +212,16 @@ build_component() {
     done
   fi
 
+  # Niveau de compatibilité debhelper du donneur (ex. 14 en unstable) absent de la distribution :
+  # le plus haut disponible
+  local want max
+  want=$(grep -oE 'debhelper-compat \(= *[0-9]+\)' debian/control | grep -oE '[0-9]+' | head -1 || true)
+  max=$(apt-cache show debhelper | grep -oE 'debhelper-compat \(= *[0-9]+\)' | grep -oE '[0-9]+' | sort -n | tail -1 || true)
+  if [ -n "$want" ] && [ -n "$max" ] && [ "$want" -gt "$max" ]; then
+    echo "::notice::$c : debhelper-compat $want ramené à $max (debhelper de $DIST)"
+    sed -i -E "s/debhelper-compat \(= *$want\)/debhelper-compat (= $max)/" debian/control
+  fi
+
   # Le donneur peut être plus ancien que la version compilée : nouveaux symboles acceptés,
   # disparition de symbole (rupture d'ABI) toujours refusée
   sed -i -E 's/^(export[[:space:]]+DPKG_GENSYMBOLS_CHECK_LEVEL[[:space:]]*\??=).*/\1 1/' debian/rules
