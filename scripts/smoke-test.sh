@@ -30,7 +30,7 @@ apt-get update -q
 
 PKGS=()
 for p in freerdp-x11 freerdp-wayland freerdp2-x11 freerdp2-wayland remmina remmina-plugin-rdp \
-         pcscd libccid pcsc-tools libusb-1.0-0 libopenh264-8; do
+         pcscd libccid pcsc-tools libusb-1.0-0 libopenh264-8 usb-redirector tusbd-dkms; do
   if has "$p"; then PKGS+=("$p"); fi
 done
 [ ${#PKGS[@]} -gt 0 ] || fail "aucun paquet à tester dans $OUT"
