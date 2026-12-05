@@ -251,7 +251,7 @@ build_component() {
   fi
 
   # systemd-dev (Debian 13 et suivants) : avant, systemd.pc est dans le paquet systemd et udev.pc dans udev
-  if grep -q 'systemd-dev' debian/control \
+  if grep -qE '(^|[[:space:],:])systemd-dev([[:space:],(]|$)' debian/control \
      && [ -z "$(apt-cache policy systemd-dev 2> /dev/null | awk '/Candidate:/ && $2 != "(none)" {print $2}')" ]; then
     echo "::notice::$c : systemd-dev absent de $DIST, remplacé par systemd et udev"
     python3 "$CONTROL" unrelation source systemd-dev
