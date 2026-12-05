@@ -63,8 +63,13 @@ for dist in $(awk '/^Codename:/ {print $2}' "$ROOT/apt/distributions"); do
 done
 "${REPREPRO[@]}" export
 
-gpg --export "$KEYID" > "$SITE/raspberry-roms.gpg"
-gpg --armor --export "$KEYID" > "$SITE/raspberry-roms.asc"
+gpg --export-options export-minimal --export "$KEYID" > "$SITE/raspberry-roms.gpg"
+gpg --export-options export-minimal --armor --export "$KEYID" > "$SITE/raspberry-roms.asc"
+# apt de Debian 13 (sqv) refuse une clé liée par une signature SHA-1 (digest algo 2)
+if gpg --list-packets "$SITE/raspberry-roms.gpg" | grep -q 'digest algo 2,'; then
+  echo "::error::clé APT liée par une signature SHA-1 : refusée par Debian 13, à re-signer en SHA-512" >&2
+  exit 1
+fi
 cp "$ROOT/apt/index.html" "$SITE/index.html"
 touch "$SITE/.nojekyll"
 {
