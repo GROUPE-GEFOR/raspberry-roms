@@ -109,9 +109,11 @@ add_relation() { python3 "$CONTROL" relation "$@"; }
 # distribution → retirée, et la fonction correspondante désactivée (option ajoutée à DEB_CMAKE_EXTRA_FLAGS)
 drop_builddep_if_missing() {
   if [ -z "$(apt-cache policy "$1" 2> /dev/null | awk '/Candidate:/ && $2 != "(none)" {print $2}')" ]; then
-    echo "::notice::$1 absent de $DIST : retiré, $2"
+    echo "::notice::$1 absent de $DIST : retiré ${2:-}"
     python3 "$CONTROL" unrelation source "$1"
-    printf '\n# raspberry-roms : %s absent de %s\nDEB_CMAKE_EXTRA_FLAGS += %s\n' "$1" "$DIST" "$2" >> debian/rules
+    if [ -n "${2:-}" ]; then
+      printf '\n# raspberry-roms : %s absent de %s\nDEB_CMAKE_EXTRA_FLAGS += %s\n' "$1" "$DIST" "$2" >> debian/rules
+    fi
   fi
 }
 # add_maintscript <paquet> <postinst|prerm|…> <texte> : ajouté avant #DEBHELPER# (fichier créé au besoin)
