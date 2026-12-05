@@ -76,6 +76,7 @@ for line in "${LINES[@]}"; do
   new=${LATEST[$comp]}
   if [ -z "$new" ]; then echo "::warning::$comp : version upstream introuvable"; continue; fi
   current=$upstream
+  case $current in deb:*) current=${current#deb:}; current=${current%-*} ;; esac
   if [ "$current" = "-" ]; then
     current=${donor#*:}; current=${current%-*}; current=$(echo "$current" | sed -E 's/[+~](dfsg|ds|repack)[0-9]*$//')
   fi

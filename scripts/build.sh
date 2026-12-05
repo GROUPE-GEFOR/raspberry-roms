@@ -179,6 +179,14 @@ build_component() {
   local donor_up=${dv%-*}
   local up=$upstream
   [ "$up" = "-" ] && up=$(echo "$donor_up" | sed -E 's/[+~](dfsg|ds|repack)[0-9]*$//')
+  # « deb:<version Debian> » : archive orig de cette version Debian (snapshot.debian.org), utile quand
+  # le site upstream ne garde plus les anciennes versions
+  local origdeb=""
+  case $upstream in deb:*)
+    origdeb=${upstream#deb:}
+    up=$(echo "${origdeb%-*}" | sed -E 's/[+~](dfsg|ds|repack)[0-9]*$//')
+    ;;
+  esac
   local newv="${epoch}${up}-roms${REV}+deb${DEBN}"
 
   local W="$WORK/$c"
@@ -219,7 +227,17 @@ build_component() {
 
     local url=${URL//@V@/$up} tarball
     tarball=$(basename "$url")
-    if ! curl -fsSL --retry 4 --retry-delay 10 -o "$tarball" "$url"; then
+    if [ -n "$origdeb" ]; then
+      # archive orig de la version Debian indiquée, contrôlée par la somme de son .dsc
+      local odsc="${SRC}_${origdeb}.dsc" osha orig
+      fetch_debian "$SRC" "$origdeb" "$odsc"
+      read -r osha orig < <(awk '/^Checksums-Sha256:/{s=1;next} /^[^ ]/{s=0} s && $3 ~ /\.orig\.tar\./ {print $1, $3}' "$odsc")
+      [ -n "${orig:-}" ] || die "pas d'archive orig dans $odsc"
+      fetch_debian "$SRC" "$origdeb" "$orig"
+      echo "$osha  $orig" | sha256sum -c --quiet - || die "somme de $orig incorrecte"
+      echo "$c : archive $orig (Debian $origdeb)"
+      tarball=$orig; SIG=""; SUM=""
+    elif ! curl -fsSL --retry 4 --retry-delay 10 -o "$tarball" "$url"; then
       # version ancienne retirée du site : archive du tag (URL2 de composants/<nom>/conf), sans signature
       [ -n "${URL2:-}" ] || die "téléchargement de $url impossible"
       echo "::notice::$c : $url absent, archive du tag ${URL2//@V@/$up}"
