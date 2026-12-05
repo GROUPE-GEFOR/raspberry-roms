@@ -394,6 +394,18 @@ build_component() {
   if dpkg --compare-versions "$DH_VERSION" lt 12.8 && grep -qE '^execute_(before|after)_dh_' debian/rules; then
     rules_execute_to_override
   fi
+  # Avant debhelper 13, pas de substitution ${DEB_HOST_MULTIARCH} (etc.) dans les fichiers debian/*
+  if dpkg --compare-versions "$DH_VERSION" lt 13; then
+    local f v
+    for f in debian/*.install debian/*.links debian/*.dirs debian/*.docs debian/*.manpages \
+             debian/*.examples debian/not-installed; do
+      [ -f "$f" ] && grep -qE '\$\{DEB_[A-Z_]+\}' "$f" || continue
+      for v in $(grep -oE '\$\{DEB_[A-Z_]+\}' "$f" | sort -u | tr -d '${}'); do
+        sed -i "s#\${$v}#$(dpkg-architecture -q"$v")#g" "$f"
+      done
+      echo "::notice::$c : $f, variables \${DEB_…} remplacées (debhelper $DH_VERSION)"
+    done
+  fi
 
   dch --preserve --newversion "$newv" --distribution "$DIST" --force-distribution --force-bad-version \
     "raspberry-roms : $SRC $up, packaging Debian $donor (révision $REV)."
