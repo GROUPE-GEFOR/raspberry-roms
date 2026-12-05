@@ -132,7 +132,7 @@ session() {   # $1 = client, $2 = libellé, reste = arguments audio
   #  - audin « invalid format index » : le serveur de test (freerdp-shadow-cli) choisit le format du
   #    micro dans sa propre liste et non dans celle du client, limitée à PCM par format:1 ; un serveur
   #    Windows choisit dans la liste du client.
-  grep -vE 'ERRCONNECT_CONNECT_CANCELLED|audin_process_open\]: invalid format index' "$log" > "$log.filtre"
+  grep -vE 'ERRCONNECT_CONNECT_CANCELLED|channels.audin.client].*invalid format index' "$log" > "$log.filtre"
   if [ $rc -ne 124 ]; then why="la session s'est arrêtée (code $rc)"
   elif grep -qE 'ERRCONNECT|Unexpected keyword|unknown option|Failed to parse' "$log.filtre"; then why="erreur de connexion ou option refusée"
   elif grep -qE '\[(ERROR|FATAL)\]\[com\.freerdp\.channels\.(rdpsnd|audin)' "$log.filtre"; then why="erreur d'un canal audio"
