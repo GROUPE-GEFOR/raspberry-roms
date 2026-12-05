@@ -4,7 +4,8 @@
 #   docker run --rm -v "$PWD:/src" -w /src debian:<distribution> bash scripts/smoke-test.sh <distribution>
 #
 # Installation depuis un dépôt local prioritaire (comme le dépôt raspberry-roms sur les postes),
-# bibliothèques toutes résolues, FreeRDP 2 et 3 côte à côte avec update-alternatives, OpenH264,
+# bibliothèques toutes résolues, connexion RDP réelle avec les arguments des raccourcis
+# (scripts/test-freerdp.sh), FreeRDP 2 et 3 côte à côte avec update-alternatives, OpenH264,
 # pcscd, ccid et Remmina.
 # Sans pipefail : « commande | grep -q » est jugé sur grep seul (grep -q s'arrête au premier
 # résultat, la commande reçoit alors SIGPIPE).
@@ -67,6 +68,17 @@ if has freerdp2-x11; then
   grep -q 'version 2\.' /tmp/v2 || fail "xfreerdp2 /version"
   ok "xfreerdp2 : $(head -1 /tmp/v2)"
   [ ! -e /usr/bin/xfreerdp ] || [ -L /usr/bin/xfreerdp ] || fail "/usr/bin/xfreerdp n'est pas un lien"
+fi
+
+# Connexion RDP réelle avec les arguments des raccourcis (obligatoire avant toute publication)
+if has freerdp-x11 || has freerdp2-x11; then
+  echo "--- connexion RDP avec les arguments des raccourcis"
+  has freerdp-shadow-x11 || fail "freerdp-shadow-x11 absent : pas de serveur pour le test de connexion"
+  apt-get install -y -q freerdp-shadow-x11 procps > /dev/null
+  clients=()
+  if has freerdp-x11; then clients+=(xfreerdp3); fi
+  if has freerdp2-x11; then clients+=(xfreerdp2); fi
+  bash /src/scripts/test-freerdp.sh "${clients[@]}"
 fi
 
 if has freerdp-x11 && has freerdp2-x11; then

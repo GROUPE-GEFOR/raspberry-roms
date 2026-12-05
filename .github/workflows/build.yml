@@ -25,7 +25,7 @@ on:
         type: boolean
         default: true
       reprise:
-        description: "Publier les paquets d'un run précédent (son numéro), sans recompiler (optionnel)"
+        description: "Retester et publier les paquets d'un run précédent (son numéro), sans recompiler (optionnel)"
         required: false
         default: ""
 
@@ -100,8 +100,11 @@ jobs:
           path: out/${{ matrix.dist }}-${{ matrix.arch }}/
           retention-days: 30
 
+  # reprise : paquets d'un run précédent, testés à nouveau avant publication
   test:
-    if: inputs.reprise == ''
+    if: >-
+      !cancelled() && needs.prepare.result == 'success' &&
+      (needs.build.result == 'success' || (inputs.reprise != '' && needs.build.result == 'skipped'))
     needs: [prepare, build]
     strategy:
       fail-fast: false
@@ -119,6 +122,8 @@ jobs:
         with:
           name: debs-${{ matrix.dist }}-${{ matrix.arch }}
           path: out/${{ matrix.dist }}-${{ matrix.arch }}
+          run-id: ${{ inputs.reprise || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Installation et tests
         env:
           DIST: ${{ matrix.dist }}
@@ -127,11 +132,9 @@ jobs:
           docker run --rm --platform "$PLATFORM" -v "$PWD:/src" -w /src "debian:$DIST" \
             bash scripts/smoke-test.sh "$DIST"
 
+  # Publication seulement si tous les tests sont réussis (reprise comprise)
   publish:
-    # reprise : paquets d'un run précédent déjà compilés et testés
-    if: >-
-      !cancelled() && inputs.publish &&
-      (needs.test.result == 'success' || (inputs.reprise != '' && needs.test.result == 'skipped'))
+    if: ${{ !cancelled() && inputs.publish && needs.test.result == 'success' }}
     needs: test
     runs-on: ubuntu-latest
     container: debian:trixie
