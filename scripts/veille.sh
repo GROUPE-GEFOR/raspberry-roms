@@ -38,6 +38,8 @@ latest() {
     pcsc-lite)  gh_latest LudovicRousseau/PCSC '[0-9]+\.[0-9]+\.[0-9]+' ;;
     ccid)       gh_latest LudovicRousseau/CCID '[0-9]+\.[0-9]+\.[0-9]+' ;;
     pcsc-tools) gh_latest LudovicRousseau/pcsc-tools '[0-9]+\.[0-9]+\.[0-9]+' ;;
+    usb-redirector) curl -fsSL https://www.incentivespro.com/downloads/usb-redirector-linux-x86_64.tar.gz \
+                  | tar -xzO --wildcards '*/readme' | sed -n 's/.*USB Redirector for Linux v\([0-9.]*\).*/\1/p' | head -1 ;;
     *) echo "" ;;
   esac
 }

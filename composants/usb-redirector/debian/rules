@@ -1,0 +1,31 @@
+#!/usr/bin/make -f
+# USB Redirector for Linux : programmes précompilés d'Incentives Pro (propriétaires) et source du
+# module tusbd (GPL) pour DKMS.
+
+VERSION := $(shell sed -n 's/.*USB Redirector for Linux v\([0-9.]*\).*/\1/p' readme | head -1)
+B := debian/usb-redirector
+D := debian/tusbd-dkms/usr/src/tusbd-$(VERSION)
+
+%:
+	dh $@
+
+override_dh_auto_configure override_dh_auto_build override_dh_auto_test override_dh_auto_clean:
+
+override_dh_auto_install:
+	install -d $(B)/usr/sbin $(B)/lib/systemd/system $(B)/usr/share/doc/usb-redirector
+	install -m 0755 files/usbsrv files/usbsrvd-srv files/usbsrvd-cl files/usbclnt $(B)/usr/sbin/
+	install -m 0755 files/usbsrvd $(B)/usr/sbin/usbsrvd-both
+	ln -s usbsrvd-srv $(B)/usr/sbin/usbsrvd
+	install -m 0644 debian/usbsrvd.service $(B)/lib/systemd/system/usbsrvd.service
+	install -m 0644 license readme $(B)/usr/share/doc/usb-redirector/
+	install -d $(D)
+	cp -a files/modules/src/tusbd files/modules/src/public $(D)/
+	install -m 0644 files/modules/src/copying $(D)/COPYING
+	sed -e 's/@VERSION@/$(VERSION)/' debian/dkms.conf.in > $(D)/dkms.conf
+	for p in postinst prerm; do sed -e 's/@VERSION@/$(VERSION)/' debian/tusbd-dkms.$$p.in > debian/tusbd-dkms.$$p; done
+
+# Programmes propriétaires précompilés : laissés tels quels
+override_dh_strip override_dh_dwz override_dh_strip_nondeterminism:
+
+override_dh_shlibdeps:
+	dh_shlibdeps -- --ignore-missing-info

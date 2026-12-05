@@ -1,0 +1,9 @@
+PACKAGE_NAME=tusbd
+PACKAGE_VERSION=@VERSION@
+# mode serveur seul, comme sur les postes (usbsrvd = usbsrvd-srv)
+MAKE[0]="make -C tusbd KERNELDIR=$kernel_source_dir VHCI=n STUB=y CFLAGS= CXXFLAGS="
+CLEAN="make -C tusbd clean"
+BUILT_MODULE_NAME[0]=tusbd
+BUILT_MODULE_LOCATION[0]=tusbd/
+DEST_MODULE_LOCATION[0]=/extra/
+AUTOINSTALL="yes"

@@ -1,0 +1,27 @@
+Source: usb-redirector
+Section: non-free/net
+Priority: optional
+Maintainer: raspberry-roms CI <raspberry-roms@users.noreply.github.com>
+Build-Depends: debhelper (>= 9)
+Standards-Version: 4.1.0
+Homepage: https://www.incentivespro.com/usb-redirector-linux.html
+
+Package: usb-redirector
+Architecture: amd64 i386 armhf arm64
+Depends: ${shlibs:Depends}, ${misc:Depends}, psmisc, kmod, tusbd-dkms (= ${source:Version}) | tusbd-modules
+Description: USB Redirector for Linux (Incentives Pro), mode serveur
+ Partage des périphériques USB du poste vers la session RDP (canal usbrdr
+ de FreeRDP 2, client USB Redirector sous Windows).
+ .
+ Programmes usbsrv et usbsrvd (usbsrvd = usbsrvd-srv, mode serveur), unité
+ systemd usbsrvd.service (port TCP 32032, partage manuel).
+ Logiciel propriétaire d'Incentives Pro (voir /usr/share/doc/usb-redirector).
+
+Package: tusbd-dkms
+Architecture: all
+Depends: dkms, ${misc:Depends}
+Provides: tusbd-modules
+Description: module noyau tusbd de USB Redirector (source DKMS)
+ Source GPL du module tusbd, compilé par DKMS pour chaque noyau installé,
+ en mode serveur (VHCI=n STUB=y). Les en-têtes du noyau (linux-headers-*)
+ sont nécessaires à la compilation.

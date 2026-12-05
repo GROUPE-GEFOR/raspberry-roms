@@ -117,6 +117,27 @@ if has libccid; then
   ok "libccid : ifdDriverOptions 0x0037"
 fi
 
+if has usb-redirector; then
+  echo "--- usb-redirector"
+  apt-get install -y -q usb-redirector tusbd-dkms > /dev/null
+  [ "$(readlink -f /usr/sbin/usbsrvd)" = /usr/sbin/usbsrvd-srv ] || fail "usbsrvd ne pointe pas vers usbsrvd-srv (mode serveur)"
+  [ -x /usr/sbin/usbsrv ] || fail "usbsrv absent"
+  ok "usb-redirector : usbsrv, usbsrvd → usbsrvd-srv, unité usbsrvd.service"
+  v=$(dpkg-query -W -f '${Version}' tusbd-dkms); v=${v%%-*}
+  dkms status | grep -q "^tusbd/$v" || dkms status | grep -q "^tusbd, $v" || fail "tusbd $v absent de dkms"
+  # module compilé pour le noyau Debian de la distribution
+  case $ARCH in amd64) fl=amd64 ;; arm64) fl=arm64 ;; i386) fl=686-pae ;; armhf) fl=armmp ;; esac
+  if apt-get install -y -q "linux-headers-$fl" > /tmp/headers.log 2>&1; then
+    kver=$(ls -d /usr/src/linux-headers-*-"$fl" | sort -V | tail -1); kver=${kver##*/linux-headers-}
+    dkms build -m tusbd -v "$v" -k "$kver" > /tmp/dkms.log 2>&1 || true
+    dkms status -m tusbd -v "$v" -k "$kver" | grep -qE 'built|installed' \
+      || { tail -30 /tmp/dkms.log; cat /var/lib/dkms/tusbd/"$v"/build/make.log 2> /dev/null | tail -30; fail "tusbd $v ne compile pas pour le noyau $kver"; }
+    ok "tusbd $v compilé par DKMS pour le noyau Debian $kver"
+  else
+    echo "::warning::linux-headers-$fl indisponible : compilation de tusbd non vérifiée"
+  fi
+fi
+
 if has remmina; then
   xvfb-run -a remmina --version 2>&1 | tee /tmp/remmina | grep -qi remmina || fail "remmina --version"
   ok "remmina : $(grep -i remmina /tmp/remmina | head -1)"

@@ -1,0 +1,18 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: USB Redirector for Linux
+Source: https://www.incentivespro.com/usb-redirector-linux.html
+
+Files: *
+Copyright: Incentives Pro / SimplyCore LLC
+License: propriétaire
+ Programmes usbsrv, usbsrvd, usbsrvd-srv, usbsrvd-cl et usbclnt : logiciel
+ propriétaire, voir /usr/share/doc/usb-redirector/license.
+
+Files: files/modules/src/*
+Copyright: Incentives Pro / SimplyCore LLC
+License: GPL-2
+ Module noyau tusbd, voir /usr/src/tusbd-*/COPYING.
+
+Files: debian/*
+Copyright: 2026 raspberry-roms
+License: GPL-2

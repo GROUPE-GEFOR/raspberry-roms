@@ -1,0 +1,18 @@
+[Unit]
+Description=USB Redirector for Linux (mode serveur)
+After=network.target
+
+[Service]
+Type=forking
+EnvironmentFile=-/etc/sysconfig/usbsrvd
+# Réglages roms : partage manuel des périphériques, port TCP 32032
+ExecStartPre=/bin/sh -c 'if [ -f /etc/usbsrvd.conf ]; then sed -i -e "s/^\\s*startup=.*/startup=manualsharing/" -e "s/^\\s*tcpport=.*/tcpport=32032/" /etc/usbsrvd.conf; fi'
+ExecStartPre=-/sbin/modprobe usbcore
+ExecStartPre=/sbin/modprobe tusbd
+ExecStart=/usr/sbin/usbsrvd
+PIDFile=/run/usbsrvd.pid
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

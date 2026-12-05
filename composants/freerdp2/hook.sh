@@ -1,6 +1,7 @@
 # FreeRDP 2 (packaging Debian 12), installable à côté de FreeRDP 3
 #
 # - Barre flottante (floatbar) désactivée par défaut, vérifié à chaque compilation.
+# - Canal usbrdr d'USB Redirector (/vc:usbrdr), comme les anciennes compilations du script.
 # - Sans /u:, xfreerdp ne prend pas le nom de la session locale (les raccourcis donnent /u:"").
 # - OpenH264 en plus de FFmpeg pour le H.264.
 # - Clients suffixés : xfreerdp2, wlfreerdp2, et /usr/bin/freerdp2 ; /usr/bin/freerdp, xfreerdp
@@ -20,6 +21,13 @@ sed_once client/X11/xf_client.c \
 
 add_relation source Build-Depends "libopenh264-dev"
 printf '\n# raspberry-roms : OpenH264 en plus de FFmpeg\nDEB_CMAKE_EXTRA_FLAGS += -DWITH_OPENH264=ON\n' >> debian/rules
+
+# Canal usbrdr d'USB Redirector (Incentives Pro, licence Apache 2.0) : /vc:usbrdr des raccourcis
+curl -fsSL --retry 4 -o "$W/usbrdr.tgz" https://www.incentivespro.com/downloads/usb-redirector-linux-x86_64.tar.gz \
+  || die "freerdp2 : archive USB Redirector introuvable (canal usbrdr)"
+tar -xzf "$W/usbrdr.tgz" -C channels --strip-components=4 --wildcards '*/rdp/FreeRDP-2.0.0-patch/channels/usbrdr'
+[ -f channels/usbrdr/CMakeLists.txt ] || die "freerdp2 : canal usbrdr absent de l'archive USB Redirector"
+echo "freerdp2 : canal usbrdr ajouté (USB Redirector, $(sed -n 's/.*Copyright \(.*\)/\1/p' channels/usbrdr/client/usbrdr_main.c | head -1))"
 
 drop_package winpr-utils
 drop_package freerdp2-shadow-x11

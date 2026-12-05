@@ -159,6 +159,15 @@ for client in "$@"; do
     || fail "$client : FreeRDP n'est pas lié à libavcodec (pas de codecs audio FFmpeg)"
   ok "$client : codecs audio FFmpeg compilés et liés (libavcodec)"
 
+  # canal usbrdr d'USB Redirector (FreeRDP 2) : chargé sans erreur
+  if [ "$client" = xfreerdp2 ]; then
+    DISPLAY=:2 timeout 15 "$client" /u: /p: /vc:usbrdr /v:127.0.0.1:1 /cert:ignore /log-level:DEBUG > /tmp/usbrdr.log 2>&1 || true
+    if grep -iE 'usbrdr' /tmp/usbrdr.log | grep -qiE 'fail|not found|unable|error'; then
+      grep -i usbrdr /tmp/usbrdr.log | head; fail "$client : canal usbrdr (/vc:usbrdr) non chargé"
+    fi
+    ok "$client : canal usbrdr (/vc:usbrdr) chargé"
+  fi
+
   # 2. et 3. sessions, son et micro par ALSA (comme les raccourcis) puis par PulseAudio
   session "$client" alsa /sound:sys:alsa,format:1,quality:high /microphone:sys:alsa,format:1,quality:high
   session "$client" pulse /sound:sys:pulse /microphone:sys:pulse

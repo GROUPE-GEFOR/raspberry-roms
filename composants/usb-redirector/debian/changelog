@@ -1,0 +1,5 @@
+usb-redirector (0-0) UNRELEASED; urgency=medium
+
+  * Packaging raspberry-roms de USB Redirector for Linux (Incentives Pro).
+
+ -- raspberry-roms CI <raspberry-roms@users.noreply.github.com>  Sat, 05 Dec 2026 18:30:00 +0000

@@ -1,0 +1,4 @@
+SRC=usb-redirector
+# Archive « dernière version » d'Incentives Pro, une par architecture (sans numéro de version)
+URL=https://www.incentivespro.com/downloads/usb-redirector-linux-@ARCH@.tar.gz
+ARCHES="amd64:x86_64 i386:x86 armhf:arm-gnueabihf arm64:arm64"

@@ -161,10 +161,17 @@ build_component() {
   local c=$1 donor upstream
   read -r _ _ donor upstream < <(awk -v c="$c" -v d="$DIST" '!/^[[:space:]]*#/ && $1 == c && $2 == d' "$ROOT/targets.conf")
   [ -f "$ROOT/composants/$c/conf" ] || die "composants/$c/conf absent"
-  local SRC="" URL="" SIG="" SUM=""
+  local SRC="" URL="" SIG="" SUM="" ARCHES=""
   # shellcheck source=/dev/null
   . "$ROOT/composants/$c/conf"
   [ -n "$SRC" ] || die "composants/$c/conf : SRC vide"
+  # URL propre à l'architecture : ARCHES="amd64:x86_64 i386:x86 …" remplace @ARCH@
+  if [[ $URL == *@ARCH@* ]]; then
+    local ua
+    ua=$(printf '%s\n' $ARCHES | awk -F: -v a="$ARCH" '$1 == a {print $2}')
+    [ -n "$ua" ] || die "$c : pas d'archive upstream pour $ARCH (ARCHES de composants/$c/conf)"
+    URL=${URL//@ARCH@/$ua}
+  fi
 
   local epoch="" dv=$donor
   case $donor in *:*) epoch="${donor%%:*}:"; dv=${donor#*:} ;; esac
@@ -172,10 +179,23 @@ build_component() {
   local up=$upstream
   [ "$up" = "-" ] && up=$(echo "$donor_up" | sed -E 's/[+~](dfsg|ds|repack)[0-9]*$//')
   local newv="${epoch}${up}-roms${REV}+deb${DEBN}"
-  log "$c : $SRC $up → $newv (packaging Debian $donor)"
 
   local W="$WORK/$c"
   rm -rf "$W"; mkdir -p "$W"; cd "$W"
+
+  if [ "$donor" = "-" ]; then
+    # packaging propre au dépôt (composants/<nom>/debian), sans paquet Debian donneur
+    newv="${upstream}-roms${REV}+deb${DEBN}"
+    log "$c : $SRC $upstream → $newv (packaging composants/$c/debian)"
+    local tarball
+    tarball=$(basename "${URL//@V@/$upstream}")
+    curl -fsSL --retry 4 --retry-delay 10 -o "$tarball" "${URL//@V@/$upstream}" || die "téléchargement de $URL impossible"
+    mkdir src
+    tar -xf "$tarball" -C src --strip-components=1
+    cp -a "$ROOT/composants/$c/debian" src/debian
+    cd src
+  else
+  log "$c : $SRC $up → $newv (packaging Debian $donor)"
   local dsc="${SRC}_${dv}.dsc"
   fetch_debian "$SRC" "$donor" "$dsc"
 
@@ -239,6 +259,7 @@ build_component() {
       fi
     done
   fi
+  fi   # packaging donneur
 
   # Niveau de compatibilité debhelper du donneur (ex. 14 en unstable) absent de la distribution :
   # le plus haut disponible

@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = configure ]; then
+	dkms add -m tusbd -v @VERSION@ > /dev/null 2>&1 || true
+	# compilation pour chaque noyau dont les en-têtes sont installés
+	for d in /lib/modules/*; do
+		k=${d##*/}
+		[ -e "$d/build/Makefile" ] || continue
+		if dkms build -m tusbd -v @VERSION@ -k "$k" && dkms install -m tusbd -v @VERSION@ -k "$k" --force; then
+			echo "tusbd @VERSION@ compilé pour le noyau $k"
+		else
+			echo "tusbd : compilation impossible pour le noyau $k (voir /var/lib/dkms/tusbd)" >&2
+		fi
+	done
+fi
+
+#DEBHELPER#
+
+exit 0
