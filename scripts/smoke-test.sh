@@ -74,8 +74,12 @@ fi
 # Connexion RDP réelle avec les arguments des raccourcis (obligatoire avant toute publication)
 if has freerdp-x11 || has freerdp2-x11; then
   echo "--- connexion RDP avec les arguments des raccourcis"
-  has freerdp-shadow-x11 || fail "freerdp-shadow-x11 absent : pas de serveur pour le test de connexion"
-  apt-get install -y -q freerdp-shadow-x11 procps pulseaudio pulseaudio-utils libasound2-plugins > /dev/null
+  # serveur de test : celui de FreeRDP 3, ou de FreeRDP 2 s'il est seul (Debian 8 et 9)
+  if has freerdp-shadow-x11; then shadow=freerdp-shadow-x11
+  elif has freerdp2-shadow-x11 && ! has freerdp-x11; then shadow=freerdp2-shadow-x11
+  else fail "freerdp-shadow-x11 absent : pas de serveur pour le test de connexion"
+  fi
+  apt-get install -y -q "$shadow" procps pulseaudio pulseaudio-utils libasound2-plugins > /dev/null
   clients=()
   if has freerdp-x11; then clients+=(xfreerdp3); fi
   if has freerdp2-x11; then clients+=(xfreerdp2); fi
@@ -142,8 +146,15 @@ fi
 if has remmina; then
   xvfb-run -a remmina --version 2>&1 | tee /tmp/remmina | grep -qi remmina || fail "remmina --version"
   ok "remmina : $(grep -i remmina /tmp/remmina | head -1)"
-  ldd /usr/lib/*/remmina/plugins/remmina-plugin-rdp.so | grep -q libfreerdp3 || fail "Remmina n'est pas lié à FreeRDP 3"
-  ok "greffon RDP de Remmina lié à FreeRDP 3"
+  # lié à FreeRDP 3 ; à FreeRDP 2 sur Debian 8 et 9 (pas de FreeRDP 3)
+  if has freerdp-x11; then n=3; else n=2; fi
+  ldd /usr/lib/*/remmina/plugins/remmina-plugin-rdp.so | grep -q "libfreerdp$n" || fail "Remmina n'est pas lié à FreeRDP $n"
+  ok "greffon RDP de Remmina lié à FreeRDP $n"
+fi
+
+if has freerdp2-x11 && ! has freerdp-x11; then
+  [ "$(readlink -f /usr/bin/xfreerdp)" = /usr/bin/xfreerdp2 ] || fail "FreeRDP 2 seul : xfreerdp ne pointe pas vers xfreerdp2"
+  ok "FreeRDP 2 seul : freerdp et xfreerdp → FreeRDP 2"
 fi
 
 echo

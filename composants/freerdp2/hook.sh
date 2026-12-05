@@ -6,7 +6,7 @@
 # - OpenH264 en plus de FFmpeg pour le H.264.
 # - Clients suffixés : xfreerdp2, wlfreerdp2, et /usr/bin/freerdp2 ; /usr/bin/freerdp, xfreerdp
 #   et wlfreerdp sont gérés par update-alternatives (groupe « freerdp », priorité 20 < FreeRDP 3).
-# - winpr-utils et freerdp2-shadow-x11 ne sont pas produits : mêmes fichiers que ceux de FreeRDP 3.
+# - winpr-utils et freerdp2-shadow-x11 ne sont pas produits quand FreeRDP 3 l'est (mêmes fichiers).
 
 # FFmpeg 7 et suivants (Debian 13) : l'API audio utilisée par FreeRDP 2 n'existe plus. Sans son,
 # FreeRDP 2 ne sert à rien : pas de FreeRDP 2 sur ces distributions (retiré de targets.conf).
@@ -31,9 +31,14 @@ tar -xzf "$W/usbrdr.tgz" -C channels --strip-components=4 --wildcards '*/rdp/Fre
 echo 'usr/lib/*/freerdp2/libusbrdr-client.a' >> debian/not-installed
 echo "freerdp2 : canal usbrdr ajouté (USB Redirector, $(sed -n 's/.*Copyright \(.*\)/\1/p' channels/usbrdr/client/usbrdr_main.c | head -1))"
 
-drop_package winpr-utils
-drop_package freerdp2-shadow-x11
-del_relation freerdp2-dev winpr-utils
+if awk -v d="$DIST" '!/^[[:space:]]*#/ && $1 == "freerdp3" && $2 == d' "$ROOT/targets.conf" | grep -q .; then
+  drop_package winpr-utils
+  drop_package freerdp2-shadow-x11
+  del_relation freerdp2-dev winpr-utils
+else
+  # FreeRDP 2 seul (Debian 8 et 9) : outils et serveur shadow gardés (serveur du test de connexion)
+  echo "::notice::freerdp2 : pas de FreeRDP 3 sur $DIST, winpr-utils et freerdp2-shadow-x11 gardés"
+fi
 # freerdp-x11 était le paquet de FreeRDP 1 ; c'est maintenant celui de FreeRDP 3 (packaging unstable)
 del_relation freerdp2-x11 freerdp-x11
 
