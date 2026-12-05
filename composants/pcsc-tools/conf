@@ -1,3 +1,4 @@
 SRC=pcsc-tools
 URL=https://pcsc-tools.apdu.fr/pcsc-tools-@V@.tar.bz2
 SIG=@URL@.asc
+URL2=https://github.com/LudovicRousseau/pcsc-tools/archive/refs/tags/@V@.tar.gz

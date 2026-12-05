@@ -1,3 +1,4 @@
 SRC=ccid
 URL=https://ccid.apdu.fr/files/ccid-@V@.tar.xz
 SIG=@URL@.asc
+URL2=https://github.com/LudovicRousseau/CCID/archive/refs/tags/@V@.tar.gz

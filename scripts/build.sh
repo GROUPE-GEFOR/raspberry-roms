@@ -162,7 +162,7 @@ build_component() {
   local c=$1 donor upstream
   read -r _ _ donor upstream < <(awk -v c="$c" -v d="$DIST" '!/^[[:space:]]*#/ && $1 == c && $2 == d' "$ROOT/targets.conf")
   [ -f "$ROOT/composants/$c/conf" ] || die "composants/$c/conf absent"
-  local SRC="" URL="" SIG="" SUM="" ARCHES=""
+  local SRC="" URL="" URL2="" SIG="" SUM="" ARCHES=""
   # shellcheck source=/dev/null
   . "$ROOT/composants/$c/conf"
   [ -n "$SRC" ] || die "composants/$c/conf : SRC vide"
@@ -219,7 +219,13 @@ build_component() {
 
     local url=${URL//@V@/$up} tarball
     tarball=$(basename "$url")
-    curl -fsSL --retry 4 --retry-delay 10 -o "$tarball" "$url" || die "téléchargement de $url impossible"
+    if ! curl -fsSL --retry 4 --retry-delay 10 -o "$tarball" "$url"; then
+      # version ancienne retirée du site : archive du tag (URL2 de composants/<nom>/conf), sans signature
+      [ -n "${URL2:-}" ] || die "téléchargement de $url impossible"
+      echo "::notice::$c : $url absent, archive du tag ${URL2//@V@/$up}"
+      url=${URL2//@V@/$up}; tarball=$(basename "$url"); SIG=""; SUM=""
+      curl -fsSL --retry 4 --retry-delay 10 -o "$tarball" "$url" || die "téléchargement de $url impossible"
+    fi
     mkdir src
     tar -xf "$tarball" -C src --strip-components=1
     tar -xf "$debtar" -C src
