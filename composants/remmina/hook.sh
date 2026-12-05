@@ -64,4 +64,6 @@ if [ -n "$cm" ] && dpkg --compare-versions "$cm" lt 3.10; then
   sed_once CMakeLists.txt "s/^cmake_minimum_required\(VERSION [0-9.]+\)/cmake_minimum_required(VERSION $cmv)/"
   cmake_opt WITH_PYTHONLIBS=OFF
   if grep -q 'python3-dev' debian/control; then del_relation source python3-dev; fi
+  # project(DESCRIPTION …) : CMake 3.9 et suivants
+  if dpkg --compare-versions "$cm" lt 3.9; then sed_once CMakeLists.txt '/^ *DESCRIPTION "[^"]*" *$/d'; fi
 fi
