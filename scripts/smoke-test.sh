@@ -65,7 +65,7 @@ if has freerdp-x11; then
   ok "FreeRDP 3 lié à OpenH264"
 fi
 if has freerdp2-x11; then
-  xvfb-run -a xfreerdp2 /version 2>&1 | tee /tmp/v2
+  xvfb-run -a -s "-screen 0 1280x1024x24" xfreerdp2 /version 2>&1 | tee /tmp/v2
   grep -q 'version 2\.' /tmp/v2 || fail "xfreerdp2 /version"
   ok "xfreerdp2 : $(head -1 /tmp/v2)"
   [ ! -e /usr/bin/xfreerdp ] || [ -L /usr/bin/xfreerdp ] || fail "/usr/bin/xfreerdp n'est pas un lien"
@@ -94,15 +94,15 @@ if has freerdp-x11 && has freerdp2-x11; then
   ok "par défaut : freerdp et xfreerdp → FreeRDP 3"
   update-alternatives --set freerdp /usr/bin/freerdp2
   [ "$(readlink -f /usr/bin/xfreerdp)" = /usr/bin/xfreerdp2 ] || fail "bascule vers FreeRDP 2"
-  xvfb-run -a xfreerdp /version 2>&1 | grep -q 'version 2\.' || fail "xfreerdp après bascule vers FreeRDP 2"
+  xvfb-run -a -s "-screen 0 1280x1024x24" xfreerdp /version 2>&1 | grep -q 'version 2\.' || fail "xfreerdp après bascule vers FreeRDP 2"
   [ "$(readlink -f /usr/bin/wlfreerdp)" = /usr/bin/wlfreerdp2 ] || fail "wlfreerdp après bascule vers FreeRDP 2"
   ok "bascule vers FreeRDP 2 (xfreerdp, wlfreerdp)"
   update-alternatives --auto freerdp
-  xvfb-run -a xfreerdp /version 2>&1 | grep -q 'version 3\.' || fail "retour automatique à FreeRDP 3"
+  xvfb-run -a -s "-screen 0 1280x1024x24" xfreerdp /version 2>&1 | grep -q 'version 3\.' || fail "retour automatique à FreeRDP 3"
   ok "retour automatique à FreeRDP 3"
   apt-get remove -y -q freerdp2-x11 freerdp2-wayland > /dev/null
   update-alternatives --display freerdp | grep -q freerdp2 && fail "FreeRDP 2 encore dans les alternatives après sa désinstallation"
-  xvfb-run -a xfreerdp /version 2>&1 | grep -q 'version 3\.' || fail "xfreerdp après désinstallation de FreeRDP 2"
+  xvfb-run -a -s "-screen 0 1280x1024x24" xfreerdp /version 2>&1 | grep -q 'version 3\.' || fail "xfreerdp après désinstallation de FreeRDP 2"
   ok "désinstallation de FreeRDP 2 : FreeRDP 3 reste en place"
 fi
 
@@ -153,7 +153,7 @@ if has usb-redirector; then
 fi
 
 if has remmina; then
-  xvfb-run -a remmina --version 2>&1 | tee /tmp/remmina | grep -qi remmina || fail "remmina --version"
+  xvfb-run -a -s "-screen 0 1280x1024x24" remmina --version 2>&1 | tee /tmp/remmina | grep -qi remmina || fail "remmina --version"
   ok "remmina : $(grep -i remmina /tmp/remmina | head -1)"
   # lié à FreeRDP 3 ; à FreeRDP 2 sur Debian 8 et 9 (pas de FreeRDP 3)
   if has freerdp-x11; then n=3; else n=2; fi
