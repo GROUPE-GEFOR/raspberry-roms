@@ -317,6 +317,16 @@ build_component() {
 
   log "$c : dépendances de compilation"
   apt-get build-dep -y -q ./
+  # Distributions anciennes : meson des backports si le projet en demande un plus récent
+  if grep -q 'meson' debian/control && [ -f meson.build ]; then
+    local mreq mhave
+    mreq=$(grep -oE "meson_version *: *'>= *[0-9.]+" meson.build | grep -oE '[0-9.]+$' | head -1)
+    mhave=$(dpkg-query -W -f '${Version}' meson 2> /dev/null | sed 's/-.*//')
+    if [ -n "$mreq" ] && [ -n "$mhave" ] && dpkg --compare-versions "$mhave" lt "$mreq"; then
+      echo "::notice::$c : meson $mhave < $mreq demandé, meson des backports de $DIST"
+      apt-get install -y -q -t "$DIST-backports" meson || die "$c : meson >= $mreq introuvable pour $DIST"
+    fi
+  fi
 
   log "$c : compilation ($(nproc) processeurs)"
   export DEB_BUILD_OPTIONS="nocheck noautodbgsym parallel=$(nproc)"

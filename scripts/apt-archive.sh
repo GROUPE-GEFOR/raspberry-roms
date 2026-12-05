@@ -10,6 +10,8 @@ case ${1:?distribution} in
       echo "deb http://archive.debian.org/debian-security $1-security main"
       echo "deb http://archive.debian.org/debian-security $1/updates main"
       [ "$1" = jessie ] || echo "deb http://archive.debian.org/debian $1-updates main"
+      # backports : outils de compilation plus récents (meson…), seulement à la demande (-t)
+      echo "deb http://archive.debian.org/debian $1-backports main"
     } > /etc/apt/sources.list
     # jessie et stretch : le suffixe -security n'existe pas (dist/updates), buster et bullseye : l'inverse
     case $1 in
