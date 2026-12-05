@@ -332,6 +332,15 @@ build_component() {
     python3 "$CONTROL" unrelation source debhelper-compat
     python3 "$CONTROL" relation source Build-Depends "debhelper (>= 9)"
     echo "$lvl" > debian/compat
+    # niveau <= 10 : dh_installdocs, dh_installexamples, dh_installman ne cherchent pas dans debian/tmp
+    local f
+    for f in debian/*.docs debian/*.examples debian/*.manpages; do
+      [ -f "$f" ] || continue
+      if grep -qE '^usr/' "$f"; then
+        sed -i -E 's#^usr/#debian/tmp/usr/#' "$f"
+        echo "::notice::$c : $f, chemins en debian/tmp (niveau debhelper $lvl)"
+      fi
+    done
   fi
   DH_VERSION=$(apt-cache policy debhelper | awk '/Candidate:/ {print $2}')
 
