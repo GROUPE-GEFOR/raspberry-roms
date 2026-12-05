@@ -73,6 +73,11 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v7
+      # Les runners ARM de GitHub n'exécutent pas le 32 bits ARM : armhf passe par QEMU (plus lent)
+      - if: matrix.arch == 'armhf'
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm
       - name: Compilation
         env:
           DIST: ${{ matrix.dist }}
@@ -96,9 +101,13 @@ jobs:
       matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     name: test ${{ matrix.dist }}-${{ matrix.arch }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
+      - if: matrix.arch == 'armhf'
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm
       - uses: actions/download-artifact@v8
         with:
           name: debs-${{ matrix.dist }}-${{ matrix.arch }}
