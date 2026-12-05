@@ -30,9 +30,9 @@ case ${1:?distribution} in
       # backports : outils de compilation plus récents (meson…), seulement à la demande (-t)
       echo "deb http://archive.debian.org/debian $1-backports main"
     } > /etc/apt/sources.list
-    # jessie et stretch : le suffixe -security n'existe pas (dist/updates), buster et bullseye : l'inverse
+    # jusqu'à buster : sécurité en dist/updates ; depuis bullseye : dist-security
     case $1 in
-      jessie|stretch) sed -i "/$1-security/d" /etc/apt/sources.list ;;
+      jessie|stretch|buster) sed -i "/$1-security/d" /etc/apt/sources.list ;;
       *) sed -i "\#$1/updates#d" /etc/apt/sources.list ;;
     esac
     # fichiers Release figés : date de validité dépassée
