@@ -4,6 +4,9 @@
 #   . scripts/apt-archive.sh <distribution>
 # Définit aussi apt_update_retry : apt-get update réessayé (pannes DNS passagères des runners).
 
+# Téléchargements des paquets réessayés (coupures passagères d'archive.debian.org, surtout sous QEMU)
+echo 'Acquire::Retries "5";' > /etc/apt/apt.conf.d/80retries
+
 apt_update_retry() {
   local i
   for i in 1 2 3 4 5; do
