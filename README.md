@@ -6,7 +6,9 @@ Compilation automatique des composants des postes de connexion RDP (Raspberry Pi
 
 Raspberry Pi OS utilise les mêmes paquets : armhf pour les Pi 3 et 4 en 32 bits, arm64 pour les Pi 3, 4 et 5 en 64 bits.
 
-> Validation en cours : Debian 13 trixie amd64 d'abord, puis les autres architectures, puis les versions précédentes de Debian.
+FreeRDP 2 n'est pas compilé pour Debian 13 : la version 2.11 ne gère pas l'audio de FFmpeg 7, et sans son elle ne sert à rien. Sur Debian 8 et 9, seul FreeRDP 2 est compilé (FreeRDP 3 demande des bibliothèques plus récentes).
+
+> Validation en cours : Debian 13 trixie (amd64, puis armhf et arm64), puis les versions précédentes de Debian.
 
 ## Compiler
 
@@ -38,8 +40,8 @@ Les adaptations roms sont dans `composants/<composant>/hook.sh` :
 
 | Composant | Adaptation |
 |---|---|
-| freerdp3 | clients `xfreerdp3`, `wlfreerdp3`, `sdl-freerdp3` et `/usr/bin/freerdp3` ; `freerdp`, `xfreerdp`, `wlfreerdp` par `update-alternatives` (priorité 30) ; OpenH264 en plus de FFmpeg ; pas de nom d'utilisateur local par défaut |
-| freerdp2 | clients `xfreerdp2`, `wlfreerdp2` et `/usr/bin/freerdp2` ; mêmes alternatives (priorité 20) ; OpenH264 ; pas de nom d'utilisateur local par défaut ; `winpr-utils` et `freerdp2-shadow-x11` non produits (fichiers communs avec FreeRDP 3) |
+| freerdp3 | barre flottante désactivée par défaut (vérifié à chaque compilation) ; clients `xfreerdp3`, `wlfreerdp3`, `sdl-freerdp3` et `/usr/bin/freerdp3` ; `freerdp`, `xfreerdp`, `wlfreerdp` par `update-alternatives` (priorité 30) ; OpenH264 en plus de FFmpeg ; pas de nom d'utilisateur local par défaut |
+| freerdp2 | pas sur Debian 13 (arrêt si FFmpeg ≥ 7) ; barre flottante désactivée par défaut ; clients `xfreerdp2`, `wlfreerdp2` et `/usr/bin/freerdp2` ; mêmes alternatives (priorité 20) ; OpenH264 ; pas de nom d'utilisateur local par défaut ; `winpr-utils` et `freerdp2-shadow-x11` non produits (fichiers communs avec FreeRDP 3) |
 | openh264 | `libopenh264-cisco8` non produit : comme Debian, on distribue notre compilation |
 | ccid | `ifdDriverOptions` à `0x0037` |
 | pcsc-lite | `pcscd` sans arrêt automatique (`--auto-exit`) |
@@ -51,7 +53,7 @@ Les adaptations roms sont dans `composants/<composant>/hook.sh` :
    - les patches Debian déjà intégrés dans la version upstream sont retirés ; un patch qui ne s'applique plus arrête la compilation ;
    - adaptations roms, puis `dpkg-buildpackage -b` (tests désactivés : `nocheck`).
 2. **Test** ([`scripts/smoke-test.sh`](scripts/smoke-test.sh)), dans un conteneur neuf : installation depuis un dépôt local prioritaire, bibliothèques toutes résolues, `xfreerdp2` et `xfreerdp3`, bascule `update-alternatives` dans les deux sens et désinstallation de FreeRDP 2, lien avec OpenH264, démarrage de `pcscd`, réglage de ccid, `remmina --version`.
-3. **Publication** ([`scripts/publish-apt.sh`](scripts/publish-apt.sh)) : Release GitHub avec tous les paquets, et dépôt APT signé (reprepro) sur la branche `gh-pages`, composant `main`. Le dépôt APT ne garde que la dernière version de chaque paquet ; les précédentes restent dans les Releases.
+3. **Publication** ([`scripts/publish-apt.sh`](scripts/publish-apt.sh)) : Release GitHub avec tous les paquets, et dépôt APT signé (reprepro) sur la branche `gh-pages`, composant `main`. Le dépôt APT ne garde que la dernière version de chaque paquet ; les précédentes restent dans les Releases. Un composant retiré de `targets.conf` pour une distribution est retiré du dépôt APT à la publication suivante.
 
 ## Installer sur un poste
 

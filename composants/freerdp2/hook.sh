@@ -1,26 +1,25 @@
 # FreeRDP 2 (packaging Debian 12), installable à côté de FreeRDP 3
 #
+# - Barre flottante (floatbar) désactivée par défaut, vérifié à chaque compilation.
 # - Sans /u:, xfreerdp ne prend pas le nom de la session locale (les raccourcis donnent /u:"").
 # - OpenH264 en plus de FFmpeg pour le H.264.
 # - Clients suffixés : xfreerdp2, wlfreerdp2, et /usr/bin/freerdp2 ; /usr/bin/freerdp, xfreerdp
 #   et wlfreerdp sont gérés par update-alternatives (groupe « freerdp », priorité 20 < FreeRDP 3).
 # - winpr-utils et freerdp2-shadow-x11 ne sont pas produits : mêmes fichiers que ceux de FreeRDP 3.
 
+# FFmpeg 7 et suivants (Debian 13) : l'API audio utilisée par FreeRDP 2 n'existe plus. Sans son,
+# FreeRDP 2 ne sert à rien : pas de FreeRDP 2 sur ces distributions (retiré de targets.conf).
+avc=$(apt-cache policy libavcodec-dev | awk '/Candidate:/ {print $2}')
+if [ -n "$avc" ] && dpkg --compare-versions "$avc" ge 7:7; then
+  die "freerdp2 : FFmpeg $avc sur $DIST, FreeRDP 2 n'y aurait pas de son (à retirer de targets.conf)"
+fi
+
+freerdp_floatbar_off
 sed_once client/X11/xf_client.c \
   's/^([[:space:]]*if \(!settings->Username && !settings->CredentialsFromStdin && !settings->SmartcardLogon)\)$/\1 \&\& 0)/'
 
 add_relation source Build-Depends "libopenh264-dev"
 printf '\n# raspberry-roms : OpenH264 en plus de FFmpeg\nDEB_CMAKE_EXTRA_FLAGS += -DWITH_OPENH264=ON\n' >> debian/rules
-# GCC 14 (Debian 13) : ces avertissements sont devenus des erreurs, le code de FreeRDP 2 les déclenche
-printf '\n# raspberry-roms : FreeRDP 2 avec GCC 14 et suivants\nCFLAGS += -Wno-error=incompatible-pointer-types -Wno-error=int-conversion\n' >> debian/rules
-
-# FFmpeg 7 et suivants (Debian 13) : l'API audio utilisée par dsp_ffmpeg.c de FreeRDP 2 n'existe plus.
-# Codecs audio par FFmpeg désactivés ; le H.264 par FFmpeg et OpenH264 reste actif.
-avc=$(apt-cache policy libavcodec-dev | awk '/Candidate:/ {print $2}')
-if [ -n "$avc" ] && dpkg --compare-versions "$avc" ge 7:7; then
-  echo "::notice::freerdp2 : FFmpeg $avc, codecs audio FFmpeg désactivés (WITH_DSP_FFMPEG=OFF)"
-  printf '\n# raspberry-roms : FFmpeg >= 7\nDEB_CMAKE_EXTRA_FLAGS += -DWITH_DSP_FFMPEG=OFF\n' >> debian/rules
-fi
 
 drop_package winpr-utils
 drop_package freerdp2-shadow-x11

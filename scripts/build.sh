@@ -137,6 +137,19 @@ open(f, "w", encoding="utf-8").write(text)
 EOF
   chmod 0755 "$f"
 }
+# freerdp_floatbar_off : barre flottante de FreeRDP jamais activée par défaut (sources FreeRDP 2 ou 3).
+# Les versions anciennes l'activaient : elle est alors désactivée ; dans tous les cas, une activation
+# par défaut restante arrête la compilation.
+freerdp_floatbar_off() {
+  sed -i -E 's/(\{ *"floatbar", *COMMAND_LINE_VALUE_BOOL, *NULL, *)BoolValueTrue/\1BoolValueFalse/' client/common/cmdline.h
+  sed -i -E 's/(settings->Floatbar *= *)TRUE/\1FALSE/' libfreerdp/core/settings.c
+  if grep -qE '"floatbar", *COMMAND_LINE_VALUE_BOOL, *NULL, *BoolValueTrue' client/common/cmdline.h \
+     || grep -qE 'settings->Floatbar *= *(TRUE|[1-9]|0x0*[1-9a-fA-F])' libfreerdp/core/settings.c \
+     || grep -qE 'FreeRDP_Floatbar, *(TRUE|[1-9]|0x0*[1-9a-fA-F])' libfreerdp/core/settings.c; then
+    die "FreeRDP : barre flottante activée par défaut dans ces sources (à désactiver dans le hook)"
+  fi
+  echo "FreeRDP : barre flottante désactivée par défaut (vérifié)"
+}
 # rules_target <cible> <commandes…> : ajoute une cible à debian/rules (refusée si elle existe déjà)
 rules_target() {
   local t=$1; shift

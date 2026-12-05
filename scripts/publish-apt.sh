@@ -34,6 +34,18 @@ for dir in "$DL"/debs-*; do
   echo "--- $dist / $arch : ${#debs[@]} paquets"
   "${REPREPRO[@]}" -C main includedeb "$dist" "${debs[@]}"
 done
+# Composant retiré de targets.conf pour une distribution (ex. freerdp2 sur trixie) : ses paquets
+# sont retirés du dépôt APT (ils restent dans les Releases)
+for dist in $(awk '/^Codename:/ {print $2}' "$ROOT/apt/distributions"); do
+  allowed=$(awk -v d="$dist" '!/^[[:space:]]*#/ && NF && $2 == d {print $1}' "$ROOT/targets.conf" \
+            | while read -r c; do (SRC=""; . "$ROOT/composants/$c/conf"; echo "$SRC"); done)
+  for src in $("${REPREPRO[@]}" --list-format '${$source}\n' list "$dist" | sort -u); do
+    if ! printf '%s\n' "$allowed" | grep -qxF "$src"; then
+      echo "--- $dist : paquet source $src retiré du dépôt (absent de targets.conf)"
+      "${REPREPRO[@]}" removesrc "$dist" "$src"
+    fi
+  done
+done
 "${REPREPRO[@]}" export
 
 gpg --export "$KEYID" > "$SITE/raspberry-roms.gpg"

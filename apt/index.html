@@ -31,12 +31,12 @@
 <h2>Distributions et architectures</h2>
 <div class="wrap"><table>
 <tr><th>Debian</th><th>Architectures</th><th>FreeRDP</th></tr>
-<tr><td>13 trixie</td><td>amd64, armhf, arm64</td><td>2 et 3</td></tr>
+<tr><td>13 trixie</td><td>amd64, armhf, arm64</td><td>3 seulement (FreeRDP 2 n'a pas de son avec FFmpeg 7)</td></tr>
 <tr><td>12 bookworm, 11 bullseye, 10 buster</td><td>i386, amd64, armhf, arm64</td><td>2 et 3</td></tr>
 <tr><td>9 stretch, 8 jessie</td><td>i386, amd64, armhf, arm64</td><td>2 seulement</td></tr>
 </table></div>
 <p>Raspberry Pi OS utilise les mêmes paquets : armhf pour les Pi 3 et 4 en 32 bits, arm64 pour les Pi 3, 4 et 5 en 64 bits. Liste à jour des paquets publiés : <a href="paquets.txt">paquets.txt</a>.</p>
-<p class="note">Validation en cours : seule la cible <strong>Debian 13 trixie amd64</strong> est publiée pour l'instant.</p>
+<p class="note">Validation en cours : seul <strong>Debian 13 trixie</strong> (amd64, armhf, arm64) est publié pour l'instant.</p>
 
 <h2>Installation</h2>
 <pre><code id="cmds">install -d /etc/apt/keyrings
@@ -58,11 +58,13 @@ Pin-Priority: 1001
 EOF
 
 apt update
-apt install freerdp-x11 freerdp2-x11 remmina remmina-plugin-rdp pcscd libccid pcsc-tools</code></pre>
+apt install freerdp-x11 remmina remmina-plugin-rdp pcscd libccid pcsc-tools
+# FreeRDP 2 en plus (Debian 12 et versions précédentes)
+[ "$(. /etc/os-release; echo $VERSION_ID)" -lt 13 ] &amp;&amp; apt install freerdp2-x11</code></pre>
 <button id="copy" type="button">Copier les commandes</button>
 
 <h2>Choisir FreeRDP 2 ou FreeRDP 3</h2>
-<p>Les deux versions s'installent ensemble : <code>xfreerdp2</code> et <code>freerdp2</code>, <code>xfreerdp3</code> et <code>freerdp3</code>. Les commandes <code>freerdp</code>, <code>xfreerdp</code> et <code>wlfreerdp</code> suivent <code>update-alternatives</code>, avec FreeRDP 3 par défaut.</p>
+<p>Jusqu'à Debian 12, les deux versions s'installent ensemble : <code>xfreerdp2</code> et <code>freerdp2</code>, <code>xfreerdp3</code> et <code>freerdp3</code>. Les commandes <code>freerdp</code>, <code>xfreerdp</code> et <code>wlfreerdp</code> suivent <code>update-alternatives</code>, avec FreeRDP 3 par défaut.</p>
 <pre><code>update-alternatives --display freerdp            # version utilisée
 update-alternatives --set freerdp /usr/bin/freerdp2   # passer à FreeRDP 2
 update-alternatives --auto freerdp               # revenir au choix par défaut (FreeRDP 3)</code></pre>

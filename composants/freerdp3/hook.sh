@@ -1,11 +1,13 @@
 # FreeRDP 3 (packaging Debian unstable : clients freerdp-x11, freerdp-wayland, freerdp-sdl)
 #
+# - Barre flottante (floatbar) désactivée par défaut, vérifié à chaque compilation.
 # - Sans /u:, xfreerdp ne prend pas le nom de la session locale (les raccourcis donnent /u:"").
 # - OpenH264 en plus de FFmpeg pour le H.264.
 # - Clients suffixés : xfreerdp3, wlfreerdp3, sdl-freerdp3, et /usr/bin/freerdp3.
 #   /usr/bin/freerdp, xfreerdp, wlfreerdp et sdl-freerdp sont gérés par update-alternatives
 #   (groupe « freerdp ») : FreeRDP 3 priorité 30, FreeRDP 2 priorité 20 (FreeRDP 3 par défaut).
 
+freerdp_floatbar_off
 sed_once client/X11/xf_client.c \
   's/^([[:space:]]*!freerdp_settings_get_bool\(settings, FreeRDP_SmartcardLogon\))\)$/\1 \&\& 0)/'
 
