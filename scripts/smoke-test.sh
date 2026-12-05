@@ -74,7 +74,7 @@ fi
 if has freerdp-x11 || has freerdp2-x11; then
   echo "--- connexion RDP avec les arguments des raccourcis"
   has freerdp-shadow-x11 || fail "freerdp-shadow-x11 absent : pas de serveur pour le test de connexion"
-  apt-get install -y -q freerdp-shadow-x11 procps > /dev/null
+  apt-get install -y -q freerdp-shadow-x11 procps pulseaudio pulseaudio-utils libasound2-plugins > /dev/null
   clients=()
   if has freerdp-x11; then clients+=(xfreerdp3); fi
   if has freerdp2-x11; then clients+=(xfreerdp2); fi

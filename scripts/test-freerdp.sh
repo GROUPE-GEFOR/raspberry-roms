@@ -1,13 +1,20 @@
 #!/bin/bash
-# Test de connexion réelle de FreeRDP avec les arguments des raccourcis des postes, appelé par
-# smoke-test.sh (paquets déjà installés) :
+# Test fonctionnel de FreeRDP, appelé par smoke-test.sh (paquets déjà installés) :
 #
 #   scripts/test-freerdp.sh <client> [...]     ex. : scripts/test-freerdp.sh xfreerdp3 xfreerdp2
 #
-# Serveur : freerdp-shadow-cli (FreeRDP 3) qui partage un écran Xvfb, sans authentification.
-# Client : sur un second écran Xvfb, avec les options de gen-xfreerdp-desktop.sh (toutes à la fois)
-# et celle du script d'exclusion USB (/video). Réussite : la session tient DUREE secondes
-# (arrêtée par timeout), sans erreur de connexion ni option refusée.
+# Serveur : freerdp-shadow-cli (FreeRDP 3) qui partage un écran Xvfb, sans authentification ;
+# il active les canaux audio rdpsnd (son) et audin (micro) demandés par le client.
+# Audio : PulseAudio factice (sortie null) ; ALSA est redirigé vers lui (son, micro et volume).
+#
+# Pour chaque client :
+#  1. codecs audio FFmpeg (AAC, MP3, GSM…) compilés et liés : sinon, pas de son (cas de FreeRDP 2
+#     avec FFmpeg 7) ;
+#  2. session avec les arguments des raccourcis (gen-xfreerdp-desktop.sh, toutes les options à la
+#     fois, et /video du script d'exclusion USB), son et micro par ALSA ;
+#  3. même session, son et micro par PulseAudio.
+# Réussite d'une session : elle tient DUREE secondes (arrêtée par timeout), sans erreur de connexion
+# ni option refusée, et les canaux rdpsnd et audin sont chargés sans erreur.
 set -eu
 
 DUREE=20
@@ -15,8 +22,15 @@ PORT=3389
 fail() { echo "::error::ÉCHEC $*" >&2; exit 1; }
 ok()   { echo "OK   $*"; }
 
-# Son et micro sur le périphérique ALSA « null » (pas de carte son dans le conteneur)
-printf 'pcm.!default { type null }\n' > /etc/asound.conf
+# --- audio factice : PulseAudio (sortie null) et ALSA par PulseAudio
+export PULSE_SERVER=unix:/tmp/pulse.sock
+pulseaudio --daemonize=yes --exit-idle-time=-1 --disallow-exit --system=false -n \
+  --load="module-native-protocol-unix auth-anonymous=1 socket=/tmp/pulse.sock" \
+  --load="module-null-sink sink_name=nul" --load="module-always-sink" > /tmp/pulse.log 2>&1 \
+  || { cat /tmp/pulse.log; fail "PulseAudio factice ne démarre pas"; }
+pactl set-default-source nul.monitor 2> /dev/null || true
+printf 'pcm.!default { type pulse }\nctl.!default { type pulse }\n' > /etc/asound.conf
+ok "audio factice : PulseAudio (sortie null), ALSA redirigé vers PulseAudio"
 
 Xvfb :1 -screen 0 1280x800x24 -nolisten tcp > /tmp/xvfb1.log 2>&1 &
 Xvfb :2 -screen 0 1920x1080x24 +extension RANDR -nolisten tcp > /tmp/xvfb2.log 2>&1 &
@@ -38,28 +52,52 @@ done
 (exec 3<> /dev/tcp/127.0.0.1/$PORT) 2> /dev/null || { cat /tmp/shadow.log; fail "le serveur freerdp-shadow-cli ne répond pas"; }
 ok "serveur RDP de test (freerdp-shadow-cli) sur 127.0.0.1:$PORT"
 
-# Arguments des raccourcis (gen-xfreerdp-desktop.sh, freerdp_fix, exclusion USB) : /u:"" /p:"" des
-# fichiers .desktop deviennent /u: /p: une fois les guillemets retirés
-ARGS=(/f /sec:rdp /d:RASPBERRY-ROMS /u: /p: /sound:sys:alsa,format:1,quality:high /rfx /multitransport
-      /gdi:hw +fonts +auto-reconnect /usb:auto /scale:140 /scale-device:140 /scale-desktop:120
-      /smartcard /multimon:force /client-build-number:2600 /microphone:sys:alsa,format:1,quality:high
-      /video)
+# Arguments des raccourcis : /u:"" /p:"" des fichiers .desktop deviennent /u: /p: sans les guillemets
+BASE=(/f /sec:rdp /d:RASPBERRY-ROMS /u: /p: /rfx /multitransport /gdi:hw +fonts +auto-reconnect
+      /usb:auto /scale:140 /scale-device:140 /scale-desktop:120 /smartcard /multimon:force
+      /client-build-number:2600 /video)
+# Journal des canaux audio, pour vérifier leur chargement
+LOGS=(/log-level:INFO "/log-filters:com.freerdp.channels.rdpsnd*:DEBUG,com.freerdp.channels.audin*:DEBUG")
 
-for client in "$@"; do
-  log=/tmp/test-$client.log
-  echo "--- $client ${ARGS[*]} /v:127.0.0.1:$PORT /cert:ignore"
+session() {   # $1 = client, $2 = libellé, reste = arguments audio
+  local client=$1 label=$2 log="/tmp/test-$1-$2.log" rc
+  shift 2
+  echo "--- $client ($label) : ${BASE[*]} $* /v:127.0.0.1:$PORT /cert:ignore"
   set +e
-  DISPLAY=:2 timeout $DUREE "$client" "${ARGS[@]}" /v:127.0.0.1:$PORT /cert:ignore /log-level:INFO > "$log" 2>&1
+  DISPLAY=:2 timeout $DUREE "$client" "${BASE[@]}" "$@" /v:127.0.0.1:$PORT /cert:ignore "${LOGS[@]}" > "$log" 2>&1
   rc=$?
   set -e
-  if [ $rc -ne 124 ] || grep -qE 'ERRCONNECT|Unexpected keyword|unknown option|Failed to parse' "$log"; then
-    echo "--- journal de $client (code $rc)"; tail -40 "$log"
-    echo "--- journal du serveur"; tail -20 /tmp/shadow.log
-    fail "$client : la connexion RDP avec les arguments des raccourcis ne tient pas (code $rc)"
+  local why=""
+  if [ $rc -ne 124 ]; then why="la session s'est arrêtée (code $rc)"
+  elif grep -qE 'ERRCONNECT|Unexpected keyword|unknown option|Failed to parse' "$log"; then why="erreur de connexion ou option refusée"
+  elif grep -qE '\[(ERROR|FATAL)\]\[com\.freerdp\.channels\.(rdpsnd|audin)' "$log"; then why="erreur d'un canal audio"
+  elif ! grep -q 'com.freerdp.channels.rdpsnd' "$log"; then why="canal son (rdpsnd) non chargé"
+  elif ! grep -q 'com.freerdp.channels.audin' "$log"; then why="canal micro (audin) non chargé"
   fi
-  ok "$client : connexion RDP tenue $DUREE s avec les arguments des raccourcis"
+  if [ -n "$why" ]; then
+    echo "--- journal de $client ($label)"; tail -60 "$log"
+    echo "--- journal du serveur"; tail -20 /tmp/shadow.log
+    fail "$client ($label) : $why"
+  fi
+  ok "$client ($label) : session tenue $DUREE s, son (rdpsnd) et micro (audin) chargés"
+}
+
+for client in "$@"; do
+  # 1. codecs audio FFmpeg
+  bin=$(readlink -f "$(command -v "$client")")
+  "$client" /buildconfig > "/tmp/buildconfig-$client.txt" 2>&1 || true
+  grep -qE 'WITH_DSP_FFMPEG[=:]ON' "/tmp/buildconfig-$client.txt" \
+    || { grep -iE 'ffmpeg|dsp' "/tmp/buildconfig-$client.txt" | head; fail "$client : codecs audio FFmpeg non compilés (WITH_DSP_FFMPEG)"; }
+  ldd "$bin" /usr/lib/*/libfreerdp[23].so.[23] 2> /dev/null | grep -q libavcodec \
+    || fail "$client : FreeRDP n'est pas lié à libavcodec (pas de codecs audio FFmpeg)"
+  ok "$client : codecs audio FFmpeg compilés et liés (libavcodec)"
+
+  # 2. et 3. sessions, son et micro par ALSA (comme les raccourcis) puis par PulseAudio
+  session "$client" alsa /sound:sys:alsa,format:1,quality:high /microphone:sys:alsa,format:1,quality:high
+  session "$client" pulse /sound:sys:pulse /microphone:sys:pulse
 done
 
 kill %1 %2 %3 2> /dev/null || true
 pkill -f freerdp-shadow-cli 2> /dev/null || true
 pkill pcscd 2> /dev/null || true
+pulseaudio --kill 2> /dev/null || true
