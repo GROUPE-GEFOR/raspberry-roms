@@ -66,4 +66,8 @@ if [ -n "$cm" ] && dpkg --compare-versions "$cm" lt 3.10; then
   if grep -q 'python3-dev' debian/control; then del_relation source python3-dev; fi
   # project(DESCRIPTION …) : CMake 3.9 et suivants
   if dpkg --compare-versions "$cm" lt 3.9; then sed_once CMakeLists.txt '/^ *DESCRIPTION "[^"]*" *$/d'; fi
+  # add_compile_definitions : CMake 3.12 et suivants (add_definitions avant)
+  for f in $(grep -rlE --include=CMakeLists.txt --include='*.cmake' 'add_compile_definitions\(' . || true); do
+    sed_once "$f" 's/add_compile_definitions\(([^)]*)\)/add_definitions(-D\1)/'
+  done
 fi
