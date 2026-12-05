@@ -22,6 +22,7 @@ override_dh_auto_install:
 	cp -a files/modules/src/tusbd files/modules/src/public $(D)/
 	install -m 0644 files/modules/src/copying $(D)/COPYING
 	sed -e 's/@VERSION@/$(VERSION)/' debian/dkms.conf.in > $(D)/dkms.conf
+	install -m 0755 debian/tusbd-prebuild.sh $(D)/tusbd-prebuild.sh
 	for p in postinst prerm; do sed -e 's/@VERSION@/$(VERSION)/' debian/tusbd-dkms.$$p.in > debian/tusbd-dkms.$$p; done
 
 # Programmes propriétaires précompilés : laissés tels quels

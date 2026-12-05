@@ -1,7 +1,8 @@
 PACKAGE_NAME=tusbd
 PACKAGE_VERSION=@VERSION@
-# mode serveur seul, comme sur les postes (usbsrvd = usbsrvd-srv)
-MAKE[0]="make -C tusbd KERNELDIR=$kernel_source_dir VHCI=n STUB=y CFLAGS= CXXFLAGS="
+# mode serveur seul, comme sur les postes (usbsrvd = usbsrvd-srv) ; tusbd-prebuild.sh adapte la
+# source aux noyaux sans usb_driver.drvwrap
+MAKE[0]="sh ./tusbd-prebuild.sh $kernel_source_dir && make -C tusbd KERNELDIR=$kernel_source_dir VHCI=n STUB=y CFLAGS= CXXFLAGS="
 CLEAN="make -C tusbd clean"
 BUILT_MODULE_NAME[0]=tusbd
 BUILT_MODULE_LOCATION[0]=tusbd/
