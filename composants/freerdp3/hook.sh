@@ -28,6 +28,21 @@ if [ -z "$cbor" ] || [ "$cbor" = "(none)" ] || dpkg --compare-versions "$cbor" l
   del_relation source libfido2-dev
   printf '\n# raspberry-roms : libcbor trop ancienne sur %s\nDEB_CMAKE_EXTRA_FLAGS += -DCHANNEL_RDPEWA=OFF -DCHANNEL_RDPEWA_CLIENT=OFF\n' "$DIST" >> debian/rules
 fi
+# FFmpeg 4 (Debian 11) : décodage H.264 par FFmpeg impossible (SWScale >= 6.4.100 requis) ; le H.264
+# passe par OpenH264, les codecs audio FFmpeg (AAC, MP3…) restent
+sws=$(apt-cache policy libswscale-dev | awk '/Candidate:/ {print $2}')
+if [ -n "$sws" ] && dpkg --compare-versions "$sws" lt 7:6.4; then
+  echo "::notice::libswscale $sws sur $DIST : H.264 par OpenH264 seul, codecs audio FFmpeg gardés"
+  printf '\n# raspberry-roms : FFmpeg trop ancien pour le H.264 sur %s\nDEB_CMAKE_EXTRA_FLAGS += -DWITH_FFMPEG=OFF -DWITH_VIDEO_FFMPEG=OFF -DWITH_SWSCALE=OFF -DWITH_DSP_FFMPEG=ON\n' "$DIST" >> debian/rules
+fi
+# json-c < 0.16 (Debian 11) : cJSON à la place
+jsonc=$(apt-cache policy libjson-c-dev | awk '/Candidate:/ {print $2}')
+if [ -n "$jsonc" ] && dpkg --compare-versions "$jsonc" lt 0.16; then
+  echo "::notice::json-c $jsonc sur $DIST : cJSON à la place"
+  del_relation source libjson-c-dev
+  add_relation source Build-Depends libcjson-dev
+  printf '\n# raspberry-roms : json-c trop ancienne sur %s\nDEB_CMAKE_EXTRA_FLAGS += -DWITH_JSONC_REQUIRED=OFF -DWITH_CJSON_REQUIRED=ON\n' "$DIST" >> debian/rules
+fi
 # dpkg-dev >= 1.22.5 demandé par le packaging unstable : la version de la distribution suffit
 dpkgdev=$(apt-cache policy dpkg-dev | awk '/Candidate:/ {print $2}')
 if dpkg --compare-versions "$dpkgdev" lt 1.22.5; then
