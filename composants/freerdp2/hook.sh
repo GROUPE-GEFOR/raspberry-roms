@@ -27,8 +27,9 @@ curl -fsSL --retry 4 -o "$W/usbrdr.tgz" https://www.incentivespro.com/downloads/
   || die "freerdp2 : archive USB Redirector introuvable (canal usbrdr)"
 tar -xzf "$W/usbrdr.tgz" -C channels --strip-components=4 --wildcards '*/rdp/FreeRDP-2.0.0-patch/channels/usbrdr'
 [ -f channels/usbrdr/CMakeLists.txt ] || die "freerdp2 : canal usbrdr absent de l'archive USB Redirector"
-# canal intégré au client (BUILTIN_CHANNELS) : sa bibliothèque statique n'est pas empaquetée
-echo 'usr/lib/*/freerdp2/libusbrdr-client.a' >> debian/not-installed
+# canal intégré au client (BUILTIN_CHANNELS) : sa bibliothèque statique va dans freerdp2-dev, la
+# configuration CMake de FreeRDP 2 (FreeRDPTargets.cmake) la référence (Remmina lié à FreeRDP 2)
+echo 'usr/lib/*/freerdp2/libusbrdr-client.a' >> debian/freerdp2-dev.install
 echo "freerdp2 : canal usbrdr ajouté (USB Redirector, $(sed -n 's/.*Copyright \(.*\)/\1/p' channels/usbrdr/client/usbrdr_main.c | head -1))"
 
 if awk -v d="$DIST" '!/^[ 	]*#/ && $1 == "freerdp3" && $2 == d' "$ROOT/targets.conf" | grep -q .; then
