@@ -31,6 +31,15 @@ gh workflow run build.yml -R GROUPE-GEFOR/raspberry-roms -f distributions=trixie
 
 Versions produites : `[époque:]<upstream>-roms<révision>+deb<N>`, par exemple `3.34.1-roms1+deb13`. Elles sont supérieures aux versions Debian de même upstream, et `+deb13` est supérieur à `+deb12` (mise à niveau de la distribution).
 
+## Veille automatique des versions
+
+L'action **Veille des versions** ([`veille.yml`](.github/workflows/veille.yml), [`scripts/veille.sh`](scripts/veille.sh)) tourne **chaque dimanche à 07h00 UTC** :
+- pour chaque ligne de [`targets.conf`](targets.conf), si upstream a publié une version plus récente, `targets.conf` est mis à jour et la compilation de ce composant pour cette distribution est lancée (toutes ses architectures, tests et publication) ; les compilations passent l'une après l'autre ;
+- en cas d'échec, la ligne revient à la version précédente, qui reste la version maximale du composant sur cette distribution, et un ticket « Échec de compilation de … » est ouvert ; la veille ne retente pas cette version tant que le ticket est ouvert ;
+- les tickets mentionnent le compte de la variable de dépôt `VEILLE_MENTION` (e-mail de GitHub).
+
+Essai à blanc : `gh workflow run veille.yml -R GROUPE-GEFOR/raspberry-roms -f dry_run=true`.
+
 ## Composants
 
 [`targets.conf`](targets.conf) donne, pour chaque composant et chaque distribution :
@@ -47,7 +56,8 @@ Les adaptations roms sont dans `composants/<composant>/hook.sh` :
 | freerdp2 | pas sur Debian 13 (arrêt si FFmpeg ≥ 7) ; barre flottante désactivée par défaut ; clients `xfreerdp2`, `wlfreerdp2` et `/usr/bin/freerdp2` ; mêmes alternatives (priorité 20) ; OpenH264 ; pas de nom d'utilisateur local par défaut ; `winpr-utils` et `freerdp2-shadow-x11` non produits (fichiers communs avec FreeRDP 3) |
 | openh264 | `libopenh264-cisco8` non produit : comme Debian, on distribue notre compilation |
 | ccid | `ifdDriverOptions` à `0x0037` |
-| pcsc-lite | `pcscd` sans arrêt automatique (`--auto-exit`) |
+| pcsc-lite | `pcscd` sans arrêt automatique (`--auto-exit`) ; compte sysusers compatible avec systemd < 256 |
+| usb-redirector | packaging propre (`composants/usb-redirector/debian`) : `usb-redirector` (programmes d'Incentives Pro, `usbsrvd` en mode serveur, port 32032, partage manuel) et `tusbd-dkms` (module compilé par DKMS, adapté aux noyaux sans `usb_driver.drvwrap`) ; le canal `usbrdr` (Apache 2.0) est intégré à FreeRDP 2 |
 
 ## Ce que fait l'action
 
@@ -55,7 +65,12 @@ Les adaptations roms sont dans `composants/<composant>/hook.sh` :
    - téléchargement du packaging Debian donneur, puis du tarball upstream s'il est plus récent, contrôlé par sa signature (clé fournie par Debian dans `debian/upstream/signing-key.asc`) ou, à défaut, par sa somme SHA-256 ;
    - les patches Debian déjà intégrés dans la version upstream sont retirés ; un patch qui ne s'applique plus arrête la compilation ;
    - adaptations roms, puis `dpkg-buildpackage -b` (tests désactivés : `nocheck`).
-2. **Test** ([`scripts/smoke-test.sh`](scripts/smoke-test.sh)), dans un conteneur neuf : installation depuis un dépôt local prioritaire, bibliothèques toutes résolues, `xfreerdp2` et `xfreerdp3`, bascule `update-alternatives` dans les deux sens et désinstallation de FreeRDP 2, lien avec OpenH264, démarrage de `pcscd`, réglage de ccid, `remmina --version`.
+2. **Test** ([`scripts/smoke-test.sh`](scripts/smoke-test.sh)), dans un conteneur neuf ; **la publication n'a lieu que si tous les tests sont réussis** :
+   - installation depuis un dépôt local prioritaire, bibliothèques toutes résolues, lien avec OpenH264 ;
+   - **test fonctionnel de FreeRDP** ([`scripts/test-freerdp.sh`](scripts/test-freerdp.sh)) : vrai serveur RDP dans le conteneur (`freerdp-shadow-cli` sur un écran Xvfb), PulseAudio factice ; pour FreeRDP 3 et FreeRDP 2, codecs audio FFmpeg compilés et liés, puis sessions avec **toutes les options des raccourcis des postes** (`gen-xfreerdp-desktop.sh`, `/video`), son et micro par ALSA puis par PulseAudio (canaux rdpsnd et audin chargés sans erreur) ; canal `usbrdr` de FreeRDP 2. En cas d'échec, un diagnostic ajoute les options une à une pour trouver celle qui bloque. Seule exception : `/multitransport` avec FreeRDP 2 est vérifié hors session, le serveur de test de FreeRDP 3 ne permettant pas l'activation dans ce cas ;
+   - bascule `update-alternatives` dans les deux sens et désinstallation de FreeRDP 2 ;
+   - `pcscd` (démarrage, sans `--auto-exit`), réglage de ccid, `remmina --version` ;
+   - usb-redirector installé, `tusbd` compilé par DKMS pour le noyau Debian de la distribution.
 3. **Publication** ([`scripts/publish-apt.sh`](scripts/publish-apt.sh), [`scripts/apt-index.py`](scripts/apt-index.py)) : Release GitHub avec tous les paquets, et dépôt APT signé sur la branche `gh-pages`, composant `main`. Le dépôt APT garde les **3 dernières versions** de chaque paquet source par distribution ; les plus anciennes restent dans les Releases. Un composant retiré de `targets.conf` pour une distribution est retiré du dépôt APT à la publication suivante. (Le reprepro de Debian 13 ne sait garder qu'une version par paquet : les index sont faits par `apt-index.py` et `apt-ftparchive`.)
 
 ## Installer sur un poste

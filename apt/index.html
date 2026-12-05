@@ -36,7 +36,11 @@
 <tr><td>9 stretch, 8 jessie</td><td>i386, amd64, armhf, arm64</td><td>2 seulement</td></tr>
 </table></div>
 <p>Raspberry Pi OS utilise les mêmes paquets : armhf pour les Pi 3 et 4 en 32 bits, arm64 pour les Pi 3, 4 et 5 en 64 bits. Liste à jour des paquets publiés : <a href="paquets.txt">paquets.txt</a>.</p>
-<p class="note">Validation en cours : seul <strong>Debian 13 trixie</strong> (amd64, armhf, arm64) est publié pour l'instant.</p>
+<p class="note">Publication en cours : Debian 13 trixie et Debian 12 bookworm d'abord, puis les versions précédentes. Chaque publication passe par un test de connexion RDP réel avec les options des postes (son et micro compris).</p>
+
+<h2>Versions publiées</h2>
+<p id="maj">Dernière version de chaque composant par distribution (toutes les versions gardées : <a href="paquets.txt">paquets.txt</a>).</p>
+<div class="wrap"><table id="versions"><tr><td>Chargement…</td></tr></table></div>
 
 <h2>Installation</h2>
 <pre><code id="cmds">install -d /etc/apt/keyrings
@@ -59,6 +63,8 @@ EOF
 
 apt update
 apt install freerdp-x11 remmina remmina-plugin-rdp pcscd libccid pcsc-tools
+# USB Redirector (module tusbd compilé par DKMS : en-têtes du noyau nécessaires)
+apt install usb-redirector tusbd-dkms
 # FreeRDP 2 en plus (Debian 12 et versions précédentes)
 [ "$(. /etc/os-release; echo $VERSION_ID)" -lt 13 ] &amp;&amp; apt install freerdp2-x11</code></pre>
 <button id="copy" type="button">Copier les commandes</button>
@@ -84,6 +90,45 @@ apt update &amp;&amp; apt upgrade</code></pre>
 <p>Compilation automatique, tests et publication : <a href="https://github.com/GROUPE-GEFOR/raspberry-roms">github.com/GROUPE-GEFOR/raspberry-roms</a>. Chaque compilation est conservée dans les Releases du dépôt.</p>
 </main>
 <script>
+  // Tableau des versions publiées, construit à partir de paquets.txt (« distribution architecture paquet version »)
+  (function () {
+    var comps = [['FreeRDP 3', 'freerdp-x11'], ['FreeRDP 2', 'freerdp2-x11'], ['Remmina', 'remmina'],
+      ['OpenH264', 'libopenh264-8'], ['libusb', 'libusb-1.0-0'], ['pcsc-lite', 'pcscd'], ['ccid', 'libccid'],
+      ['pcsc-tools', 'pcsc-tools'], ['USB Redirector', 'usb-redirector']];
+    var dists = ['trixie', 'bookworm', 'bullseye', 'buster', 'stretch', 'jessie'];
+    var num = { trixie: 13, bookworm: 12, bullseye: 11, buster: 10, stretch: 9, jessie: 8 };
+    function cmp(a, b) { // comparaison simple de versions (chiffres puis texte)
+      var x = a.split(/[^0-9]+/), y = b.split(/[^0-9]+/);
+      for (var i = 0; i < Math.max(x.length, y.length); i++) {
+        var d = (parseInt(x[i] || 0, 10)) - (parseInt(y[i] || 0, 10));
+        if (d) return d;
+      }
+      return 0;
+    }
+    fetch('paquets.txt', { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (t) {
+      var v = {}, archs = {};
+      t.split('\n').forEach(function (l) {
+        var f = l.trim().split(/\s+/);
+        if (f.length !== 4 || l.charAt(0) === '#') return;
+        var k = f[0] + '|' + f[2];
+        (archs[f[0]] = archs[f[0]] || {})[f[1]] = 1;
+        if (!v[k] || cmp(f[3], v[k]) > 0) v[k] = f[3];
+      });
+      var used = dists.filter(function (d) { return archs[d]; });
+      var h = '<tr><th>Composant</th>' + used.map(function (d) {
+        return '<th>' + num[d] + ' ' + d + '<br><small>' + Object.keys(archs[d]).sort().join(', ') + '</small></th>';
+      }).join('') + '</tr>';
+      comps.forEach(function (c) {
+        h += '<tr><td>' + c[0] + '</td>' + used.map(function (d) {
+          var x = v[d + '|' + c[1]];
+          return '<td>' + (x ? '<code>' + x.replace(/^[0-9]+:/, '').replace(/-roms.*/, '') + '</code>' : '—') + '</td>';
+        }).join('') + '</tr>';
+      });
+      document.getElementById('versions').innerHTML = h;
+    }).catch(function () {
+      document.getElementById('versions').innerHTML = '<tr><td>Liste indisponible : voir paquets.txt</td></tr>';
+    });
+  })();
   document.getElementById('copy').addEventListener('click', function () {
     var b = this, t = document.getElementById('cmds').textContent;
     navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copié'; setTimeout(function () { b.textContent = 'Copier les commandes'; }, 1500); });
