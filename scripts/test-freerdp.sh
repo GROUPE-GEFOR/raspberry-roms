@@ -67,6 +67,36 @@ BASE=(/f /sec:rdp /d:RASPBERRY-ROMS /u: /p: /rfx /multitransport /gdi:hw +fonts 
 # Journal des canaux audio, pour vérifier leur chargement
 LOGS=(/log-level:INFO "/log-filters:com.freerdp.channels.rdpsnd*:DEBUG,com.freerdp.channels.audin*:DEBUG")
 
+# Diagnostic d'un échec : session minimale, puis arguments ajoutés un par un ; affiche le premier
+# argument qui fait échouer la session (10 s par essai)
+tient() {   # $1 = client, reste = arguments ; vrai si la session tient 10 s
+  local client=$1 rc; shift
+  shadow_start
+  set +e
+  DISPLAY=:2 timeout 10 "$client" "$@" /v:127.0.0.1:$PORT /cert:ignore > /tmp/diag.log 2>&1
+  rc=$?
+  set -e
+  [ $rc -eq 124 ]
+}
+diagnostic() {   # $1 = client, reste = arguments audio de la session en échec
+  local client=$1 a; shift
+  local args=(/u: /p:)
+  echo "--- diagnostic de $client"
+  if ! tient "$client" "${args[@]}"; then
+    echo "DIAG $client : même une session minimale (/u: /p:) échoue"; tail -15 /tmp/diag.log; return 0
+  fi
+  echo "DIAG $client : session minimale OK"
+  for a in "${BASE[@]}" "$@"; do
+    case $a in /u:|/p:) continue ;; esac
+    if tient "$client" "${args[@]}" "$a"; then
+      args+=("$a")
+    else
+      echo "DIAG $client : échec en ajoutant « $a » (seul : $(tient "$client" /u: /p: "$a" && echo OK || echo échec))"
+    fi
+  done
+  echo "DIAG $client : arguments acceptés ensemble : ${args[*]}"
+}
+
 session() {   # $1 = client, $2 = libellé, reste = arguments audio
   local client=$1 label=$2 log="/tmp/test-$1-$2.log" rc
   shift 2
@@ -92,6 +122,7 @@ session() {   # $1 = client, $2 = libellé, reste = arguments audio
   if [ -n "$why" ]; then
     echo "--- journal de $client ($label)"; tail -60 "$log"
     echo "--- journal du serveur"; tail -20 /tmp/shadow.log
+    diagnostic "$client" "$@"
     fail "$client ($label) : $why"
   fi
   ok "$client ($label) : session tenue $DUREE s, son (rdpsnd) et micro (audin) chargés"
