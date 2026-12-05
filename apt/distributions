@@ -1,0 +1,53 @@
+Origin: raspberry-roms
+Label: raspberry-roms
+Codename: jessie
+Suite: jessie
+Architectures: i386 amd64 armhf arm64
+Components: main
+Description: raspberry-roms pour Debian 8 (jessie)
+SignWith: @KEYID@
+
+Origin: raspberry-roms
+Label: raspberry-roms
+Codename: stretch
+Suite: stretch
+Architectures: i386 amd64 armhf arm64
+Components: main
+Description: raspberry-roms pour Debian 9 (stretch)
+SignWith: @KEYID@
+
+Origin: raspberry-roms
+Label: raspberry-roms
+Codename: buster
+Suite: buster
+Architectures: i386 amd64 armhf arm64
+Components: main
+Description: raspberry-roms pour Debian 10 (buster)
+SignWith: @KEYID@
+
+Origin: raspberry-roms
+Label: raspberry-roms
+Codename: bullseye
+Suite: bullseye
+Architectures: i386 amd64 armhf arm64
+Components: main
+Description: raspberry-roms pour Debian 11 (bullseye)
+SignWith: @KEYID@
+
+Origin: raspberry-roms
+Label: raspberry-roms
+Codename: bookworm
+Suite: bookworm
+Architectures: i386 amd64 armhf arm64
+Components: main
+Description: raspberry-roms pour Debian 12 (bookworm)
+SignWith: @KEYID@
+
+Origin: raspberry-roms
+Label: raspberry-roms
+Codename: trixie
+Suite: trixie
+Architectures: amd64 armhf arm64
+Components: main
+Description: raspberry-roms pour Debian 13 (trixie)
+SignWith: @KEYID@

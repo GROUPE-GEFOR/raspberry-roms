@@ -1,0 +1,114 @@
+#!/bin/bash
+# Teste les paquets compilés dans un conteneur debian:<distribution> neuf, de la même architecture :
+#
+#   docker run --rm -v "$PWD:/src" -w /src debian:<distribution> bash scripts/smoke-test.sh <distribution>
+#
+# Installation depuis un dépôt local prioritaire (comme le dépôt raspberry-roms sur les postes),
+# bibliothèques toutes résolues, FreeRDP 2 et 3 côte à côte avec update-alternatives, OpenH264,
+# pcscd, ccid et Remmina.
+set -euo pipefail
+
+DIST=${1:?distribution}
+ARCH=$(dpkg --print-architecture)
+OUT=/src/out/$DIST-$ARCH
+
+ok()   { echo "OK   $*"; }
+fail() { echo "::error::ÉCHEC $*" >&2; exit 1; }
+has()  { ls "$OUT"/"$1"_*.deb > /dev/null 2>&1; }
+
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -q
+apt-get install -y -q --no-install-recommends dpkg-dev ca-certificates file
+
+(cd "$OUT" && dpkg-scanpackages --multiversion . > Packages 2> /dev/null)
+echo "deb [trusted=yes] file:$OUT ./" > /etc/apt/sources.list.d/local.list
+printf 'Package: *\nPin: origin ""\nPin-Priority: 1001\n' > /etc/apt/preferences.d/local
+apt-get update -q
+
+PKGS=()
+for p in freerdp-x11 freerdp-wayland freerdp2-x11 freerdp2-wayland remmina remmina-plugin-rdp \
+         pcscd libccid pcsc-tools libusb-1.0-0 libopenh264-8; do
+  if has "$p"; then PKGS+=("$p"); fi
+done
+[ ${#PKGS[@]} -gt 0 ] || fail "aucun paquet à tester dans $OUT"
+apt-get install -y -q "${PKGS[@]}" xvfb xauth
+
+echo "--- paquets raspberry-roms installés"
+dpkg-query -W -f '${Package} ${Version}\n' | grep -- '-roms' | sort | tee /tmp/roms.txt
+for p in "${PKGS[@]}"; do
+  grep -q "^$p .*-roms" /tmp/roms.txt || fail "$p ne vient pas de raspberry-roms"
+done
+ok "${#PKGS[@]} paquets demandés, tous en version roms"
+
+echo "--- bibliothèques"
+missing=$(dpkg-query -W -f '${Package}\n' | while read -r p; do
+  grep -q "^$p " /tmp/roms.txt || continue
+  dpkg -L "$p" | while read -r f; do
+    [ -f "$f" ] && file -b "$f" | grep -q '^ELF' || continue
+    ldd "$f" 2> /dev/null | grep 'not found' | sed "s|^|$f :|"
+  done
+done)
+[ -z "$missing" ] || fail "bibliothèques introuvables :
+$missing"
+ok "toutes les bibliothèques des paquets roms sont résolues"
+
+if has freerdp-x11; then
+  xfreerdp3 /version | tee /tmp/v3
+  grep -q 'version 3\.' /tmp/v3 || fail "xfreerdp3 /version"
+  ok "xfreerdp3 : $(head -1 /tmp/v3)"
+  ldd "$(readlink -f /usr/bin/xfreerdp3)" /usr/lib/*/libfreerdp3.so.3 | grep -q libopenh264 \
+    || fail "FreeRDP 3 n'est pas lié à OpenH264"
+  ok "FreeRDP 3 lié à OpenH264"
+fi
+if has freerdp2-x11; then
+  xfreerdp2 /version | tee /tmp/v2
+  grep -q 'version 2\.' /tmp/v2 || fail "xfreerdp2 /version"
+  ok "xfreerdp2 : $(head -1 /tmp/v2)"
+  [ ! -e /usr/bin/xfreerdp ] || [ -L /usr/bin/xfreerdp ] || fail "/usr/bin/xfreerdp n'est pas un lien"
+fi
+
+if has freerdp-x11 && has freerdp2-x11; then
+  echo "--- update-alternatives"
+  update-alternatives --display freerdp
+  [ "$(readlink -f /usr/bin/xfreerdp)" = /usr/bin/xfreerdp3 ] || fail "xfreerdp ne pointe pas vers FreeRDP 3 par défaut"
+  [ "$(readlink -f /usr/bin/freerdp)" = /usr/bin/xfreerdp3 ] || fail "freerdp ne pointe pas vers FreeRDP 3 par défaut"
+  ok "par défaut : freerdp et xfreerdp → FreeRDP 3"
+  update-alternatives --set freerdp /usr/bin/freerdp2
+  [ "$(readlink -f /usr/bin/xfreerdp)" = /usr/bin/xfreerdp2 ] || fail "bascule vers FreeRDP 2"
+  xfreerdp /version | grep -q 'version 2\.' || fail "xfreerdp après bascule vers FreeRDP 2"
+  [ "$(readlink -f /usr/bin/wlfreerdp)" = /usr/bin/wlfreerdp2 ] || fail "wlfreerdp après bascule vers FreeRDP 2"
+  ok "bascule vers FreeRDP 2 (xfreerdp, wlfreerdp)"
+  update-alternatives --auto freerdp
+  xfreerdp /version | grep -q 'version 3\.' || fail "retour automatique à FreeRDP 3"
+  ok "retour automatique à FreeRDP 3"
+  apt-get remove -y -q freerdp2-x11 freerdp2-wayland > /dev/null
+  update-alternatives --display freerdp | grep -q freerdp2 && fail "FreeRDP 2 encore dans les alternatives après sa désinstallation"
+  xfreerdp /version | grep -q 'version 3\.' || fail "xfreerdp après désinstallation de FreeRDP 2"
+  ok "désinstallation de FreeRDP 2 : FreeRDP 3 reste en place"
+fi
+
+if has pcscd; then
+  pcscd --version | head -1
+  ! grep -q -- '--auto-exit' /usr/lib/systemd/system/pcscd.service || fail "pcscd.service garde --auto-exit"
+  ok "pcscd.service sans --auto-exit"
+  mkdir -p /run/pcscd
+  pcscd --foreground > /tmp/pcscd.log 2>&1 &
+  for i in $(seq 1 20); do [ -S /run/pcscd/pcscd.comm ] && break; sleep 0.5; done
+  [ -S /run/pcscd/pcscd.comm ] || { cat /tmp/pcscd.log; fail "pcscd ne démarre pas"; }
+  ok "pcscd démarre"
+  kill %1 || true
+fi
+if has libccid; then
+  grep -A1 ifdDriverOptions /etc/libccid_Info.plist | grep -q 0x0037 || fail "libccid : ifdDriverOptions différent de 0x0037"
+  ok "libccid : ifdDriverOptions 0x0037"
+fi
+
+if has remmina; then
+  xvfb-run -a remmina --version 2>&1 | tee /tmp/remmina | grep -qi remmina || fail "remmina --version"
+  ok "remmina : $(grep -i remmina /tmp/remmina | head -1)"
+  ldd /usr/lib/*/remmina/plugins/remmina-plugin-rdp.so | grep -q libfreerdp3 || fail "Remmina n'est pas lié à FreeRDP 3"
+  ok "greffon RDP de Remmina lié à FreeRDP 3"
+fi
+
+echo
+echo "Tous les tests sont passés ($DIST, $ARCH)."

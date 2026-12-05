@@ -1,0 +1,3 @@
+SRC=pcsc-lite
+URL=https://pcsclite.apdu.fr/files/pcsc-lite-@V@.tar.xz
+SIG=@URL@.asc

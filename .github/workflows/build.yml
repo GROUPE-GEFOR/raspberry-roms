@@ -1,0 +1,165 @@
+name: Compilation raspberry-roms
+run-name: "raspberry-roms ${{ inputs.distributions }} / ${{ inputs.architectures }} ${{ inputs.composants || 'tous les composants' }} (révision ${{ inputs.roms_rev }})${{ !inputs.publish && ' sans publication' || '' }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      distributions:
+        description: "Distributions, séparées par des virgules (jessie … trixie)"
+        required: true
+        default: "trixie"
+      architectures:
+        description: "Architectures, séparées par des virgules (amd64, i386, armhf, arm64)"
+        required: true
+        default: "amd64"
+      composants:
+        description: "Composants, séparés par des espaces (vide = tous ceux de targets.conf)"
+        required: false
+        default: ""
+      roms_rev:
+        description: "Révision roms (1, 2, …) : à augmenter pour recompiler une même version"
+        required: true
+        default: "1"
+      publish:
+        description: "Publier : Release GitHub + dépôt APT"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.check.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: check
+        env:
+          DISTS: ${{ inputs.distributions }}
+          ARCHS: ${{ inputs.architectures }}
+          COMPS: ${{ inputs.composants }}
+          REV: ${{ inputs.roms_rev }}
+        run: |
+          [[ $REV =~ ^[0-9]+$ ]] || { echo "::error::révision roms invalide : $REV"; exit 1; }
+          [[ $COMPS =~ ^[a-z0-9\ -]*$ ]] || { echo "::error::liste de composants invalide : $COMPS"; exit 1; }
+          items=()
+          for d in ${DISTS//,/ }; do
+            case $d in jessie|stretch|buster|bullseye|bookworm|trixie) ;; *) echo "::error::distribution inconnue : $d"; exit 1 ;; esac
+            for a in ${ARCHS//,/ }; do
+              case $a in
+                amd64) runner=ubuntu-latest;     platform=linux/amd64 ;;
+                i386)  runner=ubuntu-latest;     platform=linux/386 ;;
+                arm64) runner=ubuntu-24.04-arm;  platform=linux/arm64 ;;
+                armhf) runner=ubuntu-24.04-arm;  platform=linux/arm/v7 ;;
+                *) echo "::error::architecture inconnue : $a"; exit 1 ;;
+              esac
+              # Debian 13 n'a plus de noyau i386 : pas de cible i386 en trixie
+              if [ "$d-$a" = trixie-i386 ]; then echo "::notice::trixie/i386 ignoré"; continue; fi
+              items+=("{\"dist\":\"$d\",\"arch\":\"$a\",\"runner\":\"$runner\",\"platform\":\"$platform\"}")
+            done
+          done
+          [ ${#items[@]} -gt 0 ] || { echo "::error::aucune cible"; exit 1; }
+          echo "matrix={\"include\":[$(IFS=,; echo "${items[*]}")]}" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    name: build ${{ matrix.dist }}-${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compilation
+        env:
+          DIST: ${{ matrix.dist }}
+          PLATFORM: ${{ matrix.platform }}
+          REV: ${{ inputs.roms_rev }}
+          COMPS: ${{ inputs.composants }}
+        run: |
+          # shellcheck disable=SC2086
+          docker run --rm --platform "$PLATFORM" -v "$PWD:/src" -w /src "debian:$DIST" \
+            bash scripts/build.sh "$DIST" "$REV" $COMPS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: debs-${{ matrix.dist }}-${{ matrix.arch }}
+          path: out/${{ matrix.dist }}-${{ matrix.arch }}/
+          retention-days: 30
+
+  test:
+    needs: [prepare, build]
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    name: test ${{ matrix.dist }}-${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: debs-${{ matrix.dist }}-${{ matrix.arch }}
+          path: out/${{ matrix.dist }}-${{ matrix.arch }}
+      - name: Installation et tests
+        env:
+          DIST: ${{ matrix.dist }}
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          docker run --rm --platform "$PLATFORM" -v "$PWD:/src" -w /src "debian:$DIST" \
+            bash scripts/smoke-test.sh "$DIST"
+
+  publish:
+    if: inputs.publish
+    needs: test
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    concurrency: publication
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Outils
+        run: apt-get update -q && apt-get install -y -q --no-install-recommends git ca-certificates curl gpg gpg-agent reprepro gh
+      - uses: actions/checkout@v7
+      - name: Branche gh-pages
+        run: |
+          git config --global --add safe.directory '*'
+          if git ls-remote --exit-code --heads "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git" gh-pages > /dev/null; then
+            git clone -q --depth 1 -b gh-pages "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git" site
+          else
+            mkdir site && git -C site init -q && git -C site remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git"
+          fi
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: debs-*
+          path: dl
+      - name: Release GitHub
+        run: |
+          TAG="r$(date -u +%Y%m%d)-${GITHUB_RUN_NUMBER}"
+          {
+            echo "Paquets raspberry-roms compilés par l'action [${GITHUB_RUN_ID}](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})."
+            for f in dl/debs-*/build-info.txt; do
+              t=${f%/build-info.txt}; echo; echo "**${t##*/debs-}**"; echo; echo '```'; cat "$f"; echo '```'
+            done
+          } > notes.md
+          gh release create "$TAG" --title "raspberry-roms $TAG" --notes-file notes.md
+          # noms de fichiers uniques entre architectures (les paquets « all » sont identiques)
+          gh release upload "$TAG" --clobber $(ls dl/debs-*/*.deb | sort -u -t/ -k3,3)
+      - name: Dépôt APT (gh-pages)
+        env:
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+        run: |
+          bash scripts/publish-apt.sh site dl
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Un seul commit sur gh-pages : l'historique des paquets est dans les Releases
+          git checkout -q --orphan publication
+          git add -A
+          git commit -q -m "Dépôt APT : run ${GITHUB_RUN_NUMBER}"
+          git push -q -f origin publication:gh-pages

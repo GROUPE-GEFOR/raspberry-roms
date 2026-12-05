@@ -1,0 +1,3 @@
+SRC=pcsc-tools
+URL=https://pcsc-tools.apdu.fr/pcsc-tools-@V@.tar.bz2
+SIG=@URL@.asc

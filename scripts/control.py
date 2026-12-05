@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Petites retouches de debian/control, utilisées par les hooks des composants.
+
+  control.py drop <paquet>                      retire le paquet binaire de debian/control
+  control.py relation <paquet|source> <champ> <valeur>
+                                                ajoute <valeur> au champ (Depends, Breaks,
+                                                Build-Depends…), créé s'il n'existe pas
+"""
+import sys
+
+PATH = "debian/control"
+
+
+def read_stanzas():
+    with open(PATH, encoding="utf-8") as f:
+        text = f.read()
+    stanzas, cur = [], []
+    for line in text.splitlines():
+        if line.strip() == "":
+            if cur:
+                stanzas.append(cur)
+                cur = []
+        else:
+            cur.append(line)
+    if cur:
+        stanzas.append(cur)
+    return stanzas
+
+
+def write_stanzas(stanzas):
+    with open(PATH, "w", encoding="utf-8") as f:
+        f.write("\n\n".join("\n".join(s) for s in stanzas) + "\n")
+
+
+def name_of(stanza):
+    for line in stanza:
+        low = line.lower()
+        if low.startswith("package:"):
+            return line.split(":", 1)[1].strip()
+        if low.startswith("source:"):
+            return "source"
+    return None
+
+
+def find(stanzas, pkg):
+    for i, s in enumerate(stanzas):
+        if name_of(s) == pkg:
+            return i
+    sys.exit(f"control.py : paquet {pkg} absent de debian/control")
+
+
+def drop(pkg):
+    stanzas = read_stanzas()
+    del stanzas[find(stanzas, pkg)]
+    write_stanzas(stanzas)
+
+
+def relation(pkg, field, value):
+    stanzas = read_stanzas()
+    s = stanzas[find(stanzas, pkg)]
+    start = None
+    for i, line in enumerate(s):
+        if not line[0].isspace() and line.split(":", 1)[0].lower() == field.lower():
+            start = i
+            break
+    if start is None:
+        s.insert(1, f"{field}: {value}")
+    else:
+        end = start + 1
+        while end < len(s) and (s[end][0].isspace() or s[end].startswith("#")):
+            end += 1
+        parts = [s[start].split(":", 1)[1]] + [l for l in s[start + 1:end] if not l.startswith("#")]
+        old = " ".join(p.strip() for p in parts).strip().rstrip(",").strip()
+        new = f"{old}, {value}" if old else value
+        s[start:end] = [f"{s[start].split(':', 1)[0]}: {new}"]
+    write_stanzas(stanzas)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "drop":
+        drop(sys.argv[2])
+    elif len(sys.argv) == 5 and sys.argv[1] == "relation":
+        relation(sys.argv[2], sys.argv[3], sys.argv[4])
+    else:
+        sys.exit(__doc__)

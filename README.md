@@ -1,0 +1,64 @@
+# raspberry-roms
+
+Compilation automatique des composants des postes de connexion RDP (Raspberry Pi et PC) pour **Debian 8 à 13**, en **i386, amd64, armhf et arm64** : FreeRDP 2 et FreeRDP 3 installables côte à côte, Remmina, OpenH264, pcsc-lite, ccid, pcsc-tools et libusb. Les paquets sont testés, puis publiés dans un dépôt APT signé :
+
+**https://groupe-gefor.github.io/raspberry-roms/**
+
+Raspberry Pi OS utilise les mêmes paquets : armhf pour les Pi 3 et 4 en 32 bits, arm64 pour les Pi 3, 4 et 5 en 64 bits.
+
+> Validation en cours : Debian 13 trixie amd64 d'abord, puis les autres architectures, puis les versions précédentes de Debian.
+
+## Compiler
+
+Onglet **Actions** → **Compilation raspberry-roms** → **Run workflow** :
+
+| Paramètre | Exemple | Rôle |
+|---|---|---|
+| `distributions` | `trixie` | distributions, séparées par des virgules |
+| `architectures` | `amd64,arm64` | architectures, séparées par des virgules |
+| `composants` | *(vide)* | composants, séparés par des espaces ; vide = tous ceux de [`targets.conf`](targets.conf) |
+| `roms_rev` | `1` | révision roms ; à augmenter pour recompiler une version déjà publiée |
+| `publish` | coché | crée la Release GitHub et met à jour le dépôt APT |
+
+```bash
+gh workflow run build.yml -R GROUPE-GEFOR/raspberry-roms -f distributions=trixie -f architectures=amd64
+```
+
+Versions produites : `[époque:]<upstream>-roms<révision>+deb<N>`, par exemple `3.34.1-roms1+deb13`. Elles sont supérieures aux versions Debian de même upstream, et `+deb13` est supérieur à `+deb12` (mise à niveau de la distribution).
+
+## Composants
+
+[`targets.conf`](targets.conf) donne, pour chaque composant et chaque distribution :
+- le **donneur** : le paquet source Debian dont on reprend le répertoire `debian/` (deb.debian.org, sinon snapshot.debian.org) ;
+- la **version upstream** compilée : la plus récente qui compile sur la distribution, ou `-` pour celle du donneur.
+
+Les composants sont compilés dans l'ordre du fichier : un composant déjà compilé sert aux suivants (libusb et pcsc-lite pour FreeRDP, FreeRDP 3 pour Remmina).
+
+Les adaptations roms sont dans `composants/<composant>/hook.sh` :
+
+| Composant | Adaptation |
+|---|---|
+| freerdp3 | clients `xfreerdp3`, `wlfreerdp3`, `sdl-freerdp3` et `/usr/bin/freerdp3` ; `freerdp`, `xfreerdp`, `wlfreerdp` par `update-alternatives` (priorité 30) ; OpenH264 en plus de FFmpeg ; pas de nom d'utilisateur local par défaut |
+| freerdp2 | clients `xfreerdp2`, `wlfreerdp2` et `/usr/bin/freerdp2` ; mêmes alternatives (priorité 20) ; OpenH264 ; pas de nom d'utilisateur local par défaut ; `winpr-utils` et `freerdp2-shadow-x11` non produits (fichiers communs avec FreeRDP 3) |
+| openh264 | `libopenh264-cisco8` non produit : comme Debian, on distribue notre compilation |
+| ccid | `ifdDriverOptions` à `0x0037` |
+| pcsc-lite | `pcscd` sans arrêt automatique (`--auto-exit`) |
+
+## Ce que fait l'action
+
+1. **Compilation** ([`scripts/build.sh`](scripts/build.sh)), dans un conteneur `debian:<distribution>` de l'architecture visée (runners ARM de GitHub pour armhf et arm64) :
+   - téléchargement du packaging Debian donneur, puis du tarball upstream s'il est plus récent, contrôlé par sa signature (clé fournie par Debian dans `debian/upstream/signing-key.asc`) ou, à défaut, par sa somme SHA-256 ;
+   - les patches Debian déjà intégrés dans la version upstream sont retirés ; un patch qui ne s'applique plus arrête la compilation ;
+   - adaptations roms, puis `dpkg-buildpackage -b` (tests désactivés : `nocheck`).
+2. **Test** ([`scripts/smoke-test.sh`](scripts/smoke-test.sh)), dans un conteneur neuf : installation depuis un dépôt local prioritaire, bibliothèques toutes résolues, `xfreerdp2` et `xfreerdp3`, bascule `update-alternatives` dans les deux sens et désinstallation de FreeRDP 2, lien avec OpenH264, démarrage de `pcscd`, réglage de ccid, `remmina --version`.
+3. **Publication** ([`scripts/publish-apt.sh`](scripts/publish-apt.sh)) : Release GitHub avec tous les paquets, et dépôt APT signé (reprepro) sur la branche `gh-pages`, composant `main`. Le dépôt APT ne garde que la dernière version de chaque paquet ; les précédentes restent dans les Releases.
+
+## Installer sur un poste
+
+Les commandes sont sur la [page du dépôt](https://groupe-gefor.github.io/raspberry-roms/), avec un bouton pour les copier. Choix de FreeRDP :
+
+```bash
+update-alternatives --display freerdp                 # version utilisée
+update-alternatives --set freerdp /usr/bin/freerdp2   # passer à FreeRDP 2
+update-alternatives --auto freerdp                    # revenir à FreeRDP 3 (par défaut)
+```

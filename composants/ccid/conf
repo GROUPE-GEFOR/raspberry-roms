@@ -1,0 +1,3 @@
+SRC=ccid
+URL=https://ccid.apdu.fr/files/ccid-@V@.tar.xz
+SIG=@URL@.asc

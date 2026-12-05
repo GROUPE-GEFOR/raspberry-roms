@@ -1,0 +1,252 @@
+#!/bin/bash
+# Compile les composants raspberry-roms pour une distribution, dans l'architecture du conteneur.
+# À lancer en root dans un conteneur debian:<distribution> propre, depuis la racine du dépôt :
+#
+#   scripts/build.sh <distribution> <révision roms> [composant ...]
+#   ex. : scripts/build.sh trixie 1                    # tous les composants, dans l'ordre de targets.conf
+#         scripts/build.sh trixie 1 freerdp3 remmina   # seulement ceux-là (toujours dans l'ordre de targets.conf)
+#
+# Pour chaque composant : packaging Debian « donneur » (targets.conf) + version upstream la plus
+# récente qui compile sur la distribution, puis les adaptations roms (composants/<nom>/hook.sh).
+# Les composants déjà compilés servent aux suivants (dépôt local prioritaire).
+#
+# Résultat : out/<distribution>-<architecture>/*.deb, *.changes, *.buildinfo et build-info.txt
+set -euo pipefail
+
+DIST=${1:?distribution}
+REV=${2:?révision roms}
+shift 2
+ROOT=$(pwd)
+
+case $DIST in
+  jessie)   DEBN=8 ;;
+  stretch)  DEBN=9 ;;
+  buster)   DEBN=10 ;;
+  bullseye) DEBN=11 ;;
+  bookworm) DEBN=12 ;;
+  trixie)   DEBN=13 ;;
+  forky)    DEBN=14 ;;
+  *) echo "distribution inconnue : $DIST" >&2; exit 1 ;;
+esac
+[[ $REV =~ ^[0-9]+$ ]] || { echo "révision roms invalide : $REV" >&2; exit 1; }
+
+log() { echo; echo "===== $* ====="; }
+die() { echo "::error::$*" >&2; exit 1; }
+
+# --- composants demandés, dans l'ordre de targets.conf (ordre de compilation)
+mapfile -t ALL < <(awk -v d="$DIST" '!/^[[:space:]]*#/ && NF && $2 == d {print $1}' "$ROOT/targets.conf")
+[ ${#ALL[@]} -gt 0 ] || die "aucun composant pour $DIST dans targets.conf"
+for w in "$@"; do
+  printf '%s\n' "${ALL[@]}" | grep -qxF "$w" || die "composant $w absent de targets.conf pour $DIST"
+done
+COMPS=()
+for c in "${ALL[@]}"; do
+  if [ $# -eq 0 ] || printf '%s\n' "$@" | grep -qxF "$c"; then COMPS+=("$c"); fi
+done
+
+log "Préparation d'APT"
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -q
+apt-get install -y -q --no-install-recommends \
+  build-essential devscripts quilt curl ca-certificates gpg gpgv jq xz-utils bzip2 python3 dpkg-dev
+ARCH=$(dpkg --print-architecture)
+OUT="$ROOT/out/$DIST-$ARCH"
+mkdir -p "$OUT"
+touch "$OUT/build-info.txt"
+
+# Dépôt local prioritaire : les paquets déjà compilés remplacent ceux de Debian
+echo "deb [trusted=yes] file:$OUT ./" > /etc/apt/sources.list.d/local.list
+printf 'Package: *\nPin: origin ""\nPin-Priority: 1001\n' > /etc/apt/preferences.d/local
+refresh_local_repo() {
+  (cd "$OUT" && dpkg-scanpackages --multiversion . > Packages 2> /dev/null)
+  apt-get update -q
+}
+refresh_local_repo
+
+WORK=$(mktemp -d /tmp/raspberry-roms.XXXXXX)
+export DEBEMAIL="raspberry-roms@users.noreply.github.com" DEBFULLNAME="raspberry-roms CI"
+export QUILT_PATCHES=debian/patches
+export QUILT_REFRESH_ARGS="-p ab --no-timestamps --no-index"
+CONTROL="$ROOT/scripts/control.py"
+
+# --- téléchargement d'un fichier du paquet source Debian : archive, sécurité, puis snapshot.debian.org
+pool_dir() { case $1 in lib*) echo "${1:0:4}/$1" ;; *) echo "${1:0:1}/$1" ;; esac; }
+fetch_debian() {   # $1 = paquet source, $2 = version (avec époque), $3 = fichier
+  local url
+  for url in "https://deb.debian.org/debian/pool/main/$(pool_dir "$1")/$3" \
+             "https://deb.debian.org/debian-security/pool/updates/main/$(pool_dir "$1")/$3"; do
+    if curl -fsSL --retry 3 -o "$3" "$url" 2> /dev/null; then return 0; fi
+  done
+  echo "$3 absent de deb.debian.org : recherche sur snapshot.debian.org"
+  local hash
+  hash=$(curl -fsSL --retry 3 "https://snapshot.debian.org/mr/package/$1/$2/srcfiles?fileinfo=1" \
+         | jq -r --arg n "$3" '.fileinfo | to_entries[] | select(any(.value[]; .name == $n)) | .key' | head -1)
+  [ -n "$hash" ] || die "$3 introuvable sur snapshot.debian.org"
+  curl -fsSL --retry 3 -o "$3" "https://snapshot.debian.org/file/$hash"
+}
+
+# --- outils pour les hooks (composants/<nom>/hook.sh, exécutés dans le répertoire des sources)
+# sed_once <fichier> <expression sed> : la modification doit changer le fichier, sinon arrêt
+sed_once() {
+  local f=$1 e=$2 before
+  before=$(md5sum < "$f")
+  sed -i -E "$e" "$f"
+  [ "$(md5sum < "$f")" != "$before" ] || die "$f : « $e » ne s'applique plus (à revoir dans le hook)"
+}
+# drop_package <paquet> : le paquet binaire n'est pas produit (fichiers déclarés non installés)
+drop_package() {
+  local p=$1 f
+  python3 "$CONTROL" drop "$p"
+  if [ -f "debian/$p.install" ]; then
+    awk '!/^#/ && NF {print $1}' "debian/$p.install" >> debian/not-installed
+  fi
+  for f in debian/"$p".*; do [ -e "$f" ] && rm -f "$f"; done
+  echo "paquet $p retiré"
+}
+# add_relation <paquet|source> <champ> <valeur>
+add_relation() { python3 "$CONTROL" relation "$@"; }
+# add_maintscript <paquet> <postinst|prerm|…> <texte> : ajouté avant #DEBHELPER# (fichier créé au besoin)
+add_maintscript() {
+  local f="debian/$1.$2"
+  if [ ! -f "$f" ]; then
+    printf '#!/bin/sh\nset -e\n\n#DEBHELPER#\n\nexit 0\n' > "$f"
+  fi
+  grep -q '^#DEBHELPER#' "$f" || die "$f sans ligne #DEBHELPER#"
+  printf '%s\n' "$3" > "$WORK/snippet"
+  python3 - "$f" "$WORK/snippet" <<'EOF'
+import sys
+f, snip = sys.argv[1], open(sys.argv[2], encoding="utf-8").read().rstrip("\n")
+text = open(f, encoding="utf-8").read()
+text = text.replace("#DEBHELPER#", snip + "\n\n#DEBHELPER#", 1)
+open(f, "w", encoding="utf-8").write(text)
+EOF
+  chmod 0755 "$f"
+}
+# rules_target <cible> <commandes…> : ajoute une cible à debian/rules (refusée si elle existe déjà)
+rules_target() {
+  local t=$1; shift
+  grep -qE "^$t:" debian/rules && die "debian/rules définit déjà $t : adapter le hook"
+  { echo; echo "$t:"; printf '\t%s\n' "$@"; } >> debian/rules
+}
+
+build_component() {
+  local c=$1 donor upstream
+  read -r _ _ donor upstream < <(awk -v c="$c" -v d="$DIST" '!/^[[:space:]]*#/ && $1 == c && $2 == d' "$ROOT/targets.conf")
+  [ -f "$ROOT/composants/$c/conf" ] || die "composants/$c/conf absent"
+  local SRC="" URL="" SIG="" SUM=""
+  # shellcheck source=/dev/null
+  . "$ROOT/composants/$c/conf"
+  [ -n "$SRC" ] || die "composants/$c/conf : SRC vide"
+
+  local epoch="" dv=$donor
+  case $donor in *:*) epoch="${donor%%:*}:"; dv=${donor#*:} ;; esac
+  local donor_up=${dv%-*}
+  local up=$upstream
+  [ "$up" = "-" ] && up=$(echo "$donor_up" | sed -E 's/[+~](dfsg|ds|repack)[0-9]*$//')
+  local newv="${epoch}${up}-roms${REV}+deb${DEBN}"
+  log "$c : $SRC $up → $newv (packaging Debian $donor)"
+
+  local W="$WORK/$c"
+  rm -rf "$W"; mkdir -p "$W"; cd "$W"
+  local dsc="${SRC}_${dv}.dsc"
+  fetch_debian "$SRC" "$donor" "$dsc"
+
+  if [ "$upstream" = "-" ]; then
+    # version upstream de Debian : paquet source complet
+    local sha size f
+    while read -r sha size f; do
+      fetch_debian "$SRC" "$donor" "$f"
+      echo "$sha  $f" | sha256sum -c --quiet -
+    done < <(awk '/^Checksums-Sha256:/{s=1;next} /^[^ ]/{s=0} s && NF == 3 {print}' "$dsc")
+    dpkg-source -x "$dsc" src
+    cd src
+  else
+    # version upstream plus récente : debian/ du donneur sur le tarball upstream
+    local debsha debtar
+    read -r debsha debtar < <(awk '/^Checksums-Sha256:/{s=1;next} /^[^ ]/{s=0} s && $3 ~ /\.debian\.tar\./ {print $1, $3}' "$dsc")
+    [ -n "${debtar:-}" ] || die "pas de debian.tar.* dans $dsc"
+    fetch_debian "$SRC" "$donor" "$debtar"
+    echo "$debsha  $debtar" | sha256sum -c --quiet -
+
+    local url=${URL//@V@/$up} tarball
+    tarball=$(basename "$url")
+    curl -fsSL --retry 4 --retry-all-errors --retry-delay 10 -o "$tarball" "$url" || die "téléchargement de $url impossible"
+    mkdir src
+    tar -xf "$tarball" -C src --strip-components=1
+    tar -xf "$debtar" -C src
+
+    # contrôle du tarball : signature (clé fournie par Debian dans debian/upstream/), sinon somme SHA-256
+    local verified=no
+    if [ -n "$SIG" ] && [ -f src/debian/upstream/signing-key.asc ]; then
+      local sigurl=${SIG//@URL@/$url}
+      if curl -fsSL --retry 3 -o "$tarball.sig" "$sigurl"; then
+        gpg --dearmor < src/debian/upstream/signing-key.asc > key.gpg
+        gpgv --status-fd 1 --keyring ./key.gpg "$tarball.sig" "$tarball" > gpgv.status 2>&1 || true
+        grep -q '^\[GNUPG:\] VALIDSIG ' gpgv.status || { cat gpgv.status; die "signature de $tarball invalide"; }
+        echo "signature de $tarball valide ($(awk '/VALIDSIG/ {print $NF; exit}' gpgv.status))"
+        verified=yes
+      else
+        echo "::warning::$c : signature $sigurl indisponible"
+      fi
+    fi
+    if [ $verified = no ] && [ -n "$SUM" ]; then
+      local sumurl=${SUM//@URL@/$url}
+      curl -fsSL --retry 3 -o "$tarball.sha256" "$sumurl" || die "somme $sumurl indisponible"
+      echo "$(awk '{print $1; exit}' "$tarball.sha256")  $tarball" | sha256sum -c - || die "somme SHA-256 de $tarball incorrecte"
+      verified=yes
+    fi
+    [ $verified = yes ] || echo "::warning::$c : $tarball non vérifié (ni signature ni somme)"
+
+    cd src
+    # patches Debian : ceux déjà intégrés dans upstream sont retirés
+    while p=$(quilt next 2> /dev/null); do
+      p=${p#debian/patches/}
+      if quilt push -q > "$W/quilt.log" 2>&1; then continue; fi
+      if patch -p1 -R --dry-run -s -f < "debian/patches/$p" > /dev/null 2>&1; then
+        echo "::notice::$c : patch Debian $p déjà intégré dans $up, retiré"
+        sed -i "s|^${p}\$|#${p}  # déjà intégré dans $up (raspberry-roms)|" debian/patches/series
+      else
+        cat "$W/quilt.log"
+        die "$c : le patch Debian $p ne s'applique pas sur $up (choisir un autre donneur ou une autre version dans targets.conf)"
+      fi
+    done
+  fi
+
+  # Le donneur peut être plus ancien que la version compilée : nouveaux symboles acceptés,
+  # disparition de symbole (rupture d'ABI) toujours refusée
+  sed -i -E 's/^(export[[:space:]]+DPKG_GENSYMBOLS_CHECK_LEVEL[[:space:]]*\??=).*/\1 1/' debian/rules
+
+  if [ -f "$ROOT/composants/$c/hook.sh" ]; then
+    log "$c : adaptations roms"
+    # shellcheck source=/dev/null
+    . "$ROOT/composants/$c/hook.sh"
+  fi
+
+  dch --preserve --newversion "$newv" --distribution "$DIST" --force-distribution --force-bad-version \
+    "raspberry-roms : $SRC $up, packaging Debian $donor (révision $REV)."
+
+  log "$c : dépendances de compilation"
+  apt-get build-dep -y -q ./
+
+  log "$c : compilation ($(nproc) processeurs)"
+  export DEB_BUILD_OPTIONS="nocheck noautodbgsym parallel=$(nproc)"
+  export DPKG_GENSYMBOLS_CHECK_LEVEL=1
+  local start
+  start=$(date +%s)
+  dpkg-buildpackage -b -us -uc
+  echo "$c compilé en $(( ($(date +%s) - start) / 60 )) min"
+
+  mv "$W"/*.deb "$W"/*.changes "$W"/*.buildinfo "$OUT/"
+  printf '%-14s %-32s donneur %s\n' "$c" "$newv" "$donor" >> "$OUT/build-info.txt"
+  cd "$ROOT"
+  rm -rf "$W"
+  refresh_local_repo
+}
+
+for c in "${COMPS[@]}"; do
+  build_component "$c"
+done
+
+log "Résultat ($DIST, $ARCH)"
+cat "$OUT/build-info.txt"
+ls -la "$OUT"

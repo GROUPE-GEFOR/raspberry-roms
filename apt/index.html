@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>raspberry-roms</title>
+<style>
+  :root { --bg:#fff; --fg:#1d1d1f; --muted:#5f6368; --card:#f5f5f7; --line:#d9d9de; --accent:#b0124a; --code:#0f1115; --codefg:#e6e6e6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#121214; --fg:#ececf0; --muted:#a0a0aa; --card:#1c1c20; --line:#2e2e34; --accent:#ff5c8a; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; } h1 span { color: var(--accent); }
+  h2 { margin-top: 2.2rem; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+  p.lead { color: var(--muted); margin-top: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .wrap { overflow-x: auto; }
+  pre { background: var(--code); color: var(--codefg); padding: 14px; border-radius: 8px; overflow-x: auto; font-size: .88rem; }
+  code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  button { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 7px 14px; font-size: .95rem; cursor: pointer; }
+  .note { background: var(--card); border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 4px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<h1>raspberry-<span>roms</span></h1>
+<p class="lead">Dépôt APT signé pour les postes de connexion RDP : FreeRDP 2 et FreeRDP 3 installables côte à côte, Remmina, OpenH264, pcsc-lite, ccid, pcsc-tools et libusb, dans leur dernière version qui compile sur chaque distribution.</p>
+
+<h2>Distributions et architectures</h2>
+<div class="wrap"><table>
+<tr><th>Debian</th><th>Architectures</th><th>FreeRDP</th></tr>
+<tr><td>13 trixie</td><td>amd64, armhf, arm64</td><td>2 et 3</td></tr>
+<tr><td>12 bookworm, 11 bullseye, 10 buster</td><td>i386, amd64, armhf, arm64</td><td>2 et 3</td></tr>
+<tr><td>9 stretch, 8 jessie</td><td>i386, amd64, armhf, arm64</td><td>2 seulement</td></tr>
+</table></div>
+<p>Raspberry Pi OS utilise les mêmes paquets : armhf pour les Pi 3 et 4 en 32 bits, arm64 pour les Pi 3, 4 et 5 en 64 bits. Liste à jour des paquets publiés : <a href="paquets.txt">paquets.txt</a>.</p>
+<p class="note">Validation en cours : seule la cible <strong>Debian 13 trixie amd64</strong> est publiée pour l'instant.</p>
+
+<h2>Installation</h2>
+<pre><code id="cmds">install -d /etc/apt/keyrings
+curl -fsSL https://groupe-gefor.github.io/raspberry-roms/raspberry-roms.gpg -o /etc/apt/keyrings/raspberry-roms.gpg
+
+cat &gt; /etc/apt/sources.list.d/raspberry-roms.sources &lt;&lt;EOF
+Types: deb
+URIs: https://groupe-gefor.github.io/raspberry-roms
+Suites: $(. /etc/os-release; echo $VERSION_CODENAME)
+Components: main
+Signed-By: /etc/apt/keyrings/raspberry-roms.gpg
+EOF
+
+# Priorité au dépôt roms : ses paquets remplacent ceux de la distribution
+cat &gt; /etc/apt/preferences.d/raspberry-roms &lt;&lt;EOF
+Package: *
+Pin: release o=raspberry-roms
+Pin-Priority: 1001
+EOF
+
+apt update
+apt install freerdp-x11 freerdp2-x11 remmina remmina-plugin-rdp pcscd libccid pcsc-tools</code></pre>
+<button id="copy" type="button">Copier les commandes</button>
+
+<h2>Choisir FreeRDP 2 ou FreeRDP 3</h2>
+<p>Les deux versions s'installent ensemble : <code>xfreerdp2</code> et <code>freerdp2</code>, <code>xfreerdp3</code> et <code>freerdp3</code>. Les commandes <code>freerdp</code>, <code>xfreerdp</code> et <code>wlfreerdp</code> suivent <code>update-alternatives</code>, avec FreeRDP 3 par défaut.</p>
+<pre><code>update-alternatives --display freerdp            # version utilisée
+update-alternatives --set freerdp /usr/bin/freerdp2   # passer à FreeRDP 2
+update-alternatives --auto freerdp               # revenir au choix par défaut (FreeRDP 3)</code></pre>
+<p>Remmina utilise FreeRDP 3 (FreeRDP 2 sur Debian 8 et 9), quel que soit ce choix.</p>
+
+<h2>Sources</h2>
+<p>Compilation automatique, tests et publication : <a href="https://github.com/GROUPE-GEFOR/raspberry-roms">github.com/GROUPE-GEFOR/raspberry-roms</a>. Chaque compilation est conservée dans les Releases du dépôt.</p>
+</main>
+<script>
+  document.getElementById('copy').addEventListener('click', function () {
+    var b = this, t = document.getElementById('cmds').textContent;
+    navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copié'; setTimeout(function () { b.textContent = 'Copier les commandes'; }, 1500); });
+  });
+</script>
+</body>
+</html>
