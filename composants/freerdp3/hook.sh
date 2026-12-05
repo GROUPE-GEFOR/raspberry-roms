@@ -20,6 +20,14 @@ if [ -z "$(apt-cache policy libsdl3-dev 2> /dev/null | awk '/Candidate:/ && $2 !
   drop_package freerdp3-sdl
   drop_package freerdp-sdl
 fi
+# libcbor trop ancienne (Debian 12 : 0.8) : pas de canal WebAuthn (rdpewa, clés FIDO2 dans la session)
+cbor=$(apt-cache policy libcbor-dev | awk '/Candidate:/ {print $2}')
+if [ -z "$cbor" ] || [ "$cbor" = "(none)" ] || dpkg --compare-versions "$cbor" lt 0.10; then
+  echo "::notice::libcbor ${cbor:-absente} sur $DIST : canal WebAuthn (rdpewa) désactivé"
+  del_relation source libcbor-dev
+  del_relation source libfido2-dev
+  printf '\n# raspberry-roms : libcbor trop ancienne sur %s\nDEB_CMAKE_EXTRA_FLAGS += -DCHANNEL_RDPEWA=OFF -DCHANNEL_RDPEWA_CLIENT=OFF\n' "$DIST" >> debian/rules
+fi
 # dpkg-dev >= 1.22.5 demandé par le packaging unstable : la version de la distribution suffit
 dpkgdev=$(apt-cache policy dpkg-dev | awk '/Candidate:/ {print $2}')
 if dpkg --compare-versions "$dpkgdev" lt 1.22.5; then
