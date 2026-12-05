@@ -68,13 +68,16 @@ jobs:
           [ ${#items[@]} -gt 0 ] || { echo "::error::aucune cible"; exit 1; }
           echo "matrix={\"include\":[$(IFS=,; echo "${items[*]}")]}" >> "$GITHUB_OUTPUT"
 
-  build:
-    if: inputs.reprise == ''
+
+  # Une cible (distribution, architecture) par job : compilation puis tests, sans attendre les autres
+  # cibles. Tests réussis : feu vert (artefact ok-<distribution>-<architecture>) pour la publication.
+  # reprise : pas de compilation, paquets d'un run précédent, testés à nouveau.
+  cible:
     needs: prepare
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
-    name: build ${{ matrix.dist }}-${{ matrix.arch }}
+    name: ${{ matrix.dist }}-${{ matrix.arch }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 350
     steps:
@@ -85,6 +88,7 @@ jobs:
         with:
           platforms: arm
       - name: Compilation
+        if: inputs.reprise == ''
         env:
           DIST: ${{ matrix.dist }}
           PLATFORM: ${{ matrix.platform }}
@@ -94,35 +98,18 @@ jobs:
           # shellcheck disable=SC2086
           docker run --rm --platform "$PLATFORM" -v "$PWD:/src" -w /src "debian:$DIST" \
             bash scripts/build.sh "$DIST" "$REV" $COMPS
-      - uses: actions/upload-artifact@v7
+      - if: inputs.reprise == ''
+        uses: actions/upload-artifact@v7
         with:
           name: debs-${{ matrix.dist }}-${{ matrix.arch }}
           path: out/${{ matrix.dist }}-${{ matrix.arch }}/
           retention-days: 30
-
-  # reprise : paquets d'un run précédent, testés à nouveau avant publication
-  test:
-    if: >-
-      !cancelled() && needs.prepare.result == 'success' &&
-      (needs.build.result == 'success' || (inputs.reprise != '' && needs.build.result == 'skipped'))
-    needs: [prepare, build]
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
-    name: test ${{ matrix.dist }}-${{ matrix.arch }}
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v7
-      - if: matrix.arch == 'armhf'
-        uses: docker/setup-qemu-action@v3
-        with:
-          platforms: arm
-      - uses: actions/download-artifact@v8
+      - if: inputs.reprise != ''
+        uses: actions/download-artifact@v8
         with:
           name: debs-${{ matrix.dist }}-${{ matrix.arch }}
           path: out/${{ matrix.dist }}-${{ matrix.arch }}
-          run-id: ${{ inputs.reprise || github.run_id }}
+          run-id: ${{ inputs.reprise }}
           github-token: ${{ github.token }}
       - name: Installation et tests
         env:
@@ -131,11 +118,19 @@ jobs:
         run: |
           docker run --rm --platform "$PLATFORM" -v "$PWD:/src" -w /src "debian:$DIST" \
             bash scripts/smoke-test.sh "$DIST"
+      - name: Feu vert pour la publication
+        run: mkdir -p ok && echo "${{ matrix.dist }}-${{ matrix.arch }}" > "ok/${{ matrix.dist }}-${{ matrix.arch }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ok-${{ matrix.dist }}-${{ matrix.arch }}
+          path: ok/
+          retention-days: 30
 
-  # Publication seulement si tous les tests sont réussis (reprise comprise)
+  # Publication des seules cibles dont les tests sont réussis (les autres sont laissées de côté,
+  # le run reste en échec pour les signaler)
   publish:
-    if: ${{ !cancelled() && inputs.publish && needs.test.result == 'success' }}
-    needs: test
+    if: ${{ !cancelled() && inputs.publish }}
+    needs: cible
     runs-on: ubuntu-latest
     container: debian:trixie
     concurrency: publication
@@ -148,10 +143,26 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: ok-*
+          path: ok
+          merge-multiple: true
+      - name: Cibles à publier
+        id: ok
+        run: |
+          ls ok 2> /dev/null || true
+          if [ -z "$(ls ok 2> /dev/null)" ]; then echo "::warning::aucune cible n'a réussi ses tests : rien à publier"; echo "rien=1" >> "$GITHUB_OUTPUT"; fi
       - name: Outils
+        if: steps.ok.outputs.rien != '1'
         run: apt-get update -q && apt-get install -y -q --no-install-recommends git ca-certificates curl gpg gpg-agent apt-utils python3 python3-apt gh xz-utils
-      - uses: actions/checkout@v7
+      - if: steps.ok.outputs.rien != '1'
+        uses: actions/checkout@v7
+        with:
+          path: depot
       - name: Branche gh-pages
+        if: steps.ok.outputs.rien != '1'
         run: |
           git config --global --add safe.directory '*'
           if git ls-remote --exit-code --heads "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git" gh-pages > /dev/null; then
@@ -159,13 +170,15 @@ jobs:
           else
             mkdir site && git -C site init -q && git -C site remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git"
           fi
-      - uses: actions/download-artifact@v8
+      - if: steps.ok.outputs.rien != '1'
+        uses: actions/download-artifact@v8
         with:
           pattern: debs-*
           path: dl
           run-id: ${{ inputs.reprise || github.run_id }}
           github-token: ${{ github.token }}
-      - name: Un dossier par cible
+      - name: Un dossier par cible, cibles testées seulement
+        if: steps.ok.outputs.rien != '1'
         run: |
           # un seul artefact : download-artifact l'extrait directement dans dl/
           if [ -f dl/cible ]; then
@@ -173,10 +186,14 @@ jobs:
             mkdir -p "dl/debs-$t"
             find dl -maxdepth 1 -type f -exec mv -t "dl/debs-$t" {} +
           fi
+          for d in dl/debs-*; do
+            t=${d#dl/debs-}
+            if [ -f "ok/$t" ]; then echo "publiée : $t"; else echo "::warning::$t : tests non réussis, non publiée"; rm -rf "$d"; fi
+          done
           ls -d dl/debs-*
       - name: Release GitHub
         # reprise : les paquets sont déjà dans la Release du run d'origine
-        if: inputs.reprise == ''
+        if: steps.ok.outputs.rien != '1' && inputs.reprise == ''
         run: |
           TAG="r$(date -u +%Y%m%d)-${GITHUB_RUN_NUMBER}"
           {
@@ -189,11 +206,13 @@ jobs:
           # noms de fichiers uniques entre architectures (les paquets « all » sont identiques)
           gh release upload "$TAG" --clobber $(ls dl/debs-*/*.deb | sort -u -t/ -k3,3)
       - name: Dépôt APT (gh-pages)
+        if: steps.ok.outputs.rien != '1'
         env:
           APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
         run: |
-          bash scripts/publish-apt.sh site dl
-          cd site
+          cd depot
+          bash scripts/publish-apt.sh ../site ../dl
+          cd ../site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Un seul commit sur gh-pages : l'historique des paquets est dans les Releases
