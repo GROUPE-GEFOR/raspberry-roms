@@ -37,6 +37,12 @@ for f in debian/*.docs; do
   done
 done
 
+# Donneur 1.x : la bibliothèque d'espionnage libpcscspy (paquet -dev, préchargée par pcsc-spy, aucun
+# programme n'est lié à elle) n'exporte plus ces variables et fonctions depuis pcsc-lite 2.0
+if [ -f debian/libpcsclite-dev.symbols ] && dpkg --compare-versions "$up" ge 2; then
+  sed -i -E '/ (g_rgSCard(Raw|T0|T1)Pci|pcsc_stringify_error)@Base/d' debian/libpcsclite-dev.symbols
+fi
+
 # Compte pcscd : « u! » (compte verrouillé) n'est compris que par systemd-sysusers 256 et suivants
 sd=$(apt-cache policy systemd | awk '/Candidate:/ {print $2}')
 if [ -n "$sd" ] && dpkg --compare-versions "$sd" lt 256 && grep -q '^u!' etc/pcscd-sysusers.conf; then
