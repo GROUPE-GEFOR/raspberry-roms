@@ -90,10 +90,12 @@ for s in "${SAVEURS[@]}"; do
   pkg=$W/pkg-$name
   install -d "$pkg/DEBIAN" "$pkg$mods/$kver/updates/raspberry-roms" "$pkg$depd" "$pkg/usr/share/doc/$name"
   install -m 0644 "$ko" "$pkg$mods/$kver/updates/raspberry-roms/tusbd.ko"
-  cat > "$pkg$depd/$name.conf" <<EOF
-# tusbd précompilé (raspberry-roms) prioritaire sur celui de tusbd-dkms pour ce noyau
-override tusbd $kver updates/raspberry-roms
-EOF
+  # la version du noyau d'une ligne override est une expression régulière : « + » et « . » protégés
+  kre=$(printf '%s' "$kver" | sed 's/[.+]/\\&/g')
+  kre="^$kre\$"
+  printf '# tusbd précompilé (raspberry-roms) prioritaire sur celui de tusbd-dkms pour le noyau %s\noverride tusbd %s updates/raspberry-roms\n' \
+    "$kver" "$kre" > "$pkg$depd/$name.conf"
+  cat "$pkg$depd/$name.conf"
   cat > "$pkg/usr/share/doc/$name/copyright" <<EOF
 Module noyau tusbd de USB Redirector for Linux $upstream (Incentives Pro / SimplyCore LLC),
 compilé par raspberry-roms pour le noyau $kver (en-têtes $hver), mode serveur (VHCI=n STUB=y).

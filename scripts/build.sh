@@ -342,6 +342,19 @@ build_component() {
     python3 "$CONTROL" unrelation source debhelper-compat
     python3 "$CONTROL" relation source Build-Depends "debhelper (>= 9)"
     echo "$lvl" > debian/compat
+    # niveau 9 (debhelper 9, jessie) : autoreconf et systemd ne sont pas faits d'office par dh
+    if [ "$lvl" -lt 10 ]; then
+      if [ -f configure.ac ] && ! grep -qE 'with[= ][^ ]*autoreconf' debian/rules; then
+        python3 "$CONTROL" relation source Build-Depends "dh-autoreconf"
+        sed -i -E 's/^(\tdh \$@)/\1 --with autoreconf/' debian/rules
+        echo "::notice::$c : niveau debhelper 9, dh --with autoreconf"
+      fi
+      if ls debian/*.service debian/*.socket > /dev/null 2>&1 || grep -q 'systemdsystemunitdir' debian/rules; then
+        python3 "$CONTROL" relation source Build-Depends "dh-systemd"
+        sed -i -E 's/^(\tdh \$@)/\1 --with systemd/' debian/rules
+        echo "::notice::$c : niveau debhelper 9, dh --with systemd"
+      fi
+    fi
     # niveau <= 10 : dh_installdocs, dh_installexamples, dh_installman ne cherchent pas dans debian/tmp
     local f
     for f in debian/*.docs debian/*.examples debian/*.manpages; do

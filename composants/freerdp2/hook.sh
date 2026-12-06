@@ -15,6 +15,14 @@ if [ -n "$avc" ] && dpkg --compare-versions "$avc" ge 7:7; then
   die "freerdp2 : FFmpeg $avc sur $DIST, FreeRDP 2 n'y aurait pas de son (à retirer de targets.conf)"
 fi
 
+# jessie : libav 11 au lieu de FFmpeg et OpenSSL 1.0.1 : FFmpeg 3.2 et OpenSSL 1.0.2 de
+# jessie-backports, installés avant les dépendances de compilation (qui s'en contentent)
+if [ "$DIST" = jessie ]; then
+  apt-get install -y -q --no-install-recommends -t jessie-backports \
+    libavcodec-dev libavutil-dev libswresample-dev libswscale-dev libssl-dev
+  echo "::notice::freerdp2 : FFmpeg et OpenSSL de jessie-backports"
+fi
+
 freerdp_floatbar_off
 sed_once client/X11/xf_client.c \
   's/^([[:space:]]*if \(!settings->Username && !settings->CredentialsFromStdin && !settings->SmartcardLogon)\)$/\1 \&\& 0)/'
