@@ -64,3 +64,16 @@ for p in x11 wayland; do add_maintscript "freerdp2-$p" postinst "$ALT"; done
 add_maintscript freerdp2-x11 prerm 'if [ "$1" = remove ] || [ "$1" = deconfigure ]; then
 	update-alternatives --remove freerdp /usr/bin/freerdp2
 fi'
+
+# jessie : Wayland 1.6, trop ancien pour uwac (client Wayland de FreeRDP 2.11) : pas de client
+# Wayland (freerdp2-wayland, libuwac0-*), le client X11 seul (celui des raccourcis des postes)
+if [ "$DIST" = jessie ]; then
+  printf '\n# raspberry-roms : pas de client Wayland sur %s (Wayland trop ancien)\nDEB_CMAKE_EXTRA_FLAGS += -DWITH_WAYLAND=OFF\n' "$DIST" >> debian/rules
+  for p in freerdp2-wayland libuwac0-0 libuwac0-dev; do
+    if grep -q "^Package: $p\$" debian/control; then
+      for q in $(sed -n 's/^Package: //p' debian/control); do del_relation "$q" "$p" > /dev/null 2>&1 || true; done
+      drop_package "$p"
+    fi
+  done
+  echo "::notice::freerdp2 : sans client Wayland sur $DIST"
+fi
