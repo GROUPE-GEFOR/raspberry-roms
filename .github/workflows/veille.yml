@@ -9,6 +9,10 @@ on:
         description: "Essai à blanc : afficher ce qui serait fait, sans compiler ni créer de ticket"
         type: boolean
         default: false
+      essai_lancement:
+        description: "Avec l'essai à blanc : lancer quand même la première compilation détectée, sans publication, puis l'annuler (vérifie le lancement de build.yml)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write    # targets.conf mis à jour par la veille
@@ -27,6 +31,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       VEILLE_MENTION: ${{ vars.VEILLE_MENTION }}
       DRY_RUN: ${{ inputs.dry_run || false }}
+      TEST_LAUNCH: ${{ inputs.essai_lancement || false }}
     steps:
       - uses: actions/checkout@v7
       # GitHub désactive les tâches planifiées d'un dépôt public sans activité depuis 60 jours :

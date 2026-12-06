@@ -11,14 +11,19 @@
 #    composant sur cette distribution, et un ticket est ouvert (une seule fois tant qu'il est ouvert) ;
 #    la veille ne retente pas cette version tant que le ticket est ouvert.
 # Le packaging Debian donneur n'est pas changé automatiquement.
+# Ensuite, suivi des noyaux des modules tusbd précompilés (fin du fichier).
 #
 # Variables : GH_TOKEN, GITHUB_REPOSITORY, VEILLE_MENTION (ex. « @compte », notifié par e-mail),
-# DRY_RUN=true pour un essai à blanc (rien n'est compilé, poussé ni signalé).
+# DRY_RUN=true pour un essai à blanc (rien n'est compilé, poussé ni signalé) ;
+# avec DRY_RUN=true, TEST_LAUNCH=true lance quand même la première compilation détectée, SANS
+# publication, vérifie que le run est bien créé et retrouvé, puis l'annule (essai du lancement).
 set -euo pipefail
 
 REPO=${GITHUB_REPOSITORY:?}
 MENTION=${VEILLE_MENTION:-}
 DRY_RUN=${DRY_RUN:-false}
+TEST_LAUNCH=${TEST_LAUNCH:-false}
+TEST_LAUNCHED=no
 ROOT=$(pwd)
 
 # --- dernière version upstream de chaque composant (sans préfixe « v »)
@@ -67,13 +72,15 @@ push_targets() {   # $1 message
     commit -q -m "$1"
   git pull -q --rebase && git push -q
 }
-# run_build <distribution> <architectures> <composant> : lance build.yml (tests et publication), attend
-# sa fin ; résultat dans RUN_URL et RUN_CONCL (success, failure…)
+# run_build <distribution> <architectures> <composant> [essai] : lance build.yml (tests et publication),
+# attend sa fin ; résultat dans RUN_URL et RUN_CONCL (success, failure…).
+# « essai » : sans publication, run retrouvé puis annulé aussitôt (essai du lancement).
 run_build() {
-  local before id="" i
+  local before id="" i publish=true
+  [ "${4:-}" != essai ] || publish=false
   before=$(date -u +%Y-%m-%dT%H:%M:%SZ)
   gh workflow run build.yml -R "$REPO" -f distributions="$1" -f architectures="$2" \
-    -f composants="$3" -f roms_rev=1 -f publish=true
+    -f composants="$3" -f roms_rev=1 -f publish=$publish
   for i in $(seq 1 30); do
     sleep 10
     id=$(gh run list -R "$REPO" --workflow build.yml -L 5 --json databaseId,createdAt,displayTitle \
@@ -83,8 +90,22 @@ run_build() {
   [ -n "$id" ] || { echo "::error::compilation de $3 sur $1 ($2) introuvable"; exit 1; }
   RUN_URL="https://github.com/$REPO/actions/runs/$id"
   echo "compilation $RUN_URL"
+  if [ $publish = false ]; then
+    gh run cancel "$id" -R "$REPO" > /dev/null 2>&1 || true
+    echo "[essai du lancement] run $id créé par la veille et retrouvé, puis annulé (sans publication)"
+    RUN_CONCL=essai
+    return 0
+  fi
   gh run watch "$id" -R "$REPO" --interval 60 > /dev/null 2>&1 || true
   RUN_CONCL=$(gh run view "$id" -R "$REPO" --json conclusion --jq .conclusion)
+}
+# essai à blanc : avec TEST_LAUNCH=true, la première compilation détectée est réellement lancée
+# (sans publication), retrouvée puis annulée
+test_launch() {   # $1 distribution, $2 architectures, $3 composant
+  if [ "$TEST_LAUNCH" = true ] && [ $TEST_LAUNCHED = no ]; then
+    TEST_LAUNCHED=yes
+    run_build "$1" "$2" "$3" essai
+  fi
 }
 
 declare -A LATEST
@@ -109,7 +130,7 @@ for line in "${LINES[@]}"; do
     continue
   fi
   echo "nouvelle   $comp $dist : $current → $new"
-  [ "$DRY_RUN" = true ] && continue
+  if [ "$DRY_RUN" = true ]; then test_launch "$dist" "$(archs "$dist")" "$comp"; continue; fi
 
   set_upstream "$comp" "$dist" "$new"
   push_targets "Veille : $comp $new sur $dist"
@@ -198,7 +219,7 @@ done < <(awk '!/^[[:space:]]*#/ && NF == 4' composants/tusbd-modules/saveurs)
 
 for dist in "${!KARCHS[@]}"; do
   echo "noyaux     tusbd-modules $dist : compilation pour ${KARCHS[$dist]}"
-  [ "$DRY_RUN" = true ] && continue
+  if [ "$DRY_RUN" = true ]; then test_launch "$dist" "${KARCHS[$dist]}" tusbd-modules; continue; fi
   run_build "$dist" "${KARCHS[$dist]}" tusbd-modules
   if [ "$RUN_CONCL" = success ]; then
     echo "publié     tusbd-modules $dist (${KARCHS[$dist]})"
