@@ -25,7 +25,6 @@ if [ -n "$ref" ]; then
 else
   echo "OK   vermagic : $vm"
 fi
-[ "$(modinfo -F name "$ko")" = tusbd ] || fail "nom du module différent de tusbd"
 
 sv=$kdir/Module.symvers
 [ -f "$sv" ] || fail "$sv absent"

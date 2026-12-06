@@ -24,6 +24,17 @@ MENTION=${VEILLE_MENTION:-}
 DRY_RUN=${DRY_RUN:-false}
 TEST_LAUNCH=${TEST_LAUNCH:-false}
 TEST_LAUNCHED=no
+# Le job de la veille est limité à 350 min : pas de nouvelle compilation après 260 min (une
+# compilation complète d'un composant dure au plus 1 h 30) ; le reste attend la semaine suivante.
+# Sinon, le job pourrait être arrêté pendant une compilation, targets.conf resterait à la nouvelle
+# version sans retour en arrière en cas d'échec.
+START=$(date +%s)
+time_left() {   # $1 : ce qui serait lancé
+  if [ $(( $(date +%s) - START )) -gt $((260 * 60)) ]; then
+    echo "reporté    $1 : durée de la veille dépassée, à la semaine prochaine"
+    return 1
+  fi
+}
 ROOT=$(pwd)
 
 # --- dernière version upstream de chaque composant (sans préfixe « v »)
@@ -116,7 +127,12 @@ for line in "${LINES[@]}"; do
   new=${LATEST[$comp]}
   if [ -z "$new" ]; then echo "::warning::$comp : version upstream introuvable"; continue; fi
   current=$upstream
-  case $current in deb:*) current=${current#deb:}; current=${current%-*} ;; esac
+  # « deb:<version> » : plafond choisi pour une distribution ancienne (les versions suivantes ne
+  # compilent pas), pas de suivi automatique : sinon, nouvelle tentative vouée à l'échec chaque semaine
+  case $current in deb:*)
+    echo "plafond    $comp $dist : $upstream (non suivi ; $new disponible)"
+    continue ;;
+  esac
   if [ "$current" = "-" ]; then
     current=${donor#*:}; current=${current%-*}; current=$(echo "$current" | sed -E 's/[+~](dfsg|ds|repack)[0-9]*$//')
   fi
@@ -131,6 +147,7 @@ for line in "${LINES[@]}"; do
   fi
   echo "nouvelle   $comp $dist : $current → $new"
   if [ "$DRY_RUN" = true ]; then test_launch "$dist" "$(archs "$dist")" "$comp"; continue; fi
+  time_left "$comp $new sur $dist" || continue
 
   set_upstream "$comp" "$dist" "$new"
   push_targets "Veille : $comp $new sur $dist"
@@ -220,6 +237,7 @@ done < <(awk '!/^[[:space:]]*#/ && NF == 4' composants/tusbd-modules/saveurs)
 for dist in "${!KARCHS[@]}"; do
   echo "noyaux     tusbd-modules $dist : compilation pour ${KARCHS[$dist]}"
   if [ "$DRY_RUN" = true ]; then test_launch "$dist" "${KARCHS[$dist]}" tusbd-modules; continue; fi
+  time_left "tusbd-modules $dist" || continue
   run_build "$dist" "${KARCHS[$dist]}" tusbd-modules
   if [ "$RUN_CONCL" = success ]; then
     echo "publié     tusbd-modules $dist (${KARCHS[$dist]})"

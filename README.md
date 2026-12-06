@@ -60,10 +60,11 @@ Versions produites : `[époque:]<upstream>-roms<révision>+deb<N>`, par exemple 
 L'action **Veille des versions** ([`veille.yml`](.github/workflows/veille.yml), [`scripts/veille.sh`](scripts/veille.sh)) tourne **chaque dimanche à 07h00 UTC** :
 - pour chaque ligne de [`targets.conf`](targets.conf), si upstream a publié une version plus récente, `targets.conf` est mis à jour et la compilation de ce composant pour cette distribution est lancée (toutes ses architectures, tests et publication) ; les compilations passent l'une après l'autre ;
 - en cas d'échec, la ligne revient à la version précédente, qui reste la version maximale du composant sur cette distribution, et un ticket « Échec de compilation de … » est ouvert ; la veille ne retente pas cette version tant que le ticket est ouvert ;
+- les lignes dont l'upstream est `deb:<version>` (plafond choisi pour une distribution ancienne : pcsc-lite et ccid de jessie, stretch et buster) ne sont pas suivies : les versions suivantes n'y compilent pas ;
 - **noyaux** : pour chaque saveur de [`composants/tusbd-modules/saveurs`](composants/tusbd-modules/saveurs), la dernière version de `linux-headers-<saveur>` (Debian avec ses mises à jour de sécurité, sans backports ; Raspberry Pi) est comparée aux modules publiés ([paquets.txt](https://groupe-gefor.github.io/raspberry-roms/paquets.txt)) ; un nouveau noyau relance la compilation de `tusbd-modules` pour cette distribution et les architectures concernées. Les distributions archivées (jessie à bullseye) ont un noyau figé, non suivi. En cas d'échec, un ticket « Échec de compilation des modules tusbd pour le noyau … » par noyau, non retenté tant qu'il est ouvert ;
 - les tickets mentionnent le compte de la variable de dépôt `VEILLE_MENTION` (e-mail de GitHub).
 
-Essai à blanc (affiche ce qui serait compilé, sans rien pousser, lancer ni signaler) : `gh workflow run veille.yml -R GROUPE-GEFOR/raspberry-roms -f dry_run=true`.
+Essai à blanc (affiche ce qui serait compilé, sans rien pousser, lancer ni signaler) : `gh workflow run veille.yml -R GROUPE-GEFOR/raspberry-roms -f dry_run=true`. Avec en plus `-f essai_lancement=true`, la première compilation détectée est réellement lancée, sans publication, retrouvée puis annulée : cela vérifie que la veille sait lancer et suivre `build.yml`.
 
 ## Composants
 

@@ -102,16 +102,39 @@ compilé par raspberry-roms pour le noyau $kver (en-têtes $hver), mode serveur 
 Licence : GPL-2, voir /usr/share/common-licenses/GPL-2.
 Source : https://www.incentivespro.com/usb-redirector-linux.html (files/modules/src).
 EOF
+  # Pas de double module : tant que le module précompilé est en place, DKMS ne compile pas tusbd pour
+  # ce noyau (BUILD_EXCLUSIVE_KERNEL qui ne correspond à rien, fichiers de surcharge de DKMS
+  # /etc/dkms/<module>-<version>-<noyau>.conf, et <module>--<noyau>.conf pour DKMS >= 3.1 quelle que
+  # soit la version de tusbd-dkms). Sinon DKMS met le module précompilé de côté (original_module)
+  # et installe le sien. Fichiers ordinaires (pas des conffiles) : retirés avec le paquet.
+  install -d "$pkg/etc/dkms"
+  for f in "tusbd-$upstream-$kver.conf" "tusbd--$kver.conf"; do
+    cat > "$pkg/etc/dkms/$f" <<EOF
+# raspberry-roms ($name) : module tusbd précompilé pour le noyau $kver, DKMS ne compile pas le
+# sien (pas de double module). Sans le module précompilé, DKMS reprend la main (repli).
+if [ -e /lib/modules/$kver/updates/raspberry-roms/tusbd.ko ]; then
+	BUILD_EXCLUSIVE_KERNEL='^module-tusbd-precompile-par-raspberry-roms\$'
+fi
+EOF
+  done
+  # postinst : un module de tusbd-dkms déjà installé pour ce noyau (repli) est désinstallé
   cat > "$pkg/DEBIAN/postinst" <<EOF
 #!/bin/sh
 set -e
 if [ "\$1" = configure ] && [ -d /lib/modules/$kver/kernel ]; then
+	if command -v dkms > /dev/null 2>&1; then
+		for v in \$(dkms status -m tusbd -k $kver 2> /dev/null | grep -i installed | sed -n 's/^tusbd[,/] *\([0-9][0-9.]*\).*/\1/p' | sort -u); do
+			if dkms uninstall -m tusbd -v "\$v" -k $kver > /dev/null 2>&1; then
+				echo "tusbd : module de tusbd-dkms \$v désinstallé pour le noyau $kver (module précompilé à la place)"
+			fi
+		done
+	fi
 	depmod -a $kver
 fi
 exit 0
 EOF
-  # postrm : DKMS ne remplace pas un module identique déjà en place (« Good news… will not replace ») ;
-  # le module précompilé retiré, celui de tusbd-dkms est réinstallé pour ce noyau (repli)
+  # postrm : le module précompilé retiré, celui de tusbd-dkms est compilé et installé pour ce noyau
+  # (repli), si tusbd-dkms et les en-têtes du noyau sont là
   cat > "$pkg/DEBIAN/postrm" <<EOF
 #!/bin/sh
 set -e
@@ -142,9 +165,9 @@ Priority: optional
 Homepage: https://www.incentivespro.com/usb-redirector-linux.html
 Description: module tusbd de USB Redirector pour Linux $kver
  Module noyau tusbd de USB Redirector for Linux $upstream, précompilé pour le
- noyau $kver (en-têtes $hver), en mode serveur. Prioritaire sur le module
- compilé par tusbd-dkms pour ce noyau ; tusbd-dkms reste utile pour les autres
- noyaux.
+ noyau $kver (en-têtes $hver), en mode serveur. Tant qu'il est installé,
+ tusbd-dkms ne compile pas tusbd pour ce noyau ; tusbd-dkms reste le repli
+ pour les autres noyaux, et pour celui-ci si ce paquet est retiré.
 EOF
   (cd "$pkg" && find . -type f ! -path './DEBIAN/*' -printf '%P\0' | sort -z | xargs -0 md5sum) > "$pkg/DEBIAN/md5sums"
   dpkg-deb -Zxz --build "$pkg" "$OUT/${name}_${pv}_${ARCH}.deb"

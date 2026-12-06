@@ -225,39 +225,43 @@ if [ -n "$MODS" ]; then
   apt-get install -y -q --no-install-recommends tusbd-dkms > /tmp/dkms-inst.log 2>&1 \
     || { tail -40 /tmp/dkms-inst.log; fail "installation de tusbd-dkms"; }
   v=$(dpkg-query -W -f '${Version}' tusbd-dkms); v=${v%%-*}
+  # un seul module tusbd pour le noyau, et c'est le précompilé
+  single() {   # $1 noyau, $2 motif attendu dans le chemin du module (raspberry-roms ou autre)
+    local n
+    n=$(find "/lib/modules/$1" -name 'tusbd.ko*' | wc -l)
+    [ "$n" -eq 1 ] || { find "/lib/modules/$1" -name 'tusbd.ko*'; dkms status; fail "$1 : $n modules tusbd (un seul attendu)"; }
+    modprobe -S "$1" --show-depends tusbd > /tmp/dep 2>&1 || { cat /tmp/dep; fail "modprobe ne trouve pas tusbd pour $1"; }
+  }
+  for kver in $KVERS; do
+    # le postinst de tusbd-dkms n'a rien compilé pour ce noyau ; DKMS lancé à nouveau sans --force,
+    # comme à l'arrivée d'un noyau : toujours rien (BUILD_EXCLUSIVE des fichiers /etc/dkms du paquet)
+    dkms install -m tusbd -v "$v" -k "$kver" > /tmp/dkms.log 2>&1 || true
+    single "$kver"
+    grep -q 'updates/raspberry-roms/tusbd.ko' /tmp/dep || { cat /tmp/dep /tmp/dkms.log; fail "$kver : le module n'est plus le précompilé avec tusbd-dkms installé"; }
+    ok "$kver : tusbd-dkms installé, DKMS ne compile pas tusbd pour ce noyau, seul le module précompilé est en place"
+  done
+  # module précompilé retiré : le postrm compile et installe celui de tusbd-dkms (repli)
+  # shellcheck disable=SC2086
+  apt-get remove -y -q $metas $KPKGS > /tmp/rm.log 2>&1 || { cat /tmp/rm.log; fail "retrait des modules précompilés"; }
   KDKMS=""
   for kver in $KVERS; do
-    # compilé par le postinst de tusbd-dkms (en-têtes présents) ; réinstallé ici sans --force, comme
-    # le fait DKMS à l'arrivée d'un nouveau noyau, alors que le module précompilé est déjà en place
-    if ! dkms status -m tusbd -v "$v" -k "$kver" | grep -qE 'built|installed'; then
-      echo "::warning::tusbd-dkms $v ne compile pas pour $kver (le module précompilé, lui, est en place)"
-      tail -30 /tmp/dkms-inst.log; tail -30 /var/lib/dkms/tusbd/"$v"/build/make.log 2> /dev/null || true
+    if ! dkms status -m tusbd -v "$v" -k "$kver" | grep -q installed; then
+      echo "::warning::tusbd-dkms $v ne s'installe pas pour $kver : pas de repli DKMS pour ce noyau"
+      cat /tmp/rm.log; tail -30 /var/lib/dkms/tusbd/"$v"/build/make.log 2> /dev/null || true
       continue
     fi
-    dkms uninstall -m tusbd -v "$v" -k "$kver" > /dev/null 2>&1 || true
-    dkms install -m tusbd -v "$v" -k "$kver" > /tmp/dkms.log 2>&1 \
-      || { cat /tmp/dkms.log; fail "dkms install de tusbd (sans --force) refusé pour $kver avec le module précompilé en place"; }
-    dkms status -m tusbd -v "$v" -k "$kver" | grep -q installed || { cat /tmp/dkms.log; fail "tusbd-dkms non installé pour $kver"; }
-    depmod -a "$kver"
-    modprobe -S "$kver" --show-depends tusbd > /tmp/dep 2>&1 || { cat /tmp/dep; fail "modprobe tusbd $kver avec tusbd-dkms"; }
-    grep -q 'updates/raspberry-roms/tusbd.ko' /tmp/dep \
-      || { cat /tmp/dep; find "/lib/modules/$kver" -name 'tusbd.ko*'; fail "avec tusbd-dkms, modprobe ne choisit plus le module précompilé pour $kver"; }
-    dk=$(find "/lib/modules/$kver" -name 'tusbd.ko*' | grep -v raspberry-roms | head -1)
-    if [ -n "$dk" ]; then
-      ok "$kver : module de tusbd-dkms installé aussi ($dk), le précompilé reste prioritaire"
-    else
-      grep -iE 'good news|not replace|matches' /tmp/dkms.log || true
-      ok "$kver : DKMS garde le module précompilé (identique) sans installer le sien"
-    fi
+    single "$kver"
+    ! grep -q raspberry-roms /tmp/dep || fail "précompilé retiré : modprobe pointe encore vers lui pour $kver"
+    ok "$kver : précompilé retiré, repli sur tusbd-dkms : $(grep tusbd /tmp/dep)"
     KDKMS="$KDKMS $kver"
   done
-  # module précompilé retiré : repli sur le module DKMS
+  # module de tusbd-dkms en place, puis module précompilé installé : celui de DKMS est désinstallé
   # shellcheck disable=SC2086
-  apt-get remove -y -q $metas $KPKGS > /dev/null
+  apt-get install -y -q --no-install-recommends $metas > /tmp/m.log 2>&1 || { tail -30 /tmp/m.log; fail "réinstallation des modules précompilés"; }
   for kver in $KDKMS; do
-    modprobe -S "$kver" --show-depends tusbd > /tmp/dep 2>&1 || { cat /tmp/dep; fail "précompilé retiré : modprobe ne trouve plus tusbd pour $kver"; }
-    ! grep -q raspberry-roms /tmp/dep || fail "précompilé retiré : modprobe pointe encore vers lui pour $kver"
-    ok "$kver : précompilé retiré, repli sur tusbd-dkms : $(cat /tmp/dep)"
+    single "$kver"
+    grep -q 'updates/raspberry-roms/tusbd.ko' /tmp/dep || { cat /tmp/dep; fail "$kver : précompilé réinstallé mais non choisi"; }
+    ok "$kver : précompilé réinstallé, module de tusbd-dkms désinstallé"
   done
 fi
 

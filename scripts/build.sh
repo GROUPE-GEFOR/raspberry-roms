@@ -464,6 +464,18 @@ build_component() {
     fi
   fi
 
+  # Debian 8 (GCC 4.9, dpkg 1.17) : C en gnu89 par défaut (C99 et C11 attendus par les sources
+  # récentes : gnu11, défaut de GCC 5 et suivants) ; « hardening=+all » ajoute -pie à LDFLAGS,
+  # ce qui casse l'édition de liens des bibliothèques partagées (PIE par défaut seulement depuis
+  # Debian 9, par GCC lui-même)
+  if [ "$DEBN" -le 8 ]; then
+    export DEB_CFLAGS_APPEND="-std=gnu11"
+    if grep -qE 'hardening=\+all' debian/rules && ! grep -qE 'hardening=\+all,-pie' debian/rules; then
+      sed -i -E 's/hardening=\+all/hardening=+all,-pie/' debian/rules
+      echo "::notice::$c : hardening=+all sans pie ($DIST)"
+    fi
+  fi
+
   log "$c : compilation ($(nproc) processeurs)"
   export DEB_BUILD_OPTIONS="nocheck noautodbgsym parallel=$(nproc)"
   export DPKG_GENSYMBOLS_CHECK_LEVEL=1
