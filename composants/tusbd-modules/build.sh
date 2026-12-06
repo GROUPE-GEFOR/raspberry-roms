@@ -117,15 +117,17 @@ if [ -e /lib/modules/$kver/updates/raspberry-roms/tusbd.ko ]; then
 fi
 EOF
   done
-  # postinst : un module de tusbd-dkms déjà installé pour ce noyau (repli) est désinstallé
+  # postinst : un module de tusbd-dkms déjà compilé ou installé pour ce noyau (repli) est retiré de
+  # DKMS pour ce noyau (« remove » et non « uninstall » : un module resté compilé serait installé
+  # par un « dkms install » ultérieur sans repasser par BUILD_EXCLUSIVE)
   cat > "$pkg/DEBIAN/postinst" <<EOF
 #!/bin/sh
 set -e
 if [ "\$1" = configure ] && [ -d /lib/modules/$kver/kernel ]; then
 	if command -v dkms > /dev/null 2>&1; then
-		for v in \$(dkms status -m tusbd -k $kver 2> /dev/null | grep -i installed | sed -n 's/^tusbd[,/] *\([0-9][0-9.]*\).*/\1/p' | sort -u); do
-			if dkms uninstall -m tusbd -v "\$v" -k $kver > /dev/null 2>&1; then
-				echo "tusbd : module de tusbd-dkms \$v désinstallé pour le noyau $kver (module précompilé à la place)"
+		for v in \$(dkms status -m tusbd -k $kver 2> /dev/null | grep -iE 'built|installed' | sed -n 's/^tusbd[,/] *\([0-9][0-9.]*\).*/\1/p' | sort -u); do
+			if dkms remove -m tusbd -v "\$v" -k $kver > /dev/null 2>&1; then
+				echo "tusbd : module de tusbd-dkms \$v retiré pour le noyau $kver (module précompilé à la place)"
 			fi
 		done
 	fi
@@ -140,7 +142,12 @@ EOF
 set -e
 if { [ "\$1" = remove ] || [ "\$1" = purge ]; } && [ -d /lib/modules/$kver/kernel ]; then
 	if command -v dkms > /dev/null 2>&1 && [ -e /lib/modules/$kver/build/Makefile ]; then
-		for v in \$(dkms status -m tusbd 2> /dev/null | sed -n 's/^tusbd[,/] *\([0-9][0-9.]*\).*/\1/p' | sort -u); do
+		# sources installées par tusbd-dkms (/usr/src/tusbd-<version>), ajoutées à DKMS au besoin
+		# (« dkms remove » du dernier noyau retire le module de l'arbre DKMS)
+		for d in /usr/src/tusbd-*/dkms.conf; do
+			[ -e "\$d" ] || continue
+			v=\${d%/dkms.conf}; v=\${v#/usr/src/tusbd-}
+			dkms add -m tusbd -v "\$v" > /dev/null 2>&1 || true
 			if dkms install -m tusbd -v "\$v" -k $kver --force > /dev/null 2>&1; then
 				echo "tusbd : module de tusbd-dkms \$v remis en place pour le noyau $kver"
 			fi
