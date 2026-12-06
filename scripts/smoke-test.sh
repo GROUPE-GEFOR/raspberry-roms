@@ -189,6 +189,9 @@ if [ -n "$MODS" ]; then
   # après l'installation d'initramfs-tools (sinon question de dpkg sur son fichier de configuration)
   apt-get install -y -q --no-install-recommends kmod binutils initramfs-tools > /dev/null
   sed -i 's/^update_initramfs=.*/update_initramfs=no/' /etc/initramfs-tools/update-initramfs.conf
+  # update_initramfs=no ne vaut que pour les mises à jour : la création à l'installation d'un noyau
+  # passe par le crochet du noyau, rendu non exécutable (run-parts l'ignore)
+  chmod -x /etc/kernel/postinst.d/initramfs-tools 2> /dev/null || true
   metas=""
   for f in $MODS; do
     p=$(dpkg-deb -f "$f" Package)
