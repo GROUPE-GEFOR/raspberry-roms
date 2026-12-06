@@ -84,6 +84,9 @@ jobs:
       # i386 : le profil seccomp par défaut de Docker 29 (runners Ubuntu 26.04) refuse les appels
       # réseau 32 bits (socket : ENOSYS, donc aucune résolution DNS dans le conteneur)
       DOCKER_SECCOMP: ${{ matrix.arch == 'i386' && '--security-opt seccomp=unconfined' || '' }}
+      # jessie : image debian/eol (images Debian de fin de vie, mêmes mainteneurs que debian:*),
+      # la seule avec arm64 ; debian:<distribution> pour les autres
+      IMAGE: ${{ matrix.dist == 'jessie' && 'debian/eol:jessie' || format('debian:{0}', matrix.dist) }}
     steps:
       - uses: actions/checkout@v7
       # Les runners ARM de GitHub n'exécutent pas le 32 bits ARM : armhf passe par QEMU (plus lent)
