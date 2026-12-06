@@ -146,7 +146,11 @@ if has usb-redirector; then
   # module compilé ET installé pour le noyau Debian de la distribution, par le postinst du paquet
   # (comme sur un poste : en-têtes du noyau présents, puis configuration de tusbd-dkms)
   case $ARCH in amd64) fl=amd64 ;; arm64) fl=arm64 ;; i386) fl=686-pae ;; armhf) fl=armmp ;; esac
-  if apt-get install -y -q "linux-headers-$fl" > /tmp/headers.log 2>&1; then
+  if [ "$DIST-$ARCH" = jessie-arm64 ]; then
+    # en-têtes Debian du noyau 3.16 arm64 incomplets (arch/arm/include absent, asm/xen/interface.h) :
+    # aucun module externe ne s'y compile, tusbd comme les autres
+    echo "::warning::jessie arm64 : en-têtes du noyau Debian incomplets, compilation de tusbd non vérifiée"
+  elif apt-get install -y -q "linux-headers-$fl" > /tmp/headers.log 2>&1; then
     kver=$(ls -d /usr/src/linux-headers-*-"$fl" | sort -V | tail -1); kver=${kver##*/linux-headers-}
     mkdir -p "/lib/modules/$kver"
     [ -e "/lib/modules/$kver/build" ] || ln -s "/usr/src/linux-headers-$kver" "/lib/modules/$kver/build"

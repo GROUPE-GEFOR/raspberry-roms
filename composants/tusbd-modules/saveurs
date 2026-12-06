@@ -12,7 +12,7 @@
 jessie    i386   debian  686-pae
 jessie    amd64  debian  amd64
 jessie    armhf  debian  armmp
-jessie    arm64  debian  arm64
+# pas de jessie arm64 : en-têtes du noyau 3.16 arm64 incomplets (arch/arm/include absent : asm/xen)
 
 stretch   i386   debian  686-pae
 stretch   amd64  debian  amd64
