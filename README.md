@@ -1,38 +1,44 @@
 # raspberry-roms
 
-Compilation automatique des composants des postes de connexion RDP (Raspberry Pi et PC) pour **Debian 9 à 13** (rien pour Debian 8, voir plus bas), en **i386, amd64, armhf et arm64** : FreeRDP 2 et FreeRDP 3 installables côte à côte, Remmina, OpenH264, pcsc-lite, ccid, pcsc-tools et libusb. Les paquets sont testés, puis publiés dans un dépôt APT signé :
+Compilation automatique des composants des postes de connexion RDP (Raspberry Pi et PC) pour **Debian 8 à 13**, en **i386, amd64, armhf et arm64** : FreeRDP 2 et FreeRDP 3 installables côte à côte, Remmina, OpenH264, pcsc-lite, ccid, pcsc-tools, libusb, USB Redirector et son module noyau `tusbd` (DKMS ou précompilé). Les paquets sont testés, puis publiés dans un dépôt APT signé :
 
 **https://groupe-gefor.github.io/raspberry-roms/**
 
 Raspberry Pi OS utilise les mêmes paquets : armhf pour les Pi 3 et 4 en 32 bits, arm64 pour les Pi 3, 4 et 5 en 64 bits.
 
-FreeRDP 2 n'est pas compilé pour Debian 13 : la version 2.11 ne gère pas l'audio de FFmpeg 7, et sans son elle ne sert à rien. Sur Debian 9, seul FreeRDP 2 est compilé (FreeRDP 3 demande des bibliothèques plus récentes).
+FreeRDP 2 n'est pas compilé pour Debian 13 : la version 2.11 ne gère pas l'audio de FFmpeg 7, et sans son elle ne sert à rien. Sur Debian 8 et 9, seul FreeRDP 2 est compilé (FreeRDP 3 demande des bibliothèques plus récentes).
 
 ## Versions par distribution
 
 Pour les distributions anciennes, chaque composant est à la version la plus récente qui compile et passe les tests (plafond dans [`targets.conf`](targets.conf)). Liste exacte des paquets publiés : [paquets.txt](https://groupe-gefor.github.io/raspberry-roms/paquets.txt).
 
-| Composant | trixie (13) | bookworm (12) | bullseye (11) | buster (10) | stretch (9) |
-|---|---|---|---|---|---|
-| libusb | 1.0.30 | 1.0.30 | 1.0.30 | 1.0.30 | 1.0.30 |
-| pcsc-lite | 2.5.4 | 2.5.4 | 2.5.4 | 2.4.1 ¹ | 2.4.1 ¹ |
-| ccid | 1.8.4 | 1.8.4 | 1.8.4 | 1.7.1 ² | 1.7.1 ² |
-| pcsc-tools | 1.7.5 | 1.7.5 | 1.7.5 | 1.7.5 | 1.7.5 |
-| OpenH264 | 2.7.0 | 2.7.0 | 2.7.0 | 2.7.0 | 2.7.0 |
-| FreeRDP 2 | — ³ | 2.11.8 | 2.11.8 | 2.11.8 | 2.11.8 |
-| FreeRDP 3 | 3.34.1 | 3.34.1 | 3.34.1 | 3.34.1 ⁴ | — ⁵ |
-| Remmina | 1.4.44 | 1.4.44 | 1.4.44 | 1.4.44 | — ⁶ |
-| usb-redirector | 3.13 | 3.13 | 3.13 | 3.13 | 3.13 |
-| Architectures | amd64, armhf, arm64 | i386, amd64, armhf, arm64 | i386, amd64, armhf, arm64 | i386, amd64, armhf, arm64 | i386, amd64, armhf, arm64 |
+| Composant | trixie (13) | bookworm (12) | bullseye (11) | buster (10) | stretch (9) | jessie (8) ⁷ |
+|---|---|---|---|---|---|---|
+| libusb | 1.0.30 | 1.0.30 | 1.0.30 | 1.0.30 | 1.0.30 | 1.0.30 |
+| pcsc-lite | 2.5.4 | 2.5.4 | 2.5.4 | 2.4.1 ¹ | 2.4.1 ¹ | 2.4.1 ¹ |
+| ccid | 1.8.4 | 1.8.4 | 1.8.4 | 1.7.1 ² | 1.7.1 ² | 1.7.1 ² |
+| pcsc-tools | 1.7.5 | 1.7.5 | 1.7.5 | 1.7.5 | 1.7.5 | 1.7.5 |
+| OpenH264 | 2.7.0 | 2.7.0 | 2.7.0 | 2.7.0 | 2.7.0 | 2.7.0 |
+| FreeRDP 2 | — ³ | 2.11.8 | 2.11.8 | 2.11.8 | 2.11.8 | 2.11.8 ⁸ |
+| FreeRDP 3 | 3.34.1 | 3.34.1 | 3.34.1 | 3.34.1 ⁴ | — ⁵ | — ⁵ |
+| Remmina | 1.4.44 | 1.4.44 | 1.4.44 | 1.4.44 | — ⁶ | — ⁶ |
+| usb-redirector | 3.13 | 3.13 | 3.13 | 3.13 | 3.13 | 3.13 |
+| tusbd précompilé | Debian, Pi | Debian, Pi | Debian | Debian | Debian | Debian ⁹ |
+| Architectures | amd64, armhf, arm64 | i386, amd64, armhf, arm64 | i386, amd64, armhf, arm64 | i386, amd64, armhf, arm64 | i386, amd64, armhf, arm64 | i386, amd64, armhf, arm64 |
 
 1. Dernière version compilable sans meson récent (packaging Debian 1.9.9, autotools) ; sans contrôle d'accès polkit (polkit 0.105 < 0.111 demandé), comme le pcsc-lite d'origine de ces distributions.
 2. Compilée par autotools (packaging Debian 1.5.2) : mêmes sources que la compilation meson, version annoncée corrigée.
 3. FreeRDP 2.11 ne gère pas l'audio de FFmpeg 7.
 4. H.264 par OpenH264 seulement (FFmpeg 4.1 trop ancien pour le décodage H.264 de FreeRDP 3 ; les codecs audio FFmpeg restent), sans canal WebAuthn (libcbor trop ancienne), cJSON à la place de json-c, CMake des backports.
 5. FreeRDP 3 seulement à partir de Debian 10 (bibliothèques trop anciennes) ; sur stretch, FreeRDP 2 est seul et fournit aussi `winpr-utils` et `freerdp2-shadow-x11`.
-6. Remmina 1.4.33 (version minimale retenue) et suivantes demandent GLib ≥ 2.58 et CMake ≥ 3.10 (stretch : GLib 2.50, CMake 3.7 ; le CMake des backports demande une libarchive plus récente).
+6. Remmina 1.4.33 (version minimale retenue) et suivantes demandent GLib ≥ 2.58 et CMake ≥ 3.10 (stretch : GLib 2.50, CMake 3.7 ; le CMake des backports demande une libarchive plus récente ; jessie : GLib 2.42, CMake 3.0).
+7. Debian 8 jessie : voir [jessie](#debian-8-jessie) ci-dessous (vérification des sources de jessie).
+8. FFmpeg 3.2 et OpenSSL 1.0.2 de jessie-backports (jessie a libav 11 et OpenSSL 1.0.1) ; sans client Wayland (`freerdp2-wayland`) : Wayland 1.6 trop ancien pour FreeRDP 2.11. Le client X11, celui des raccourcis, passe tous les tests (session, son et micro ALSA et PulseAudio, codecs FFmpeg, usbrdr).
+9. Pas de module précompilé en jessie arm64 : les en-têtes Debian du noyau 3.16 arm64 sont incomplets (aucun module externe ne s'y compile, DKMS non plus).
 
-**Debian 8 jessie : aucun composant.** Toutes les signatures de l'archive de jessie (archive.debian.org) sont faites par des clés expirées : les paquets nécessaires à la compilation ne peuvent pas être authentifiés, et compiler avec des paquets non vérifiés n'a pas été retenu.
+### Debian 8 jessie
+
+Toutes les signatures de l'archive de jessie (archive.debian.org) sont faites par des clés aujourd'hui expirées, qu'apt refuse. Contournement autorisé par l'utilisateur, qui **garde la vérification d'intégrité** ([`scripts/apt-archive.sh`](scripts/apt-archive.sh), `jessie_verify`) : les sources de jessie sont déclarées `[trusted=yes]` dans le conteneur de compilation et de test, puis chaque fichier `Release`/`InRelease` téléchargé par apt est vérifié comme à la date de sa signature : signature valide (`VALIDSIG`) d'une clé du trousseau `debian-archive-keyring` de l'image jessie, clé non expirée à la date de la signature, signature pas dans le futur, `Release` de jessie, un fichier vérifié par source. Sinon, les index sont effacés et la compilation s'arrête. Les sommes du `Release` vérifié protègent ensuite les index `Packages`, et les sommes des index protègent chaque paquet (contrôlées par apt). Image Docker : `debian/eol:jessie` (images Debian de fin de vie, la seule avec arm64). Sur un poste jessie, le même contournement est nécessaire pour les paquets de la distribution elle-même ; le dépôt raspberry-roms, lui, est signé par une clé valide.
 
 ## Compiler
 
