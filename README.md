@@ -126,9 +126,9 @@ update-alternatives --auto freerdp                    # revenir à FreeRDP 3 (pa
 |---|---|---|---|
 | trixie, bookworm (Raspberry Pi OS) | arm64 | `tusbd-modules-rpi-v8` (Pi 3, 4) et `tusbd-modules-rpi-2712` (Pi 5) | `linux-image-rpi-v8`, `linux-image-rpi-2712` |
 | trixie, bookworm (Raspberry Pi OS) | armhf | `tusbd-modules-rpi-v7` (Pi 3), `tusbd-modules-rpi-v7l` (Pi 4, bookworm seulement) | `linux-image-rpi-v7`, `linux-image-rpi-v7l` |
-| stretch à trixie (Debian) | amd64 | `tusbd-modules-amd64` | `linux-image-amd64` |
-| stretch à bookworm (Debian) | i386 | `tusbd-modules-686-pae` | `linux-image-686-pae` |
-| stretch à trixie (Debian) | armhf | `tusbd-modules-armmp` | `linux-image-armmp` |
+| jessie à trixie (Debian) | amd64 | `tusbd-modules-amd64` | `linux-image-amd64` |
+| jessie à bookworm (Debian) | i386 | `tusbd-modules-686-pae` | `linux-image-686-pae` |
+| jessie à trixie (Debian) | armhf | `tusbd-modules-armmp` | `linux-image-armmp` |
 | stretch à trixie (Debian) | arm64 | `tusbd-modules-arm64` | `linux-image-arm64` |
 
 Raspberry Pi OS 64 bits installe les deux noyaux (`rpi-v8` et `rpi-2712`) sur tous les modèles : installer les deux méta-paquets. Sur Raspberry Pi OS 32 bits, les Pi 4 et 5 démarrent en général sur un noyau 64 bits (`linux-image-rpi-v8:arm64`, `linux-image-rpi-2712:arm64`) : ce sont alors les méta-paquets arm64 qu'il faut (architecture arm64 déjà ajoutée par Raspberry Pi OS dans ce cas).
