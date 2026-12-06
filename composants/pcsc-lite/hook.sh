@@ -25,6 +25,45 @@ if [ -f configure.ac ] && grep -q 'polkit-gobject-1' configure.ac && ! grep -q m
   done
 fi
 
+# Packaging autotools (pcsc-lite 2.4.1 et avant) : seul meson remplace @requires_polkit@ dans
+# pcscd.service ; laissé brut, la ligne (sans « = ») empêche systemd 241 (buster) de charger le service
+if [ -f etc/Makefile.am ] && ! grep -q meson debian/control \
+   && grep -q '^@requires_polkit@$' etc/pcscd.service.in && ! grep -q requires_polkit etc/Makefile.am; then
+  if grep -q -- '--disable-polkit' debian/rules; then
+    echo "::notice::pcscd.service : @requires_polkit@ retiré (sans polkit)"
+    sed_once etc/pcscd.service.in '/^@requires_polkit@$/d'
+  else
+    echo "::notice::pcscd.service : @requires_polkit@ remplacé par Requires=polkit.service"
+    sed_once etc/pcscd.service.in 's/^@requires_polkit@$/Requires=polkit.service/'
+  fi
+fi
+
+# pcsc-lite 2.x : libpcsclite.so.1 n'est qu'un relais qui charge (dlopen) libpcsclite_real.so.1,
+# absente du libpcsclite1.install d'un donneur 1.x (dh_missing, niveau < 13, ne fait que la signaler) :
+# sans elle, aucun programme client ne joint pcscd
+if [ -f debian/libpcsclite1.install ] && grep -qs libpcsclite_real src/Makefile.am meson.build \
+   && ! grep -q libpcsclite_real debian/libpcsclite1.install; then
+  real=$(sed -n -E 's/libpcsclite\.so\.1\*?$/libpcsclite_real.so.1*/p' debian/libpcsclite1.install | head -1)
+  [ -n "$real" ] || die "debian/libpcsclite1.install : ligne libpcsclite.so.1 introuvable"
+  echo "::notice::libpcsclite1 : $real ajouté (donneur 1.x)"
+  echo "$real" >> debian/libpcsclite1.install
+fi
+
+# polkit avec GLib 2.64 à 2.75 (bullseye, bookworm) : GLib crée les threads de ses pools avec
+# sched_setattr (ordonnancement hérité du thread parent), appel du groupe @resources que pcscd.service
+# interdit : pcscd est tué par seccomp (SIGSYS, appel 380 sur armhf) dès qu'il consulte polkit.
+# GLib 2.76 ne fait plus cet appel (trixie). Seul sched_setattr est réautorisé.
+glib=$(apt-cache policy libglib2.0-dev 2> /dev/null | awk '/Candidate:/ {print $2}')
+if grep -q '^SystemCallFilter=~.*@resources' etc/pcscd.service.in \
+   && grep -q libpolkit-gobject-1-dev debian/control && ! grep -q -- '--disable-polkit' debian/rules \
+   && [ -n "$glib" ] && [ "$glib" != "(none)" ] \
+   && dpkg --compare-versions "$glib" ge 2.64 && dpkg --compare-versions "$glib" lt 2.76; then
+  echo "::notice::GLib $glib sur $DIST : sched_setattr autorisé dans pcscd.service"
+  sed_once etc/pcscd.service.in '/^SystemCallFilter=~.*@resources/a\
+# GLib < 2.76 (polkit) : threads créés avec sched_setattr (raspberry-roms)\
+SystemCallFilter=sched_setattr'
+fi
+
 # Donneur ancien : documents qu'un pcsc-lite récent n'installe plus (ex. install_spy.sh) retirés
 for f in debian/*.docs; do
   [ -f "$f" ] || continue

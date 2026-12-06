@@ -117,11 +117,35 @@ if has pcscd; then
   [ -n "$unit" ] || fail "pcscd.service absent"
   ! grep -q -- '--auto-exit' "$unit" || fail "pcscd.service garde --auto-exit"
   ok "pcscd.service sans --auto-exit"
+  # marqueur de configure/meson resté brut (ex. @requires_polkit@ : buster ne charge plus le service)
+  for u in "$unit" "${unit%.service}.socket"; do
+    ! grep -nE '@[A-Za-z_]+@' "$u" || fail "$u garde un marqueur @...@ non remplacé"
+  done
+  ok "pcscd.service et pcscd.socket sans marqueur @...@"
+  # libpcsclite.so.1 (pcsc-lite 2.x) n'est qu'un relais : la bibliothèque qu'il charge doit être installée
+  lib=$(ls /usr/lib/*/libpcsclite.so.1 /lib/*/libpcsclite.so.1 2> /dev/null | head -1)
+  [ -n "$lib" ] || fail "libpcsclite.so.1 absente"
+  for real in $(grep -aoE 'libpcsclite_real\.so\.[0-9]+' "$(readlink -f "$lib")" | sort -u); do
+    ldconfig -p | grep -q "^[[:space:]]*$real " || fail "$real (chargée par libpcsclite.so.1) absente"
+    ok "$real installée"
+  done
   mkdir -p /run/pcscd
-  pcscd --foreground > /tmp/pcscd.log 2>&1 &
+  # sans bus D-Bus dans ce conteneur, polkit refuserait les clients (polkit et le service lui-même
+  # sont testés sous systemd : scripts/test-pcscd-systemd.sh)
+  nopk=""
+  if pcscd --help 2>&1 | grep -q -- --disable-polkit; then nopk=--disable-polkit; fi
+  pcscd --foreground $nopk > /tmp/pcscd.log 2>&1 &
   for i in $(seq 1 20); do [ -S /run/pcscd/pcscd.comm ] && break; sleep 0.5; done
   [ -S /run/pcscd/pcscd.comm ] || { cat /tmp/pcscd.log; fail "pcscd ne démarre pas"; }
   ok "pcscd démarre"
+  if command -v pcsc_scan > /dev/null; then
+    # client réel : libpcsclite charge sa bibliothèque et joint pcscd (aucun lecteur dans le conteneur)
+    timeout 20 pcsc_scan -r > /tmp/pcsc_scan.log 2>&1 || true
+    cat /tmp/pcsc_scan.log
+    ! grep -qiE 'loading .*failed|libpcsclite_real' /tmp/pcsc_scan.log || fail "pcsc_scan : libpcsclite ne charge pas sa bibliothèque"
+    grep -q 'Scanning present readers' /tmp/pcsc_scan.log || { cat /tmp/pcscd.log; fail "pcsc_scan -r : pas de réponse de pcscd"; }
+    ok "pcsc_scan joint pcscd"
+  fi
   kill %1 || true
 fi
 if has libccid; then

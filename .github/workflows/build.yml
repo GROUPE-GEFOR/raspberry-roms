@@ -125,6 +125,19 @@ jobs:
         run: |
           docker run --rm --platform "$PLATFORM" $DOCKER_SECCOMP -v "$PWD:/src" -w /src "$IMAGE" \
             bash scripts/smoke-test.sh "$DIST"
+      # pcscd sous un vrai systemd (PID 1 d'un second conteneur) : chargement de l'unité, bac à sable
+      # (SystemCallFilter), activation par le socket, D-Bus et polkit
+      - name: Service pcscd sous systemd
+        env:
+          DIST: ${{ matrix.dist }}
+          ARCH: ${{ matrix.arch }}
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          if ls "out/$DIST-$ARCH"/pcscd_*.deb > /dev/null 2>&1; then
+            bash scripts/test-pcscd-systemd.sh "$DIST" "$PLATFORM" "$IMAGE"
+          else
+            echo "pas de paquet pcscd pour $DIST-$ARCH"
+          fi
       - name: Feu vert pour la publication
         run: mkdir -p ok && echo "${{ matrix.dist }}-${{ matrix.arch }}" > "ok/${{ matrix.dist }}-${{ matrix.arch }}"
       - uses: actions/upload-artifact@v7
