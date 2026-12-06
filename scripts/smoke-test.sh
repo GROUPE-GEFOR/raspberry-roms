@@ -184,11 +184,11 @@ fi
 # modprobe se replie sur le module DKMS.
 if [ -n "$MODS" ]; then
   echo "--- modules tusbd précompilés"
-  apt-get install -y -q --no-install-recommends kmod binutils > /dev/null
   # pas d'initramfs pour les noyaux installés dans le conteneur (inutile ici ; le crochet kmod
-  # d'initramfs-tools échoue sous QEMU pour le noyau Raspberry Pi rpi-v7 de trixie)
-  mkdir -p /etc/initramfs-tools
-  echo 'update_initramfs=no' > /etc/initramfs-tools/update-initramfs.conf
+  # d'initramfs-tools échoue sous QEMU pour le noyau Raspberry Pi rpi-v7 de trixie) : réglage
+  # après l'installation d'initramfs-tools (sinon question de dpkg sur son fichier de configuration)
+  apt-get install -y -q --no-install-recommends kmod binutils initramfs-tools > /dev/null
+  sed -i 's/^update_initramfs=.*/update_initramfs=no/' /etc/initramfs-tools/update-initramfs.conf
   metas=""
   for f in $MODS; do
     p=$(dpkg-deb -f "$f" Package)
