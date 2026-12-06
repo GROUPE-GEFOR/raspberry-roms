@@ -185,6 +185,10 @@ fi
 if [ -n "$MODS" ]; then
   echo "--- modules tusbd précompilés"
   apt-get install -y -q --no-install-recommends kmod binutils > /dev/null
+  # pas d'initramfs pour les noyaux installés dans le conteneur (inutile ici ; le crochet kmod
+  # d'initramfs-tools échoue sous QEMU pour le noyau Raspberry Pi rpi-v7 de trixie)
+  mkdir -p /etc/initramfs-tools
+  echo 'update_initramfs=no' > /etc/initramfs-tools/update-initramfs.conf
   metas=""
   for f in $MODS; do
     p=$(dpkg-deb -f "$f" Package)
