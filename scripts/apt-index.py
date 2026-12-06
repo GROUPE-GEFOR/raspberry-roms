@@ -13,6 +13,7 @@ La distribution d'un paquet est donnée par le suffixe de sa version (+deb13 = t
 Le fichier Release et sa signature sont faits ensuite par publish-apt.sh.
 """
 import collections
+import fnmatch
 import functools
 import gzip
 import hashlib
@@ -68,13 +69,27 @@ for stanza in open(os.path.join(ROOT, "apt", "distributions"), encoding="utf-8")
     if "Codename" in f:
         dists[f["Codename"]] = f["Architectures"].split()
 
-allowed = collections.defaultdict(set)   # numéro Debian -> paquets source autorisés
+allowed = collections.defaultdict(set)   # numéro Debian -> paquets source autorisés (motifs)
+multi = set()                            # motifs des composants à plusieurs paquets source (SOURCES=)
 for line in open(os.path.join(ROOT, "targets.conf"), encoding="utf-8"):
     parts = line.split()
     if not parts or parts[0].startswith("#") or len(parts) < 2 or parts[1] not in DEBN:
         continue
     conf = open(os.path.join(ROOT, "composants", parts[0], "conf"), encoding="utf-8").read()
     allowed[DEBN[parts[1]]].add(re.search(r"^SRC=(\S+)", conf, re.M).group(1))
+    # SOURCES="motif …" : paquets source produits par le composant (ex. tusbd-modules-* : un par saveur de noyau)
+    m = re.search(r'^SOURCES="?([^"\n]*)"?', conf, re.M)
+    if m:
+        allowed[DEBN[parts[1]]].update(m.group(1).split())
+        multi.update(m.group(1).split())
+
+
+def is_allowed(src, n):
+    return n in allowed and any(fnmatch.fnmatchcase(src, p) for p in allowed[n])
+
+
+def is_multi(src):
+    return any(fnmatch.fnmatchcase(src, p) for p in multi)
 
 # --- nouveaux paquets dans le pool
 for root, _, files in os.walk(DL):
@@ -85,6 +100,12 @@ for root, _, files in os.walk(DL):
         src, _, arch, _ = info(deb)
         dest = os.path.join(pool_dir(src), name)
         if os.path.exists(dest):
+            if is_multi(src) and open(dest, "rb").read() != open(deb, "rb").read():
+                # modules précompilés : même version = même noyau (paquet d'en-têtes), même USB
+                # Redirector et même révision ; recompilés avec une autre saveur de la même
+                # architecture, l'exemplaire déjà publié (et déjà installé sur les postes) est gardé
+                print(f"gardé    {name} (déjà publié, même noyau et même version)")
+                continue
             if arch != "all" and open(dest, "rb").read() != open(deb, "rb").read():
                 sys.exit(f"::error::{name} existe déjà dans le dépôt avec un autre contenu : "
                          "recompiler avec une révision roms supérieure")
@@ -104,7 +125,7 @@ for root, _, files in os.walk(POOL):
 
 kept = collections.defaultdict(list)       # debN -> [(chemin, arch)]
 for (src, n), entries in sorted(pool.items(), key=lambda kv: (kv[0][0], kv[0][1] or 0)):
-    if n not in allowed or src not in allowed[n]:
+    if not is_allowed(src, n):
         for _, path, _ in entries:
             os.remove(path)
         print(f"retiré   {src} (+deb{n}) : absent de targets.conf")

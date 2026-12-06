@@ -186,7 +186,7 @@ build_component() {
   local c=$1 donor upstream
   read -r _ _ donor upstream < <(awk -v c="$c" -v d="$DIST" '!/^[ 	]*#/ && $1 == c && $2 == d' "$ROOT/targets.conf")
   [ -f "$ROOT/composants/$c/conf" ] || die "composants/$c/conf absent"
-  local SRC="" URL="" URL2="" SIG="" SUM="" ARCHES=""
+  local SRC="" SOURCES="" URL="" URL2="" SIG="" SUM="" ARCHES=""
   # shellcheck source=/dev/null
   . "$ROOT/composants/$c/conf"
   [ -n "$SRC" ] || die "composants/$c/conf : SRC vide"
@@ -196,6 +196,16 @@ build_component() {
     ua=$(printf '%s\n' $ARCHES | awk -F: -v a="$ARCH" '$1 == a {print $2}')
     [ -n "$ua" ] || die "$c : pas d'archive upstream pour $ARCH (ARCHES de composants/$c/conf)"
     URL=${URL//@ARCH@/$ua}
+  fi
+
+  # Compilation propre au composant (composants/<nom>/build.sh), ex. modules tusbd précompilés
+  if [ -f "$ROOT/composants/$c/build.sh" ]; then
+    # shellcheck source=/dev/null
+    . "$ROOT/composants/$c/build.sh"
+    cd "$ROOT"
+    rm -rf "$WORK/$c"
+    refresh_local_repo
+    return 0
   fi
 
   local epoch="" dv=$donor

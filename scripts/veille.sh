@@ -38,7 +38,7 @@ latest() {
     pcsc-lite)  gh_latest LudovicRousseau/PCSC '[0-9]+\.[0-9]+\.[0-9]+' ;;
     ccid)       gh_latest LudovicRousseau/CCID '[0-9]+\.[0-9]+\.[0-9]+' ;;
     pcsc-tools) gh_latest LudovicRousseau/pcsc-tools '[0-9]+\.[0-9]+\.[0-9]+' ;;
-    usb-redirector) curl -fsSL https://www.incentivespro.com/downloads/usb-redirector-linux-x86_64.tar.gz \
+    usb-redirector|tusbd-modules) curl -fsSL https://www.incentivespro.com/downloads/usb-redirector-linux-x86_64.tar.gz \
                   | tar -xzO --wildcards '*/readme' | sed -n 's/.*USB Redirector for Linux v\([0-9.]*\).*/\1/p' | head -1 ;;
     *) echo "" ;;
   esac
@@ -67,6 +67,25 @@ push_targets() {   # $1 message
     commit -q -m "$1"
   git pull -q --rebase && git push -q
 }
+# run_build <distribution> <architectures> <composant> : lance build.yml (tests et publication), attend
+# sa fin ; résultat dans RUN_URL et RUN_CONCL (success, failure…)
+run_build() {
+  local before id="" i
+  before=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+  gh workflow run build.yml -R "$REPO" -f distributions="$1" -f architectures="$2" \
+    -f composants="$3" -f roms_rev=1 -f publish=true
+  for i in $(seq 1 30); do
+    sleep 10
+    id=$(gh run list -R "$REPO" --workflow build.yml -L 5 --json databaseId,createdAt,displayTitle \
+         --jq ".[] | select(.createdAt >= \"$before\") | select(.displayTitle | contains(\"$1 / $2 $3 \")) | .databaseId" | tail -1)
+    [ -n "$id" ] && break
+  done
+  [ -n "$id" ] || { echo "::error::compilation de $3 sur $1 ($2) introuvable"; exit 1; }
+  RUN_URL="https://github.com/$REPO/actions/runs/$id"
+  echo "compilation $RUN_URL"
+  gh run watch "$id" -R "$REPO" --interval 60 > /dev/null 2>&1 || true
+  RUN_CONCL=$(gh run view "$id" -R "$REPO" --json conclusion --jq .conclusion)
+}
 
 declare -A LATEST
 mapfile -t LINES < <(awk '!/^[[:space:]]*#/ && NF >= 4 {print $1, $2, $3, $4}' targets.conf)
@@ -94,21 +113,8 @@ for line in "${LINES[@]}"; do
 
   set_upstream "$comp" "$dist" "$new"
   push_targets "Veille : $comp $new sur $dist"
-  before=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-  gh workflow run build.yml -R "$REPO" -f distributions="$dist" -f architectures="$(archs "$dist")" \
-    -f composants="$comp" -f roms_rev=1 -f publish=true
-  id=""
-  for i in $(seq 1 30); do
-    sleep 10
-    id=$(gh run list -R "$REPO" --workflow build.yml -L 5 --json databaseId,createdAt,displayTitle \
-         --jq ".[] | select(.createdAt >= \"$before\") | select(.displayTitle | contains(\"$comp\")) | .databaseId" | tail -1)
-    [ -n "$id" ] && break
-  done
-  [ -n "$id" ] || { echo "::error::compilation de $comp $new sur $dist introuvable"; exit 1; }
-  url="https://github.com/$REPO/actions/runs/$id"
-  echo "compilation $url"
-  gh run watch "$id" -R "$REPO" --interval 60 > /dev/null 2>&1 || true
-  concl=$(gh run view "$id" -R "$REPO" --json conclusion --jq .conclusion)
+  run_build "$dist" "$(archs "$dist")" "$comp"
+  url=$RUN_URL concl=$RUN_CONCL
   if [ "$concl" = success ]; then
     echo "publié     $comp $new sur $dist"
   else
@@ -123,3 +129,90 @@ for line in "${LINES[@]}"; do
 Pour adopter $new : corriger (hook du composant, donneur dans \`targets.conf\`…), mettre $new dans \`targets.conf\`, relancer **Compilation raspberry-roms** à la main, puis fermer ce ticket."
   fi
 done
+
+# --- Noyaux des modules tusbd précompilés (composant tusbd-modules, composants/tusbd-modules/saveurs).
+# Pour chaque saveur, dernière version du paquet d'en-têtes linux-headers-<saveur> : Debian (sécurité
+# et mises à jour comprises, sans backports ; distributions archivées figées, non suivies) ou Raspberry
+# Pi (archive.raspberrypi.com). Si les modules de ce noyau ne sont pas publiés (paquets.txt de
+# gh-pages), compilation de tusbd-modules pour cette distribution et les architectures concernées.
+# En cas d'échec : un ticket par noyau, la veille ne retente pas ce noyau tant qu'il est ouvert.
+ksan() { local v=${1#*:}; echo "$v" | tr -- '-~:' '...'; }
+INDEX=$(mktemp -d)
+packages_index() {   # $1 URL d'un index Packages(.xz|.gz) : fichier local (téléchargé une seule fois)
+  local f
+  f="$INDEX/$(echo "$1" | md5sum | cut -c1-16)"
+  if [ ! -e "$f" ]; then
+    case $1 in
+      *.xz) curl -fsSL --retry 3 "$1" | xz -dc > "$f" 2> /dev/null || : > "$f" ;;
+      *.gz) curl -fsSL --retry 3 "$1" | gzip -dc > "$f" 2> /dev/null || : > "$f" ;;
+    esac
+  fi
+  echo "$f"
+}
+headers_version() {   # $1 distribution, $2 architecture, $3 origine (debian|rpi), $4 saveur
+  local urls=() u v max=""
+  case $3 in
+    debian)
+      case $1 in jessie|stretch|buster|bullseye) return 0 ;; esac   # archivée : noyau figé
+      urls=("https://deb.debian.org/debian/dists/$1/main/binary-$2/Packages.xz"
+            "https://deb.debian.org/debian/dists/$1-updates/main/binary-$2/Packages.xz"
+            "https://deb.debian.org/debian-security/dists/$1-security/main/binary-$2/Packages.xz") ;;
+    rpi)
+      urls=("https://archive.raspberrypi.com/debian/dists/$1/main/binary-$2/Packages.gz") ;;
+  esac
+  for u in "${urls[@]}"; do
+    while read -r v; do
+      if [ -z "$max" ] || dpkg --compare-versions "$v" gt "$max"; then max=$v; fi
+    done < <(awk -v p="linux-headers-$4" '$0 == "Package: " p {f = 1; next} /^Package:/ {f = 0} f && /^Version:/ {print $2}' \
+             "$(packages_index "$u")")
+  done
+  echo "$max"
+}
+
+if git fetch -q origin gh-pages --depth 1; then git show FETCH_HEAD:paquets.txt > "$INDEX/paquets.txt"; else : > "$INDEX/paquets.txt"; fi
+declare -A KARCHS KTITLES
+while read -r dist arch origin fl; do
+  up=$(awk -v d="$dist" '!/^[[:space:]]*#/ && $1 == "tusbd-modules" && $2 == d {print $4}' targets.conf)
+  [ -n "$up" ] || continue   # tusbd-modules pas compilé pour cette distribution
+  hver=$(headers_version "$dist" "$arch" "$origin" "$fl")
+  if [ -z "$hver" ]; then
+    case $origin-$dist in debian-jessie|debian-stretch|debian-buster|debian-bullseye) ;;
+      *) echo "::warning::linux-headers-$fl introuvable ($dist $arch, $origin)" ;; esac
+    continue
+  fi
+  prefix="$up+$(ksan "$hver")-roms"
+  if awk -v d="$dist" -v a="$arch" -v p="tusbd-modules-$fl" -v v="$prefix" \
+       '$1 == d && $2 == a && $3 == p && index($4, v) == 1 {found = 1} END {exit !found}' "$INDEX/paquets.txt"; then
+    echo "à jour     tusbd-modules-$fl $dist $arch : noyau $hver"
+    continue
+  fi
+  title="Échec de compilation des modules tusbd pour le noyau $fl $hver sur $dist"
+  if issue_open "$title"; then
+    echo "en échec   tusbd-modules-$fl $dist $arch : noyau $hver (ticket ouvert)"
+    continue
+  fi
+  echo "nouveau    tusbd-modules-$fl $dist $arch : noyau $hver"
+  KTITLES[$dist]="${KTITLES[$dist]:-}$title"$'\n'
+  case ",${KARCHS[$dist]:-}," in *",$arch,"*) ;; *) KARCHS[$dist]="${KARCHS[$dist]:+${KARCHS[$dist]},}$arch" ;; esac
+done < <(awk '!/^[[:space:]]*#/ && NF == 4' composants/tusbd-modules/saveurs)
+
+for dist in "${!KARCHS[@]}"; do
+  echo "noyaux     tusbd-modules $dist : compilation pour ${KARCHS[$dist]}"
+  [ "$DRY_RUN" = true ] && continue
+  run_build "$dist" "${KARCHS[$dist]}" tusbd-modules
+  if [ "$RUN_CONCL" = success ]; then
+    echo "publié     tusbd-modules $dist (${KARCHS[$dist]})"
+    continue
+  fi
+  echo "échec      tusbd-modules $dist (${KARCHS[$dist]}) : $RUN_CONCL"
+  while read -r title; do
+    [ -n "$title" ] || continue
+    ensure_issue "$title" \
+"${MENTION:+$MENTION }La compilation automatique des modules tusbd précompilés pour **$dist** (${KARCHS[$dist]}) a échoué (compilation ou tests) : $RUN_URL
+
+Noyau concerné : ${title#Échec de compilation des modules tusbd pour le }. Les postes gardent tusbd-dkms (repli) pour ce noyau. La veille ne retente pas ce noyau tant que ce ticket est ouvert.
+
+Pour corriger : adapter \`composants/tusbd-modules/build.sh\` (ou les tests), relancer **Compilation raspberry-roms** à la main (composant \`tusbd-modules\`), puis fermer ce ticket."
+  done <<< "${KTITLES[$dist]}"
+done
+rm -rf "$INDEX"

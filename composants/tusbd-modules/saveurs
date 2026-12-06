@@ -1,0 +1,42 @@
+# Saveurs de noyau pour lesquelles le module tusbd est précompilé (composant tusbd-modules).
+#
+# distribution  architecture  origine  saveur
+#
+# origine debian : dernier noyau stable de la distribution (linux-headers-<saveur> de la
+#   distribution, mises à jour de sécurité comprises, sans backports).
+# origine rpi : noyau Raspberry Pi (archive.raspberrypi.com, même distribution) des Pi 3, 4 et 5 :
+#   rpi-v8 (Pi 3, 4 en 64 bits), rpi-2712 (Pi 5), rpi-v7 (Pi 3 en 32 bits), rpi-v7l (Pi 4 en 32 bits).
+# Les noyaux 64 bits d'un Raspberry Pi OS 32 bits (rpi-v8, rpi-2712 en arm64 multiarch) utilisent
+# les paquets arm64. Tout autre noyau : tusbd-dkms.
+
+stretch   i386   debian  686-pae
+stretch   amd64  debian  amd64
+stretch   armhf  debian  armmp
+stretch   arm64  debian  arm64
+
+buster    i386   debian  686-pae
+buster    amd64  debian  amd64
+buster    armhf  debian  armmp
+buster    arm64  debian  arm64
+
+bullseye  i386   debian  686-pae
+bullseye  amd64  debian  amd64
+bullseye  armhf  debian  armmp
+bullseye  arm64  debian  arm64
+
+bookworm  i386   debian  686-pae
+bookworm  amd64  debian  amd64
+bookworm  armhf  debian  armmp
+bookworm  arm64  debian  arm64
+bookworm  armhf  rpi     rpi-v7
+bookworm  armhf  rpi     rpi-v7l
+bookworm  arm64  rpi     rpi-v8
+bookworm  arm64  rpi     rpi-2712
+
+trixie    amd64  debian  amd64
+trixie    armhf  debian  armmp
+trixie    arm64  debian  arm64
+# pas de rpi-v7l en trixie (les Pi 4 en 32 bits démarrent sur le noyau 64 bits rpi-v8)
+trixie    armhf  rpi     rpi-v7
+trixie    arm64  rpi     rpi-v8
+trixie    arm64  rpi     rpi-2712

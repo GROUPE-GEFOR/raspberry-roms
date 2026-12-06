@@ -1,0 +1,6 @@
+SRC=tusbd-modules
+# Paquets source réellement produits : un par saveur de noyau (tusbd-modules-rpi-v8, tusbd-modules-amd64…)
+SOURCES="tusbd-modules-*"
+# Même archive qu'usb-redirector (source GPL du module tusbd), une par architecture
+URL=https://www.incentivespro.com/downloads/usb-redirector-linux-@ARCH@.tar.gz
+ARCHES="amd64:x86_64 i386:x86 armhf:arm-gnueabihf arm64:arm64"
