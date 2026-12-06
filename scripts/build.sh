@@ -84,7 +84,7 @@ fetch_debian() {   # $1 = paquet source, $2 = version (avec époque), $3 = fichi
   echo "$3 absent de deb.debian.org : recherche sur snapshot.debian.org"
   local hash
   hash=$(curl -fsSL --retry 3 "https://snapshot.debian.org/mr/package/$1/$2/srcfiles?fileinfo=1" \
-         | jq -r --arg n "$3" '.fileinfo | to_entries[] | select(any(.value[]; .name == $n)) | .key' | head -1)
+         | jq -r --arg n "$3" '.fileinfo | to_entries[] | select([.value[] | select(.name == $n)] | length > 0) | .key' | head -1)
   [ -n "$hash" ] || die "$3 introuvable sur snapshot.debian.org"
   curl -fsSL --retry 3 -o "$3" "https://snapshot.debian.org/file/$hash"
 }

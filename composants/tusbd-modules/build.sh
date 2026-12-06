@@ -108,10 +108,19 @@ if [ "\$1" = configure ] && [ -d /lib/modules/$kver/kernel ]; then
 fi
 exit 0
 EOF
+  # postrm : DKMS ne remplace pas un module identique déjà en place (« Good news… will not replace ») ;
+  # le module précompilé retiré, celui de tusbd-dkms est réinstallé pour ce noyau (repli)
   cat > "$pkg/DEBIAN/postrm" <<EOF
 #!/bin/sh
 set -e
 if { [ "\$1" = remove ] || [ "\$1" = purge ]; } && [ -d /lib/modules/$kver/kernel ]; then
+	if command -v dkms > /dev/null 2>&1 && [ -e /lib/modules/$kver/build/Makefile ]; then
+		for v in \$(dkms status -m tusbd 2> /dev/null | sed -n 's/^tusbd[,/] *\([0-9][0-9.]*\).*/\1/p' | sort -u); do
+			if dkms install -m tusbd -v "\$v" -k $kver --force > /dev/null 2>&1; then
+				echo "tusbd : module de tusbd-dkms \$v remis en place pour le noyau $kver"
+			fi
+		done
+	fi
 	depmod -a $kver || true
 fi
 exit 0

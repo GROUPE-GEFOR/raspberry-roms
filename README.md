@@ -60,9 +60,10 @@ Versions produites : `[époque:]<upstream>-roms<révision>+deb<N>`, par exemple 
 L'action **Veille des versions** ([`veille.yml`](.github/workflows/veille.yml), [`scripts/veille.sh`](scripts/veille.sh)) tourne **chaque dimanche à 07h00 UTC** :
 - pour chaque ligne de [`targets.conf`](targets.conf), si upstream a publié une version plus récente, `targets.conf` est mis à jour et la compilation de ce composant pour cette distribution est lancée (toutes ses architectures, tests et publication) ; les compilations passent l'une après l'autre ;
 - en cas d'échec, la ligne revient à la version précédente, qui reste la version maximale du composant sur cette distribution, et un ticket « Échec de compilation de … » est ouvert ; la veille ne retente pas cette version tant que le ticket est ouvert ;
+- **noyaux** : pour chaque saveur de [`composants/tusbd-modules/saveurs`](composants/tusbd-modules/saveurs), la dernière version de `linux-headers-<saveur>` (Debian avec ses mises à jour de sécurité, sans backports ; Raspberry Pi) est comparée aux modules publiés ([paquets.txt](https://groupe-gefor.github.io/raspberry-roms/paquets.txt)) ; un nouveau noyau relance la compilation de `tusbd-modules` pour cette distribution et les architectures concernées. Les distributions archivées (jessie à bullseye) ont un noyau figé, non suivi. En cas d'échec, un ticket « Échec de compilation des modules tusbd pour le noyau … » par noyau, non retenté tant qu'il est ouvert ;
 - les tickets mentionnent le compte de la variable de dépôt `VEILLE_MENTION` (e-mail de GitHub).
 
-Essai à blanc : `gh workflow run veille.yml -R GROUPE-GEFOR/raspberry-roms -f dry_run=true`.
+Essai à blanc (affiche ce qui serait compilé, sans rien pousser, lancer ni signaler) : `gh workflow run veille.yml -R GROUPE-GEFOR/raspberry-roms -f dry_run=true`.
 
 ## Composants
 
@@ -82,6 +83,7 @@ Les adaptations roms sont dans `composants/<composant>/hook.sh` :
 | ccid | `ifdDriverOptions` à `0x0037` |
 | pcsc-lite | `pcscd` sans arrêt automatique (`--auto-exit`) ; compte sysusers compatible avec systemd < 256 |
 | usb-redirector | packaging propre (`composants/usb-redirector/debian`) : `usb-redirector` (programmes d'Incentives Pro, `usbsrvd` en mode serveur, port 32032, partage manuel) et `tusbd-dkms` (module compilé par DKMS, adapté aux noyaux sans `usb_driver.drvwrap`) ; le canal `usbrdr` (Apache 2.0) est intégré à FreeRDP 2 |
+| tusbd-modules | compilation propre (`composants/tusbd-modules/build.sh`) : module `tusbd` précompilé par saveur de noyau, voir [Module tusbd précompilé](#module-tusbd-précompilé-usb-redirector) |
 
 ## Ce que fait l'action
 
@@ -106,6 +108,42 @@ update-alternatives --display freerdp                 # version utilisée
 update-alternatives --set freerdp /usr/bin/freerdp2   # passer à FreeRDP 2
 update-alternatives --auto freerdp                    # revenir à FreeRDP 3 (par défaut)
 ```
+
+## Module tusbd précompilé (USB Redirector)
+
+`usb-redirector` a besoin du module noyau `tusbd`. Deux façons de l'avoir, qui peuvent coexister :
+- **`tusbd-dkms`** : le module est compilé sur le poste par DKMS, pour tout noyau dont les en-têtes (`linux-headers-*`) sont installés. C'est le repli, valable pour n'importe quel noyau.
+- **modules précompilés** (comme ZFS chez certaines distributions), sans compilation ni en-têtes sur le poste, pour les noyaux suivants :
+
+| Distribution | Architecture | Méta-paquet à installer | Noyau suivi |
+|---|---|---|---|
+| trixie, bookworm (Raspberry Pi OS) | arm64 | `tusbd-modules-rpi-v8` (Pi 3, 4) et `tusbd-modules-rpi-2712` (Pi 5) | `linux-image-rpi-v8`, `linux-image-rpi-2712` |
+| trixie, bookworm (Raspberry Pi OS) | armhf | `tusbd-modules-rpi-v7` (Pi 3), `tusbd-modules-rpi-v7l` (Pi 4, bookworm seulement) | `linux-image-rpi-v7`, `linux-image-rpi-v7l` |
+| stretch à trixie (Debian) | amd64 | `tusbd-modules-amd64` | `linux-image-amd64` |
+| stretch à bookworm (Debian) | i386 | `tusbd-modules-686-pae` | `linux-image-686-pae` |
+| stretch à trixie (Debian) | armhf | `tusbd-modules-armmp` | `linux-image-armmp` |
+| stretch à trixie (Debian) | arm64 | `tusbd-modules-arm64` | `linux-image-arm64` |
+
+Raspberry Pi OS 64 bits installe les deux noyaux (`rpi-v8` et `rpi-2712`) sur tous les modèles : installer les deux méta-paquets. Sur Raspberry Pi OS 32 bits, les Pi 4 et 5 démarrent en général sur un noyau 64 bits (`linux-image-rpi-v8:arm64`, `linux-image-rpi-2712:arm64`) : ce sont alors les méta-paquets arm64 qu'il faut (architecture arm64 déjà ajoutée par Raspberry Pi OS dans ce cas).
+
+```bash
+# un méta-paquet par noyau installé, par exemple sur Raspberry Pi OS 64 bits :
+apt install usb-redirector tusbd-modules-rpi-v8 tusbd-modules-rpi-2712
+# ou : méta-paquets correspondant aux noyaux installés (Debian ou Raspberry Pi OS)
+for k in $(dpkg-query -W -f '${Package} ${Status}\n' 'linux-image-*' | awk '/ installed$/ {print $1}' \
+           | sed -n 's/^linux-image-\(rpi-v8\|rpi-2712\|rpi-v7l\|rpi-v7\|amd64\|686-pae\|armmp\|arm64\)$/\1/p'); do
+  apt install -y tusbd-modules-$k
+done
+```
+
+Fonctionnement :
+- `tusbd-modules-<saveur>` (méta-paquet) dépend du paquet du dernier noyau de la saveur, `tusbd-modules-<version du noyau>` (par exemple `tusbd-modules-6.12.57+deb13-amd64`), qui dépend de `linux-image-<version du noyau>` et place le module dans `/lib/modules/<version>/updates/raspberry-roms/`. Comme pour `linux-image-*`, les modules des anciens noyaux restent installés jusqu'à `apt autoremove`.
+- Version : `<USB Redirector>+<version du paquet d'en-têtes du noyau>-roms<révision>+deb<N>`, par exemple `3.13+6.18.65.1+rpt1-roms1+deb13` : elle suit le noyau. La veille hebdomadaire recompile les modules quand Debian ou Raspberry Pi publie un nouveau noyau.
+- **Coexistence avec `tusbd-dkms`** : rien à désinstaller. Pour un noyau qui a un module précompilé, celui-ci est prioritaire (fichier `depmod.d` du paquet : `override tusbd <version> updates/raspberry-roms`), même si DKMS a aussi compilé le sien ; pour tout autre noyau (noyau plus récent pas encore suivi, noyau personnalisé, backports…), modprobe trouve le module de `tusbd-dkms`. Avec des modules précompilés pour tous les noyaux d'un poste, les en-têtes du noyau ne sont plus nécessaires : sans en-têtes, `tusbd-dkms` ne compile rien.
+- Aucun paquet existant ne dépend des modules précompilés : ils ne s'installent que si on les demande (`usb-redirector` dépend toujours de `tusbd-dkms`, ou de tout paquet qui fournit `tusbd-modules`).
+- PC avec Secure Boot actif : le noyau refuse les modules non signés (précompilés, ou DKMS sans clé MOK) : utiliser `tusbd-dkms` avec la signature DKMS (clé MOK enregistrée), ou désactiver Secure Boot.
+
+Tests avant publication (le module ne peut pas être chargé dans le conteneur, dont le noyau n'est pas le noyau visé) : modpost sans avertissement, vermagic identique à celui des modules du noyau visé, chaque symbole utilisé exporté par ce noyau avec la même somme (modversions), installation du méta-paquet avec son noyau, choix du module par `modprobe`, puis installation de `tusbd-dkms` à côté (le précompilé reste choisi) et retrait du précompilé (repli sur le module DKMS).
 
 ## Revenir à une version précédente
 

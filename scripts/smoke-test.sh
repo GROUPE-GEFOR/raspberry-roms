@@ -242,7 +242,13 @@ if [ -n "$MODS" ]; then
     modprobe -S "$kver" --show-depends tusbd > /tmp/dep 2>&1 || { cat /tmp/dep; fail "modprobe tusbd $kver avec tusbd-dkms"; }
     grep -q 'updates/raspberry-roms/tusbd.ko' /tmp/dep \
       || { cat /tmp/dep; find "/lib/modules/$kver" -name 'tusbd.ko*'; fail "avec tusbd-dkms, modprobe ne choisit plus le module précompilé pour $kver"; }
-    ok "$kver : tusbd-dkms installé aussi ($(find "/lib/modules/$kver" -name 'tusbd.ko*' | grep -v raspberry-roms | head -1)), le précompilé reste prioritaire"
+    dk=$(find "/lib/modules/$kver" -name 'tusbd.ko*' | grep -v raspberry-roms | head -1)
+    if [ -n "$dk" ]; then
+      ok "$kver : module de tusbd-dkms installé aussi ($dk), le précompilé reste prioritaire"
+    else
+      grep -iE 'good news|not replace|matches' /tmp/dkms.log || true
+      ok "$kver : DKMS garde le module précompilé (identique) sans installer le sien"
+    fi
     KDKMS="$KDKMS $kver"
   done
   # module précompilé retiré : repli sur le module DKMS

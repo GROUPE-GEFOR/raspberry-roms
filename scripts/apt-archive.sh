@@ -41,10 +41,12 @@ jessie_verify() {
     --with-fingerprint --with-fingerprint --list-keys 2> /dev/null \
     | awk -F: '$1 == "pub" || $1 == "sub" {e = ($7 == "" ? 0 : $7)} $1 == "fpr" {print $10, e}' > "$home/expiry"
   [ -s "$home/expiry" ] || { echo "::error::trousseau $kr illisible"; rm -rf "$home"; return 1; }
-  for rel in /var/lib/apt/lists/*_Release; do
+  # InRelease (signature incluse) ou Release + Release.gpg (signature séparée), selon la source
+  for rel in /var/lib/apt/lists/*_InRelease /var/lib/apt/lists/*_Release; do
     [ -f "$rel" ] || continue
     sig=$rel.gpg
-    if [ ! -s "$sig" ]; then
+    case $rel in *_InRelease) sig="" ;; esac
+    if [ -n "$sig" ] && [ ! -s "$sig" ]; then
       # signature absente des listes d'apt : téléchargée (apt-helper, sinon HTTP brut)
       url="$(basename "$rel" | sed 's|_|/|g').gpg"
       if ! /usr/lib/apt/apt-helper download-file "http://$url" "$sig" > /dev/null 2>&1; then
@@ -59,7 +61,8 @@ jessie_verify() {
       fi
     fi
     grep -qE '^Codename: jessie' "$rel" || { echo "::error::$rel n'est pas un Release de jessie"; rm -rf "$home"; return 1; }
-    gpgv --status-fd 1 --keyring "$kr" "$sig" "$rel" > "$home/status" 2> /dev/null || true
+    # shellcheck disable=SC2086
+    gpgv --status-fd 1 --keyring "$kr" $sig "$rel" > "$home/status" 2> /dev/null || true
     if grep -q '^\[GNUPG:\] BADSIG' "$home/status"; then
       echo "::error::$rel : signature invalide (BADSIG)"; rm -rf "$home"; return 1
     fi
@@ -76,13 +79,16 @@ jessie_verify() {
     if [ $ok != yes ]; then
       cat "$home/status"
       echo "::error::$rel : aucune signature valide à sa date par une clé de l'archive Debian"
-      rm -rf /var/lib/apt/lists/*_Release* /var/lib/apt/lists/*_Packages* "$home"
+      rm -rf /var/lib/apt/lists/*Release* /var/lib/apt/lists/*_Packages* "$home"
       return 1
     fi
     n=$((n + 1))
   done
   rm -rf "$home"
-  [ "$n" -gt 0 ] || { echo "::error::aucun fichier Release de jessie à vérifier"; return 1; }
+  # un fichier Release vérifié par source de /etc/apt/sources.list (archive.debian.org)
+  local want
+  want=$(grep -c '^deb ' /etc/apt/sources.list)
+  [ "$n" -ge "$want" ] || { echo "::error::$n fichiers Release vérifiés pour $want sources de jessie"; rm -rf /var/lib/apt/lists/*Release* /var/lib/apt/lists/*_Packages*; return 1; }
   echo "jessie : $n fichiers Release vérifiés à la date de leur signature"
 }
 
