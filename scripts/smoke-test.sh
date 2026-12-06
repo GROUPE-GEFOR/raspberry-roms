@@ -191,7 +191,7 @@ if [ -n "$MODS" ]; then
   for meta in $metas; do
     fl=${meta#tusbd-modules-}
     case $fl in rpi-*)
-      if [ $rpi = no ]; then . /src/scripts/depot-rpi.sh "$DIST"; apt_update_retry > /dev/null; rpi=yes; fi ;;
+      if [ $rpi = no ]; then . /src/scripts/depot-rpi.sh "$DIST"; apt-get update -q > /tmp/upd.log 2>&1 || { cat /tmp/upd.log; fail "apt-get update (dépôt Raspberry Pi)"; }; rpi=yes; fi ;;
     esac
     kpkg=$(dpkg-deb -f "$(ls "$OUT/${meta}"_*.deb | head -1)" Depends | grep -oE 'tusbd-modules-[^ ,]+' | head -1)
     kver=${kpkg#tusbd-modules-}
@@ -220,7 +220,7 @@ if [ -n "$MODS" ]; then
     curl -fsSL --retry 3 -o /etc/apt/keyrings/raspberry-roms.gpg https://groupe-gefor.github.io/raspberry-roms/raspberry-roms.gpg
     echo "deb [signed-by=/etc/apt/keyrings/raspberry-roms.gpg] https://groupe-gefor.github.io/raspberry-roms $DIST main" \
       > /etc/apt/sources.list.d/raspberry-roms.list
-    apt_update_retry > /dev/null
+    apt-get update -q > /tmp/upd.log 2>&1 || { cat /tmp/upd.log; fail "apt-get update (dépôt raspberry-roms publié)"; }
   fi
   apt-get install -y -q --no-install-recommends tusbd-dkms > /tmp/dkms-inst.log 2>&1 \
     || { tail -40 /tmp/dkms-inst.log; fail "installation de tusbd-dkms"; }

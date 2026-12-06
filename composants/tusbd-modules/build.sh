@@ -33,7 +33,8 @@ v=$(sed -n 's/.*USB Redirector for Linux v\([0-9.]*\).*/\1/p' src/readme | head 
 
 if printf '%s\n' "${SAVEURS[@]}" | grep -q '^rpi '; then
   . "$ROOT/scripts/depot-rpi.sh" "$DIST"
-  apt_update_retry
+  # pas apt_update_retry : le dépôt local (file:) produit des lignes « Err » sans gravité avec apt 3
+  apt-get update -q
 fi
 apt-get install -y -q --no-install-recommends kmod binutils
 

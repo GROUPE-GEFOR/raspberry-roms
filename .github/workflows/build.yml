@@ -100,7 +100,7 @@ jobs:
           COMPS: ${{ inputs.composants }}
         run: |
           # shellcheck disable=SC2086
-          docker run --rm --platform "$PLATFORM" $DOCKER_SECCOMP -v "$PWD:/src" -w /src "debian:$DIST" \
+          docker run --rm --platform "$PLATFORM" $DOCKER_SECCOMP -v "$PWD:/src" -w /src "$IMAGE" \
             bash scripts/build.sh "$DIST" "$REV" $COMPS
       - if: inputs.reprise == ''
         uses: actions/upload-artifact@v7
@@ -120,7 +120,7 @@ jobs:
           DIST: ${{ matrix.dist }}
           PLATFORM: ${{ matrix.platform }}
         run: |
-          docker run --rm --platform "$PLATFORM" $DOCKER_SECCOMP -v "$PWD:/src" -w /src "debian:$DIST" \
+          docker run --rm --platform "$PLATFORM" $DOCKER_SECCOMP -v "$PWD:/src" -w /src "$IMAGE" \
             bash scripts/smoke-test.sh "$DIST"
       - name: Feu vert pour la publication
         run: mkdir -p ok && echo "${{ matrix.dist }}-${{ matrix.arch }}" > "ok/${{ matrix.dist }}-${{ matrix.arch }}"

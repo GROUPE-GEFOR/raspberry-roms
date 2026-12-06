@@ -421,7 +421,14 @@ build_component() {
     "raspberry-roms : $SRC $up, packaging Debian $donor (révision $REV)."
 
   log "$c : dépendances de compilation"
-  apt-get build-dep -y -q ./
+  if dpkg --compare-versions "$(dpkg-query -W -f '${Version}' apt)" ge 1.1; then
+    apt-get build-dep -y -q ./
+  else
+    # apt < 1.1 (jessie) : pas de « build-dep ./ », paquet factice de mk-build-deps (equivs)
+    apt-get install -y -q --no-install-recommends equivs
+    mk-build-deps -i -r -t "apt-get -y -q --no-install-recommends" debian/control
+    rm -f ./*-build-deps_*.deb
+  fi
   # Distributions anciennes : meson des backports si le projet en demande un plus récent
   if grep -q 'meson' debian/control && [ -f meson.build ]; then
     local mreq mhave
@@ -452,7 +459,11 @@ build_component() {
   dpkg-buildpackage -b -us -uc
   echo "$c compilé en $(( ($(date +%s) - start) / 60 )) min"
 
-  mv "$W"/*.deb "$W"/*.changes "$W"/*.buildinfo "$OUT/"
+  mv "$W"/*.deb "$OUT/"
+  # pas de .buildinfo avant dpkg 1.18.11 (jessie)
+  for f in "$W"/*.changes "$W"/*.buildinfo; do
+    if [ -e "$f" ]; then mv "$f" "$OUT/"; fi
+  done
   printf '%-14s %-32s donneur %s\n' "$c" "$newv" "$donor" >> "$OUT/build-info.txt"
   cd "$ROOT"
   rm -rf "$W"
