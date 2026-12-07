@@ -49,6 +49,17 @@ if [ -f debian/libpcsclite1.install ] && grep -qs libpcsclite_real src/Makefile.
   echo "$real" >> debian/libpcsclite1.install
 fi
 
+# systemd sans le groupe @system-service (présent dans 241, buster ; absent de 232, stretch, et de 215,
+# jessie) : le groupe inconnu est ignoré, la liste d'appels autorisés de pcscd.service reste vide et
+# pcscd est tué par seccomp (SIGSYS) dès son démarrage. Filtre d'appels retiré, comme les pcscd de
+# ces distributions, qui n'en ont pas.
+sd=$(apt-cache policy systemd | awk '/Candidate:/ {print $2}')
+if [ -n "$sd" ] && [ "$sd" != "(none)" ] && dpkg --compare-versions "$sd" lt 241 \
+   && grep -q '^SystemCallFilter=@system-service' etc/pcscd.service.in; then
+  echo "::notice::systemd $sd sur $DIST : sans @system-service, filtre d'appels retiré de pcscd.service"
+  sed_once etc/pcscd.service.in '/^SystemCallFilter=/d'
+fi
+
 # polkit avec GLib 2.64 à 2.75 (bullseye, bookworm) : GLib crée les threads de ses pools avec
 # sched_setattr (ordonnancement hérité du thread parent), appel du groupe @resources que pcscd.service
 # interdit : pcscd est tué par seccomp (SIGSYS, appel 380 sur armhf) dès qu'il consulte polkit.
