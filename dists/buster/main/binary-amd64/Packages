@@ -1,0 +1,3093 @@
+Package: freerdp-proxy-modules
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 196
+Depends: libc6 (>= 2.14), libfreerdp-client3-3 (>= 3.0.0), libfreerdp-server-proxy3-3 (= 3.34.1-roms1+deb10), libfreerdp-server3-3 (>= 3.0.0), libfreerdp3-3 (>= 3.0.0), libgcc1 (>= 1:3.3.1), libstdc++6 (>= 5.2), libwinpr3-3 (>= 3.17.0)
+Section: x11
+Homepage: https://www.freerdp.com/
+Description: FreeRDP Remote Desktop Protocol proxy module libraries
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the modules for the proxy.
+Filename: pool/main/f/freerdp3/freerdp-proxy-modules_3.34.1-roms1+deb10_amd64.deb
+Size: 57352
+MD5sum: ed305ea4cbb64204509205a1a208bcae
+SHA1: 1e04ac4498057a5893f4614e573e9edfa59d38ae
+SHA256: 2dee70097fddc5146e36ba2cad1bc1700c7b4c01714e0cac3398682581a8b514
+
+Package: freerdp-proxy-modules
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 196
+Depends: libc6 (>= 2.14), libfreerdp-client3-3 (>= 3.0.0), libfreerdp-server-proxy3-3 (= 3.34.1-roms4+deb10), libfreerdp-server3-3 (>= 3.0.0), libfreerdp3-3 (>= 3.0.0), libgcc1 (>= 1:3.3.1), libstdc++6 (>= 5.2), libwinpr3-3 (>= 3.17.0)
+Section: x11
+Homepage: https://www.freerdp.com/
+Description: FreeRDP Remote Desktop Protocol proxy module libraries
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the modules for the proxy.
+Filename: pool/main/f/freerdp3/freerdp-proxy-modules_3.34.1-roms4+deb10_amd64.deb
+Size: 57340
+MD5sum: 22ad14d08fa0a6c4319d62184887795c
+SHA1: 601ce60cf71f086fa33ee3f74a3eee69265c9fb6
+SHA256: b9430217f56fcf9edf38a64582e80c9b0850b6bfebee2f9f6a151666fed38185
+
+Package: freerdp-proxy
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 29
+Depends: libc6 (>= 2.4), libfreerdp-server-proxy3-3 (= 3.34.1-roms1+deb10), libfreerdp3-3 (= 3.34.1-roms1+deb10), libwinpr3-3 (= 3.34.1-roms1+deb10)
+Suggests: freerdp-proxy-modules
+Section: x11
+Homepage: https://www.freerdp.com/
+Description: FreeRDP proxy server
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the proxy server that can be used
+ as man in the middle proxy for RDP connections.
+Filename: pool/main/f/freerdp3/freerdp-proxy_3.34.1-roms1+deb10_amd64.deb
+Size: 6104
+MD5sum: 8bac26dab525d76962ce07aa85cbfe33
+SHA1: 1143a7b0c395a6b9831a6f1247caef452be45451
+SHA256: 3061775d02e51e98493fd8b30bf83c636ababc2af5b9b46c16ff32395de62fa8
+
+Package: freerdp-proxy
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 29
+Depends: libc6 (>= 2.4), libfreerdp-server-proxy3-3 (= 3.34.1-roms4+deb10), libfreerdp3-3 (= 3.34.1-roms4+deb10), libwinpr3-3 (= 3.34.1-roms4+deb10)
+Suggests: freerdp-proxy-modules
+Section: x11
+Homepage: https://www.freerdp.com/
+Description: FreeRDP proxy server
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the proxy server that can be used
+ as man in the middle proxy for RDP connections.
+Filename: pool/main/f/freerdp3/freerdp-proxy_3.34.1-roms4+deb10_amd64.deb
+Size: 6108
+MD5sum: ad1cd24c8abcb573dea8a682c2ebdedd
+SHA1: 331ab2c901be1050f5fc50fad8d7e3fa35e54368
+SHA256: b479f568221a2dd33378281f4c67fd4a42df1bc20fe92bafc0e89629055b5f00
+
+Package: freerdp-shadow-x11
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 36
+Depends: libc6 (>= 2.4), libfreerdp-server3-3 (>= 3.0.0), libfreerdp-shadow-subsystem3-3 (= 3.34.1-roms1+deb10), libfreerdp-shadow3-3 (>= 3.0.0), libfreerdp3-3 (>= 3.0.0), libice6 (>= 1:1.0.0), libpam0g (>= 0.99.7.1), libsm6, libwinpr-tools3-3 (>= 3.0.0), libwinpr3-3 (>= 3.17.0), libx11-6, libxdamage1 (>= 1:1.1), libxext6, libxfixes3, libxinerama1, libxtst6
+Provides: freerdp
+Section: x11
+Homepage: https://www.freerdp.com/
+Description: FreeRDP x11 shadowing server
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains a "shadowing" server that can be used to
+ share an already started X11 DISPLAY.
+Filename: pool/main/f/freerdp3/freerdp-shadow-x11_3.34.1-roms1+deb10_amd64.deb
+Size: 7560
+MD5sum: d0094e9f0ef171786483080edbf8753e
+SHA1: c3a52b5d041c313168679c28ca9928700c08134f
+SHA256: 0ca8df04771a319f56671476abd72dd4db5bb05345b6f9960cea762415947c1c
+
+Package: freerdp-shadow-x11
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 36
+Depends: libc6 (>= 2.4), libfreerdp-server3-3 (>= 3.0.0), libfreerdp-shadow-subsystem3-3 (= 3.34.1-roms4+deb10), libfreerdp-shadow3-3 (>= 3.0.0), libfreerdp3-3 (>= 3.0.0), libice6 (>= 1:1.0.0), libpam0g (>= 0.99.7.1), libsm6, libwinpr-tools3-3 (>= 3.0.0), libwinpr3-3 (>= 3.17.0), libx11-6, libxdamage1 (>= 1:1.1), libxext6, libxfixes3, libxinerama1, libxtst6
+Provides: freerdp
+Section: x11
+Homepage: https://www.freerdp.com/
+Description: FreeRDP x11 shadowing server
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains a "shadowing" server that can be used to
+ share an already started X11 DISPLAY.
+Filename: pool/main/f/freerdp3/freerdp-shadow-x11_3.34.1-roms4+deb10_amd64.deb
+Size: 7568
+MD5sum: 34e55acffe8f3062d8b32c4e05a172a2
+SHA1: ef8b16b2b2ab09deea5e7494afbfec547835ad71
+SHA256: feab787f807ac2ed8e342cd7a9cb6f20a01da20503370e394a1bde2ef8254b15
+
+Package: freerdp-wayland
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 105
+Depends: libc6 (>= 2.28), libfreerdp-client3-3 (= 3.34.1-roms1+deb10), libfreerdp3-3 (>= 3.16.0), libwayland-client0 (>= 1.9.91), libwayland-cursor0 (>= 1.0.2), libwinpr3-3 (= 3.34.1-roms1+deb10), libxkbcommon0 (>= 0.5.0)
+Breaks: freerdp3-wayland (<< 3.34.1-roms1+deb10~)
+Replaces: freerdp3-wayland (<< 3.34.1-roms1+deb10~)
+Section: x11
+Homepage: https://www.freerdp.com/
+Description: RDP client for Windows Terminal Services (wayland client)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the wayland based client.
+Filename: pool/main/f/freerdp3/freerdp-wayland_3.34.1-roms1+deb10_amd64.deb
+Size: 31128
+MD5sum: 929d6c069800104ddd3b3834bbd7bab7
+SHA1: 6995a05c917736f8c97b8d7db8550cb198bc045c
+SHA256: 091f606f2c8e90a603f0f333372c074095cdb40a7467ae54d9073ab350b09624
+
+Package: freerdp-wayland
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 105
+Depends: libc6 (>= 2.28), libfreerdp-client3-3 (= 3.34.1-roms4+deb10), libfreerdp3-3 (>= 3.16.0), libwayland-client0 (>= 1.9.91), libwayland-cursor0 (>= 1.0.2), libwinpr3-3 (= 3.34.1-roms4+deb10), libxkbcommon0 (>= 0.5.0)
+Breaks: freerdp3-wayland (<< 3.34.1-roms4+deb10~)
+Replaces: freerdp3-wayland (<< 3.34.1-roms4+deb10~)
+Section: x11
+Homepage: https://www.freerdp.com/
+Description: RDP client for Windows Terminal Services (wayland client)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the wayland based client.
+Filename: pool/main/f/freerdp3/freerdp-wayland_3.34.1-roms4+deb10_amd64.deb
+Size: 31108
+MD5sum: 0c1121da0b1fd47d326a40905cbc0e0f
+SHA1: 3a6a2485df4f8b5a3d61a17c0a1936ba9756633a
+SHA256: 23e24969d4e3ac8d6d1f705d6a9b49786caf5c34957dd851a72d304eb54d1469
+
+Package: freerdp-x11
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 795
+Depends: libc6 (>= 2.14), libfreerdp-client3-3 (= 3.34.1-roms1+deb10), libfreerdp3-3 (>= 3.29.0), libice6 (>= 1:1.0.0), libsm6, libwinpr3-3 (>= 3.17.0), libx11-6 (>= 2:1.2.99.901), libxcursor1 (>> 1.1.2), libxext6, libxfixes3, libxi6 (>= 2:1.2.99.4), libxinerama1, libxrandr2 (>= 2:1.5.0), libxrender1, libxv1
+Breaks: freerdp3-x11 (<< 3.34.1-roms1+deb10~)
+Replaces: freerdp3-x11 (<< 3.34.1-roms1+deb10~)
+Provides: freerdp
+Section: x11
+Homepage: https://www.freerdp.com/
+Description: RDP client for Windows Terminal Services (X11 client)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the X11 based client.
+Filename: pool/main/f/freerdp3/freerdp-x11_3.34.1-roms1+deb10_amd64.deb
+Size: 105828
+MD5sum: ef36a10d5f9b8696d8f50f0e46ed1313
+SHA1: 807d2afbe4657443ba8b370243e108f15a17600a
+SHA256: c732896c6b89905be0f72cbeb0c0a204f8cfb8c002e3bb92ffc22a3f91464bdd
+
+Package: freerdp-x11
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 795
+Depends: libc6 (>= 2.14), libfreerdp-client3-3 (= 3.34.1-roms4+deb10), libfreerdp3-3 (>= 3.29.0), libice6 (>= 1:1.0.0), libsm6, libwinpr3-3 (>= 3.17.0), libx11-6 (>= 2:1.2.99.901), libxcursor1 (>> 1.1.2), libxext6, libxfixes3, libxi6 (>= 2:1.2.99.4), libxinerama1, libxrandr2 (>= 2:1.5.0), libxrender1, libxv1
+Breaks: freerdp3-x11 (<< 3.34.1-roms4+deb10~)
+Replaces: freerdp3-x11 (<< 3.34.1-roms4+deb10~)
+Provides: freerdp
+Section: x11
+Homepage: https://www.freerdp.com/
+Description: RDP client for Windows Terminal Services (X11 client)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the X11 based client.
+Filename: pool/main/f/freerdp3/freerdp-x11_3.34.1-roms4+deb10_amd64.deb
+Size: 105844
+MD5sum: d91842c41e4998ce3571bfce7a2c3807
+SHA1: f5837ffcf82d3e0acd1580ba7f3c666c54ed752b
+SHA256: e8be47ecc2153bcf3f40d34169b593f3a3825057019eb88007b51c6c3a93f9b0
+
+Package: freerdp2-dev
+Source: freerdp2
+Version: 2.11.8-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 940
+Depends: libfreerdp-client2-2 (= 2.11.8-roms1+deb10), libfreerdp-server2-2 (= 2.11.8-roms1+deb10), libfreerdp-shadow-subsystem2-2 (= 2.11.8-roms1+deb10), libfreerdp-shadow2-2 (= 2.11.8-roms1+deb10), libfreerdp2-2 (= 2.11.8-roms1+deb10), libwinpr2-dev (= 2.11.8-roms1+deb10)
+Section: devel
+Priority: optional
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (development files)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the FreeRDP development files.
+Filename: pool/main/f/freerdp2/freerdp2-dev_2.11.8-roms1+deb10_amd64.deb
+Size: 140792
+MD5sum: fba47ee32bb1c9bf741e938176367541
+SHA1: ce6d936ce725a7fcc4b9483218d4b9c1fb5ad9c2
+SHA256: 73f818b6f608a1f3bab1d4c963a19275121a7a0e0833036d453ac3ec7914e498
+
+Package: freerdp2-dev
+Source: freerdp2
+Version: 2.11.8-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 968
+Depends: libfreerdp-client2-2 (= 2.11.8-roms4+deb10), libfreerdp-server2-2 (= 2.11.8-roms4+deb10), libfreerdp-shadow-subsystem2-2 (= 2.11.8-roms4+deb10), libfreerdp-shadow2-2 (= 2.11.8-roms4+deb10), libfreerdp2-2 (= 2.11.8-roms4+deb10), libwinpr2-dev (= 2.11.8-roms4+deb10)
+Section: devel
+Priority: optional
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (development files)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the FreeRDP development files.
+Filename: pool/main/f/freerdp2/freerdp2-dev_2.11.8-roms4+deb10_amd64.deb
+Size: 146988
+MD5sum: e3d087864d5177d5fcba2e6b5b8e9193
+SHA1: 7dfb696e9f28b294715c0a88b5d3dc929ade6660
+SHA256: f46ebd8cb7c4622b32a46f5382c9e03703b05997ce5e9a114b1ef455139ce9ef
+
+Package: freerdp2-wayland
+Source: freerdp2
+Version: 2.11.8-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 189
+Depends: libc6 (>= 2.14), libfreerdp-client2-2 (= 2.11.8-roms1+deb10), libfreerdp2-2 (>= 2.3.0+dfsg1), libuwac0-0 (= 2.11.8-roms1+deb10), libwinpr2-2 (>= 2.1.0+dfsg1)
+Section: x11
+Priority: optional
+Homepage: https://www.freerdp.com/
+Description: RDP client for Windows Terminal Services (wayland client)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ Currently, the FreeRDP clients supports the following Windows Versions:
+ .
+  * Windows NT Server
+  * Windows 2000 Terminal Server
+  * Windows XP
+  * Windows 2003 Server
+  * Windows Vista
+  * Windows 2008/2008r2/2011SBS Server
+  * Windows 7
+  * Windows 2012/2012r2 Server
+  * Windows 8
+  * Windows 10
+ .
+ This package contains the wayland based client.
+Filename: pool/main/f/freerdp2/freerdp2-wayland_2.11.8-roms1+deb10_amd64.deb
+Size: 53808
+MD5sum: d8c08e3b1da5251719972b4e056455b3
+SHA1: fd01361a12dd10c510a2a084101313ac3dcd767b
+SHA256: 3b5ad851e0ac10f53651d650be7fbe856a965141a8ccf53d6288e45159688bc4
+
+Package: freerdp2-wayland
+Source: freerdp2
+Version: 2.11.8-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 189
+Depends: libc6 (>= 2.14), libfreerdp-client2-2 (= 2.11.8-roms4+deb10), libfreerdp2-2 (>= 2.3.0+dfsg1), libuwac0-0 (= 2.11.8-roms4+deb10), libwinpr2-2 (>= 2.1.0+dfsg1)
+Section: x11
+Priority: optional
+Homepage: https://www.freerdp.com/
+Description: RDP client for Windows Terminal Services (wayland client)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ Currently, the FreeRDP clients supports the following Windows Versions:
+ .
+  * Windows NT Server
+  * Windows 2000 Terminal Server
+  * Windows XP
+  * Windows 2003 Server
+  * Windows Vista
+  * Windows 2008/2008r2/2011SBS Server
+  * Windows 7
+  * Windows 2012/2012r2 Server
+  * Windows 8
+  * Windows 10
+ .
+ This package contains the wayland based client.
+Filename: pool/main/f/freerdp2/freerdp2-wayland_2.11.8-roms4+deb10_amd64.deb
+Size: 53836
+MD5sum: 971f7caaefbe22efcc215124faf67adf
+SHA1: 1bff0c124411cb56b0126c86830f510f5e92f0d9
+SHA256: 28b57b2e45cde6e040cfefc3a28a7d74831a5aa2bb07ecdf4797dbeee205513e
+
+Package: freerdp2-x11
+Source: freerdp2
+Version: 2.11.8-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 829
+Depends: libc6 (>= 2.14), libfreerdp-client2-2 (= 2.11.8-roms1+deb10), libfreerdp2-2 (>= 2.8.0+dfsg1), libwinpr2-2 (>= 2.8.0+dfsg1), libx11-6 (>= 2:1.2.99.901), libxcursor1 (>> 1.1.2), libxext6, libxfixes3, libxi6 (>= 2:1.2.99.4), libxinerama1, libxrandr2 (>= 2:1.5.0), libxrender1, libxv1
+Provides: freerdp
+Section: x11
+Priority: optional
+Homepage: https://www.freerdp.com/
+Description: RDP client for Windows Terminal Services (X11 client)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ Currently, the FreeRDP client supports the following Windows Versions:
+ .
+  * Windows NT Server
+  * Windows 2000 Terminal Server
+  * Windows XP
+  * Windows 2003 Server
+  * Windows Vista
+  * Windows 2008/2008r2/2011SBS Server
+  * Windows 7
+  * Windows 2012/2012r2 Server
+  * Windows 8
+  * Windows 10
+ .
+ This package contains the X11 based client.
+Filename: pool/main/f/freerdp2/freerdp2-x11_2.11.8-roms1+deb10_amd64.deb
+Size: 113328
+MD5sum: 12b3175cd2d15bd4a17796c63727d098
+SHA1: 5695459f20c8d01e0ef531661cd06b492053255a
+SHA256: 970784a061e048e40784cb385a2e25f178883c9876165c3b0f6b6a63f25f119d
+
+Package: freerdp2-x11
+Source: freerdp2
+Version: 2.11.8-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 829
+Depends: libc6 (>= 2.14), libfreerdp-client2-2 (= 2.11.8-roms4+deb10), libfreerdp2-2 (>= 2.8.0+dfsg1), libwinpr2-2 (>= 2.8.0+dfsg1), libx11-6 (>= 2:1.2.99.901), libxcursor1 (>> 1.1.2), libxext6, libxfixes3, libxi6 (>= 2:1.2.99.4), libxinerama1, libxrandr2 (>= 2:1.5.0), libxrender1, libxv1
+Provides: freerdp
+Section: x11
+Priority: optional
+Homepage: https://www.freerdp.com/
+Description: RDP client for Windows Terminal Services (X11 client)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ Currently, the FreeRDP client supports the following Windows Versions:
+ .
+  * Windows NT Server
+  * Windows 2000 Terminal Server
+  * Windows XP
+  * Windows 2003 Server
+  * Windows Vista
+  * Windows 2008/2008r2/2011SBS Server
+  * Windows 7
+  * Windows 2012/2012r2 Server
+  * Windows 8
+  * Windows 10
+ .
+ This package contains the X11 based client.
+Filename: pool/main/f/freerdp2/freerdp2-x11_2.11.8-roms4+deb10_amd64.deb
+Size: 113252
+MD5sum: 15f84078f12abc6d3c36e2de9a008f5e
+SHA1: 113bae056ec042e9ec6deaee61f9374b8536fb94
+SHA256: a68145f025a3ddcf18156f676701fff24eb3a7005a648a2fbbbad77e9a77cb5e
+
+Package: freerdp3-dev
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 1375
+Depends: libfreerdp-server-proxy3-3 (= 3.34.1-roms1+deb10), libfreerdp-client3-3 (= 3.34.1-roms1+deb10), libfreerdp-server3-3 (= 3.34.1-roms1+deb10), libfreerdp-shadow-subsystem3-3 (= 3.34.1-roms1+deb10), libfreerdp-shadow3-3 (= 3.34.1-roms1+deb10), libfreerdp3-3 (= 3.34.1-roms1+deb10), libwinpr3-dev (= 3.34.1-roms1+deb10), libwinpr3-3 (= 3.34.1-roms1+deb10), libfuse3-dev, winpr-utils (= 3.34.1-roms1+deb10)
+Section: devel
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (development files)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the FreeRDP development files.
+Filename: pool/main/f/freerdp3/freerdp3-dev_3.34.1-roms1+deb10_amd64.deb
+Size: 173688
+MD5sum: 62a1385de7a190173e5d050fdf2b0d87
+SHA1: 55fe31746c76e88e7a24a008d62bcd0532bda015
+SHA256: ead760966d8b466ddbd45df706f1aa2311b3c63a0f581c031a8ecf475239b7df
+
+Package: freerdp3-dev
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 1375
+Depends: libfreerdp-server-proxy3-3 (= 3.34.1-roms4+deb10), libfreerdp-client3-3 (= 3.34.1-roms4+deb10), libfreerdp-server3-3 (= 3.34.1-roms4+deb10), libfreerdp-shadow-subsystem3-3 (= 3.34.1-roms4+deb10), libfreerdp-shadow3-3 (= 3.34.1-roms4+deb10), libfreerdp3-3 (= 3.34.1-roms4+deb10), libwinpr3-dev (= 3.34.1-roms4+deb10), libwinpr3-3 (= 3.34.1-roms4+deb10), libfuse3-dev, winpr-utils (= 3.34.1-roms4+deb10)
+Section: devel
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (development files)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the FreeRDP development files.
+Filename: pool/main/f/freerdp3/freerdp3-dev_3.34.1-roms4+deb10_amd64.deb
+Size: 173732
+MD5sum: ec3a5d9509f240b1eb03eacf15dfde29
+SHA1: 11c313cfa5c8352de290b0fff0f8136978bfbd67
+SHA256: 50746fe8479ec78af70cb8b0f790b4a70686e649e78515a8972640477ad9c266
+
+Package: freerdp3-proxy-modules
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: all
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 213
+Depends: freerdp-proxy-modules
+Section: oldlibs
+Homepage: https://www.freerdp.com/
+Description: FreeRDP Remote Desktop Protocol proxy module libraries (transitional package)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package is used to transition from freerdp3-proxy-modules
+ to freerdp-proxy-modules.
+Filename: pool/main/f/freerdp3/freerdp3-proxy-modules_3.34.1-roms1+deb10_all.deb
+Size: 98256
+MD5sum: 8005d92dba54c68a70652af57af9ce9f
+SHA1: 48161d7871d53b66ff62e197410e02a3f648a5f9
+SHA256: d2a221e594cffabeceb7b25580ba3587b8e4cc91ca1b95ba5891546b3e35da27
+
+Package: freerdp3-proxy-modules
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: all
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 213
+Depends: freerdp-proxy-modules
+Section: oldlibs
+Homepage: https://www.freerdp.com/
+Description: FreeRDP Remote Desktop Protocol proxy module libraries (transitional package)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package is used to transition from freerdp3-proxy-modules
+ to freerdp-proxy-modules.
+Filename: pool/main/f/freerdp3/freerdp3-proxy-modules_3.34.1-roms4+deb10_all.deb
+Size: 98256
+MD5sum: 8953e26265b29b46f5707728cb4cec5b
+SHA1: 13c590bfe92552d3042fda8c28606bf34d97ec19
+SHA256: 8e6ea9d717692da1020907d593453a779b6c19755a48b9c40cebacf89436a49b
+
+Package: freerdp3-proxy
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: all
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 218
+Depends: freerdp-proxy
+Section: oldlibs
+Homepage: https://www.freerdp.com/
+Description: FreeRDP proxy server (transitional package)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package provides compatibility links for transition from freerdp3-proxy
+ (freerdp-proxy3 binary) to freerdp-proxy (freerdp-proxy binary).
+Filename: pool/main/f/freerdp3/freerdp3-proxy_3.34.1-roms1+deb10_all.deb
+Size: 98356
+MD5sum: d06086312b39c6453ca68d635e4488ad
+SHA1: 9fe246c062abff979598bd1064acb7ced9cfd931
+SHA256: 0238635319263ba44e7f258a00189edd9ee2b5a0c0ddb85c2ccfb9d6754f264d
+
+Package: freerdp3-proxy
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: all
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 218
+Depends: freerdp-proxy
+Section: oldlibs
+Homepage: https://www.freerdp.com/
+Description: FreeRDP proxy server (transitional package)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package provides compatibility links for transition from freerdp3-proxy
+ (freerdp-proxy3 binary) to freerdp-proxy (freerdp-proxy binary).
+Filename: pool/main/f/freerdp3/freerdp3-proxy_3.34.1-roms4+deb10_all.deb
+Size: 98344
+MD5sum: 5578692d1a42c77e6cf56ceed4eb7860
+SHA1: 0883a34b5e3074befe97891afddd701f3f33643a
+SHA256: 0e9a51f3b644b7bf19a18da45dab0fc105f3b111687260a8e91bb200748b2148
+
+Package: freerdp3-shadow-x11
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: all
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 218
+Depends: freerdp-shadow-x11 (>> 3.34.1-roms1+deb10~)
+Section: oldlibs
+Homepage: https://www.freerdp.com/
+Description: FreeRDP x11 shadowing server (transitional package)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package provides compatibility links for transition from
+ freerdp3-shadow-x11 (freerdp-shadow-cli3 binary) to freerdp-shadow-x11
+ (freerdp-shadow-cli binary).
+Filename: pool/main/f/freerdp3/freerdp3-shadow-x11_3.34.1-roms1+deb10_all.deb
+Size: 98380
+MD5sum: e343ba89f041081abb10b4ad64792704
+SHA1: 306eafade911e17cf87ae749b48335d890856338
+SHA256: c4565e972721bd298753d415eb51569dd786ef23770f5dd9f766d1ef817271d9
+
+Package: freerdp3-shadow-x11
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: all
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 218
+Depends: freerdp-shadow-x11 (>> 3.34.1-roms4+deb10~)
+Section: oldlibs
+Homepage: https://www.freerdp.com/
+Description: FreeRDP x11 shadowing server (transitional package)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package provides compatibility links for transition from
+ freerdp3-shadow-x11 (freerdp-shadow-cli3 binary) to freerdp-shadow-x11
+ (freerdp-shadow-cli binary).
+Filename: pool/main/f/freerdp3/freerdp3-shadow-x11_3.34.1-roms4+deb10_all.deb
+Size: 98384
+MD5sum: 21fb2d9e9045140172d8c2f79a13817d
+SHA1: 6a155600cae9b5aebcbfc0db8402c9efb648da22
+SHA256: c14eed595f6137718b25900d718ab2fb6d6623fd50f8eb947d4d0a80cd88c4a0
+
+Package: freerdp3-wayland
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: all
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 216
+Depends: freerdp-wayland (>> 3.34.1-roms1+deb10~)
+Section: oldlibs
+Homepage: https://www.freerdp.com/
+Description: RDP client for Windows Terminal Services (wayland client transitional package)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package provides compatibility links for transition from freerdp3-wayland
+ (wlfreerdp3 binary) to freerdp-wayland (wlfreerdp binary).
+Filename: pool/main/f/freerdp3/freerdp3-wayland_3.34.1-roms1+deb10_all.deb
+Size: 98360
+MD5sum: 7511cdd9244ed0af49e83bf2ddf7833c
+SHA1: 51a88db573329f113d7a3b0799c0cdb216331bb5
+SHA256: e997a017ef18a86d712e4873fb8df66e1590eb95cf63a64169d04376ac757d82
+
+Package: freerdp3-wayland
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: all
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 216
+Depends: freerdp-wayland (>> 3.34.1-roms4+deb10~)
+Section: oldlibs
+Homepage: https://www.freerdp.com/
+Description: RDP client for Windows Terminal Services (wayland client transitional package)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package provides compatibility links for transition from freerdp3-wayland
+ (wlfreerdp3 binary) to freerdp-wayland (wlfreerdp binary).
+Filename: pool/main/f/freerdp3/freerdp3-wayland_3.34.1-roms4+deb10_all.deb
+Size: 98380
+MD5sum: cdee25ad8f83ad5c543efc8fdf082ee3
+SHA1: 8cc7339e0b3a59c987d02bb116db7a85465b7543
+SHA256: 66010dd0b84ea9ade67de601d2bfdba3bebc0d57777e15b14e854c2f75f7fd99
+
+Package: freerdp3-x11
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: all
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 216
+Depends: freerdp-x11 (>> 3.34.1-roms1+deb10~)
+Section: oldlibs
+Homepage: https://www.freerdp.com/
+Description: RDP client for Windows Terminal Services (X11 client tramsitional package)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package provides compatibility links for transition from freerdp3-x11
+ (xfreerdp3 binary) to freerdp-x11 (xfreerdp binary).
+Filename: pool/main/f/freerdp3/freerdp3-x11_3.34.1-roms1+deb10_all.deb
+Size: 98376
+MD5sum: 2874c46b30caf5585cb01cc8285fcd14
+SHA1: eee92ae7e23a89279189126f6df67e856e5cfdeb
+SHA256: fad0acea58364451204c081def6904b471523ed1182384849bc6ca5aa40c161e
+
+Package: freerdp3-x11
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: all
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 216
+Depends: freerdp-x11 (>> 3.34.1-roms4+deb10~)
+Section: oldlibs
+Homepage: https://www.freerdp.com/
+Description: RDP client for Windows Terminal Services (X11 client tramsitional package)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package provides compatibility links for transition from freerdp3-x11
+ (xfreerdp3 binary) to freerdp-x11 (xfreerdp binary).
+Filename: pool/main/f/freerdp3/freerdp3-x11_3.34.1-roms4+deb10_all.deb
+Size: 98368
+MD5sum: 1838c84b3afbf0d9f6510b1885598d18
+SHA1: dd2d1bb9e7e60bb8ac608a17e4041e6a99a31181
+SHA256: e9e1dead4c5f72804bf5e3e956d4e2908bec1cee6f56ff38eec5fac462f286ba
+
+Package: libccid
+Source: ccid
+Version: 1.7.1-roms1+deb10
+Architecture: amd64
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 319
+Depends: libc6 (>= 2.17), libusb-1.0-0 (>= 2:1.0.16)
+Suggests: pcmciautils
+Provides: pcsc-ifd-handler
+Section: libs
+Priority: optional
+Homepage: https://ccid.apdu.fr/
+Description: PC/SC driver for USB CCID smart card readers
+ This library provides a PC/SC IFD handler implementation for the USB smart
+ card drivers compliant to the CCID protocol.
+ .
+ This package is needed to communicate with the CCID smartcard readers through
+ the PC/SC Lite resource manager (pcscd).
+ .
+ For an exhaustive list of supported reader see
+ https://ccid.apdu.fr/select_readers/
+ .
+ This driver also supports the GemPC Twin connected to a serial port and
+ the GemPC Card (PCMCIA, through the suggested pcmciautils package) and
+ Gemplus GemPC Express (Express54 card).
+Filename: pool/main/c/ccid/libccid_1.7.1-roms1+deb10_amd64.deb
+Size: 83520
+MD5sum: d200285b24b74f398a5d9fba47aeb57b
+SHA1: 8f06a1731ac8ef937fdc63ef8eff0e1eb86d5c22
+SHA256: ab88e64fa3927e36ffc2184a9e943e138dea33f7fd09d257fa9f2373725c808f
+
+Package: libccid
+Source: ccid
+Version: 1.7.1-roms4+deb10
+Architecture: amd64
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 319
+Depends: libc6 (>= 2.17), libusb-1.0-0 (>= 2:1.0.16)
+Suggests: pcmciautils
+Provides: pcsc-ifd-handler
+Section: libs
+Priority: optional
+Homepage: https://ccid.apdu.fr/
+Description: PC/SC driver for USB CCID smart card readers
+ This library provides a PC/SC IFD handler implementation for the USB smart
+ card drivers compliant to the CCID protocol.
+ .
+ This package is needed to communicate with the CCID smartcard readers through
+ the PC/SC Lite resource manager (pcscd).
+ .
+ For an exhaustive list of supported reader see
+ https://ccid.apdu.fr/select_readers/
+ .
+ This driver also supports the GemPC Twin connected to a serial port and
+ the GemPC Card (PCMCIA, through the suggested pcmciautils package) and
+ Gemplus GemPC Express (Express54 card).
+Filename: pool/main/c/ccid/libccid_1.7.1-roms4+deb10_amd64.deb
+Size: 83376
+MD5sum: d14cad9011850c2581f2dc6057cc840f
+SHA1: f1744e041803e1f573174a39cc940f75bf4d84c0
+SHA256: 1f76bb1e005d428884949bf20a6251ede804aa87469d83c4d2427306d23b254b
+
+Package: libfreerdp-client2-2
+Source: freerdp2
+Version: 2.11.8-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 907
+Depends: libasound2 (>= 1.0.18), libc6 (>= 2.28), libcups2 (>= 1.7.0), libfreerdp2-2 (= 2.11.8-roms1+deb10), libpulse0 (>= 0.99.1), libusb-1.0-0 (>= 2:1.0.19), libwinpr2-2 (>= 2.9.0+dfsg1)
+Breaks: libfreerdp-client2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp-client2-2 (<< 2.11.8-roms1+deb10)
+Replaces: libfreerdp-client2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp-client2-2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (client library)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library for common client functionality.
+Filename: pool/main/f/freerdp2/libfreerdp-client2-2_2.11.8-roms1+deb10_amd64.deb
+Size: 291772
+MD5sum: 3ce72edce4991ed427d69d5435b8dfc4
+SHA1: 8b136cb0844112220fa99f49f0fa67a4efd350e2
+SHA256: 3dd7ddfff4b4f4816f7de570b6826836993f2ae400368a6f282d10a119052dc5
+
+Package: libfreerdp-client2-2
+Source: freerdp2
+Version: 2.11.8-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 907
+Depends: libasound2 (>= 1.0.18), libc6 (>= 2.28), libcups2 (>= 1.7.0), libfreerdp2-2 (= 2.11.8-roms4+deb10), libpulse0 (>= 0.99.1), libusb-1.0-0 (>= 2:1.0.19), libwinpr2-2 (>= 2.9.0+dfsg1)
+Breaks: libfreerdp-client2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp-client2-2 (<< 2.11.8-roms4+deb10)
+Replaces: libfreerdp-client2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp-client2-2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (client library)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library for common client functionality.
+Filename: pool/main/f/freerdp2/libfreerdp-client2-2_2.11.8-roms4+deb10_amd64.deb
+Size: 291744
+MD5sum: 38d388bb25aaa13615910bd987dea476
+SHA1: 1bfe05f3010e5a54f6233ce8ab38ee313aa3ba7c
+SHA256: 5990cedc4a5785f6e1b39b34e8c05797337ca01a5c5ca99b4fedd53fc716df4c
+
+Package: libfreerdp-client3-3
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 872
+Depends: libasound2 (>= 1.0.18), libc6 (>= 2.28), libcom-err2 (>= 1.43.9), libcups2 (>= 1.7.0), libfreerdp3-3 (= 3.34.1-roms1+deb10), libfuse3-3 (>= 3.2.3), libk5crypto3 (>= 1.8+dfsg), libkrb5-3 (>= 1.6.dfsg.2), libpulse0 (>= 0.99.1), libssl1.1 (>= 1.1.0), libusb-1.0-0 (>= 2:1.0.19), libwinpr3-3 (>= 3.34.1-roms1+deb10), zlib1g (>= 1:1.1.4)
+Section: libs
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (client library)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library for common client functionality.
+Filename: pool/main/f/freerdp3/libfreerdp-client3-3_3.34.1-roms1+deb10_amd64.deb
+Size: 298060
+MD5sum: 8759711ce65c8b6974e7ad5e49bb39d7
+SHA1: 2cc95c44f6f6e6924545ac021dcb332c5a99fbe4
+SHA256: ccec1712a5ee28c20aac97734ef77fafe49158b550180444cfe9795c0deb7397
+
+Package: libfreerdp-client3-3
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 872
+Depends: libasound2 (>= 1.0.18), libc6 (>= 2.28), libcom-err2 (>= 1.43.9), libcups2 (>= 1.7.0), libfreerdp3-3 (= 3.34.1-roms4+deb10), libfuse3-3 (>= 3.2.3), libk5crypto3 (>= 1.8+dfsg), libkrb5-3 (>= 1.6.dfsg.2), libpulse0 (>= 0.99.1), libssl1.1 (>= 1.1.0), libusb-1.0-0 (>= 2:1.0.19), libwinpr3-3 (>= 3.34.1-roms4+deb10), zlib1g (>= 1:1.1.4)
+Section: libs
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (client library)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library for common client functionality.
+Filename: pool/main/f/freerdp3/libfreerdp-client3-3_3.34.1-roms4+deb10_amd64.deb
+Size: 298180
+MD5sum: 6247f84346def26db3fd77a716082846
+SHA1: c3ee1fe7ae915c36e20769de974ec790f4aa36ab
+SHA256: 94dbf660b893a5c6a1059cab29f294b504e0b98a1fc1dda27fadff7d30bb5c8c
+
+Package: libfreerdp-server-proxy3-3
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 159
+Depends: libc6 (>= 2.14), libfreerdp-client3-3 (= 3.34.1-roms1+deb10), libfreerdp-server3-3 (>= 3.0.0), libfreerdp3-3 (= 3.34.1-roms1+deb10), libwinpr3-3 (= 3.34.1-roms1+deb10)
+Section: libs
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (proxy library)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library for proxying RDP connections.
+Filename: pool/main/f/freerdp3/libfreerdp-server-proxy3-3_3.34.1-roms1+deb10_amd64.deb
+Size: 49612
+MD5sum: b277c44d4811289435529c4bc3ee72c5
+SHA1: 9b9582197d0b58d49fc14e4d9df70b47d46ab953
+SHA256: 1910f54f967bfe868862a504c7fcc0d3b69b3367d736bcc1bdc96733bad5cc36
+
+Package: libfreerdp-server-proxy3-3
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 159
+Depends: libc6 (>= 2.14), libfreerdp-client3-3 (= 3.34.1-roms4+deb10), libfreerdp-server3-3 (>= 3.0.0), libfreerdp3-3 (= 3.34.1-roms4+deb10), libwinpr3-3 (= 3.34.1-roms4+deb10)
+Section: libs
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (proxy library)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library for proxying RDP connections.
+Filename: pool/main/f/freerdp3/libfreerdp-server-proxy3-3_3.34.1-roms4+deb10_amd64.deb
+Size: 49456
+MD5sum: 11727ba25fa559beaedb7d2cb4a3efc4
+SHA1: 1bc7fff0c75c0e22285d0cbd26b878cea54ff5ef
+SHA256: 52d5d9a9494ef056c00d9262000262572daf2c895bb549c91a2aec5a918cb074
+
+Package: libfreerdp-server2-2
+Source: freerdp2
+Version: 2.11.8-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 415
+Depends: libc6 (>= 2.14), libfreerdp2-2 (= 2.11.8-roms1+deb10), libwinpr2-2 (>= 2.8.0+dfsg1)
+Breaks: libfreerdp-server2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp-server2-2 (<< 2.11.8-roms1+deb10)
+Replaces: libfreerdp-server2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp-server2-2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (server library)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library with common server functionality.
+Filename: pool/main/f/freerdp2/libfreerdp-server2-2_2.11.8-roms1+deb10_amd64.deb
+Size: 127016
+MD5sum: e6601ab01b2cbdfc4e0f138fdbb5a024
+SHA1: 87033d4c18e582cd46f64854e7f9c67d29b663d5
+SHA256: 2818d04f9302c2ebea22a3e72ac854b5359721684921395312a8001401ed24ca
+
+Package: libfreerdp-server2-2
+Source: freerdp2
+Version: 2.11.8-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 415
+Depends: libc6 (>= 2.14), libfreerdp2-2 (= 2.11.8-roms4+deb10), libwinpr2-2 (>= 2.8.0+dfsg1)
+Breaks: libfreerdp-server2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp-server2-2 (<< 2.11.8-roms4+deb10)
+Replaces: libfreerdp-server2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp-server2-2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (server library)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library with common server functionality.
+Filename: pool/main/f/freerdp2/libfreerdp-server2-2_2.11.8-roms4+deb10_amd64.deb
+Size: 127068
+MD5sum: a6050c3be7662701a1b8b8cb81d5e585
+SHA1: 7cdc9e4f741998cd97bc6cf347478be43a07c189
+SHA256: de6710800ff22e02a5fb9e016f48a96d6525a2ff3c50e05473f628a272e8169b
+
+Package: libfreerdp-server3-3
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 320
+Depends: libc6 (>= 2.14), libfreerdp3-3 (= 3.34.1-roms1+deb10), libwinpr3-3 (>= 3.33.0)
+Section: libs
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (server library)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library with common server functionality.
+Filename: pool/main/f/freerdp3/libfreerdp-server3-3_3.34.1-roms1+deb10_amd64.deb
+Size: 101728
+MD5sum: 35f62fe765dc70a82a1d374c8c620cc9
+SHA1: 2a873c7873f46fccee11fa0da26062f5433fa8a4
+SHA256: dd325c21bdc0a4b2d8313d71edd45b4f09c50bad90de52eea52e424a01810e33
+
+Package: libfreerdp-server3-3
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 320
+Depends: libc6 (>= 2.14), libfreerdp3-3 (= 3.34.1-roms4+deb10), libwinpr3-3 (>= 3.33.0)
+Section: libs
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (server library)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library with common server functionality.
+Filename: pool/main/f/freerdp3/libfreerdp-server3-3_3.34.1-roms4+deb10_amd64.deb
+Size: 101612
+MD5sum: b24bc634bc21954f9a66c7d49309cf23
+SHA1: 6bc888ad0cb48fe0e8c67f61c34086c261811a80
+SHA256: 4fe51fc3507a52bde5f4df6b39ff9a423a611848f521ab84b79f0582ac4c93c7
+
+Package: libfreerdp-shadow-subsystem2-2
+Source: freerdp2
+Version: 2.11.8-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 177
+Depends: libc6 (>= 2.4), libfreerdp-shadow2-2 (= 2.11.8-roms1+deb10), libfreerdp2-2 (>= 2.0.0~git20160317.1.75ae3f5+dfsg1), libpam0g (>= 0.99.7.1), libwinpr2-2 (>= 2.4.1+dfsg1), libx11-6, libxdamage1 (>= 1:1.1), libxext6, libxfixes3, libxinerama1, libxtst6
+Breaks: libfreerdp-shadow-subsystem2-2 (<< 2.11.8-roms1+deb10), libfreerdp-shadow2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~)
+Replaces: libfreerdp-shadow-subsystem2-2, libfreerdp-shadow2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: FreeRDP Remote Desktop Protocol shadow subsystem libraries
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shadow subsystem libraries.
+Filename: pool/main/f/freerdp2/libfreerdp-shadow-subsystem2-2_2.11.8-roms1+deb10_amd64.deb
+Size: 48332
+MD5sum: 577a6ec9307a10512c5189052dcd3475
+SHA1: 3e587a60acdf6b830eb81df640e0731322873558
+SHA256: ad8c862be68b79c5da00bc334e58edbed7169b8a611a7bf4374dee066b60b598
+
+Package: libfreerdp-shadow-subsystem2-2
+Source: freerdp2
+Version: 2.11.8-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 177
+Depends: libc6 (>= 2.4), libfreerdp-shadow2-2 (= 2.11.8-roms4+deb10), libfreerdp2-2 (>= 2.0.0~git20160317.1.75ae3f5+dfsg1), libpam0g (>= 0.99.7.1), libwinpr2-2 (>= 2.4.1+dfsg1), libx11-6, libxdamage1 (>= 1:1.1), libxext6, libxfixes3, libxinerama1, libxtst6
+Breaks: libfreerdp-shadow-subsystem2-2 (<< 2.11.8-roms4+deb10), libfreerdp-shadow2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~)
+Replaces: libfreerdp-shadow-subsystem2-2, libfreerdp-shadow2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: FreeRDP Remote Desktop Protocol shadow subsystem libraries
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shadow subsystem libraries.
+Filename: pool/main/f/freerdp2/libfreerdp-shadow-subsystem2-2_2.11.8-roms4+deb10_amd64.deb
+Size: 48324
+MD5sum: 186fc887438c8a407f52744bd5d296d5
+SHA1: 9ae8271a13b348802cc8d6484d0f008dcfd0e949
+SHA256: 77dc97aa0b029b70a8838cc3038d16ce323df8b3e33380c1bffab2b968113df6
+
+Package: libfreerdp-shadow-subsystem3-3
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 54
+Depends: libc6 (>= 2.4), libfreerdp-server3-3 (>= 3.0.0), libfreerdp-shadow3-3 (= 3.34.1-roms1+deb10), libfreerdp3-3 (>= 3.6.2), libice6 (>= 1:1.0.0), libpam0g (>= 0.99.7.1), libsm6, libwinpr-tools3-3 (>= 3.0.0), libwinpr3-3 (>= 3.17.0), libx11-6, libxdamage1 (>= 1:1.1), libxext6, libxfixes3, libxinerama1, libxtst6
+Section: libs
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: FreeRDP Remote Desktop Protocol shadow subsystem libraries
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shadow subsystem libraries.
+Filename: pool/main/f/freerdp3/libfreerdp-shadow-subsystem3-3_3.34.1-roms1+deb10_amd64.deb
+Size: 13468
+MD5sum: 750a80289ede856bdacd66db31aeecc0
+SHA1: 8d4edb6444a82ca2b7e47e1bdeefaf329ba9bb59
+SHA256: faea5a008bd0074518c234145e4fce6122556637d8f56ef1280bbc4bda9a97ca
+
+Package: libfreerdp-shadow-subsystem3-3
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 54
+Depends: libc6 (>= 2.4), libfreerdp-server3-3 (>= 3.0.0), libfreerdp-shadow3-3 (= 3.34.1-roms4+deb10), libfreerdp3-3 (>= 3.6.2), libice6 (>= 1:1.0.0), libpam0g (>= 0.99.7.1), libsm6, libwinpr-tools3-3 (>= 3.0.0), libwinpr3-3 (>= 3.17.0), libx11-6, libxdamage1 (>= 1:1.1), libxext6, libxfixes3, libxinerama1, libxtst6
+Section: libs
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: FreeRDP Remote Desktop Protocol shadow subsystem libraries
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shadow subsystem libraries.
+Filename: pool/main/f/freerdp3/libfreerdp-shadow-subsystem3-3_3.34.1-roms4+deb10_amd64.deb
+Size: 13460
+MD5sum: 3d909f1cf4473e49f8e92e8dd39a42f1
+SHA1: 47f436b64b27d3cd397bb3d4c755e6bcd217feda
+SHA256: c46b425ffa5798614a822512c8cdca4b589cf48f251cd91b68386b874cba253d
+
+Package: libfreerdp-shadow2-2
+Source: freerdp2
+Version: 2.11.8-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 249
+Depends: libc6 (>= 2.14), libfreerdp-server2-2 (= 2.11.8-roms1+deb10), libfreerdp2-2 (>= 2.3.0+dfsg1), libwinpr-tools2-2 (= 2.11.8-roms1+deb10), libwinpr2-2 (>= 2.4.1+dfsg1)
+Breaks: libfreerdp-shadow2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp-shadow2-2 (<< 2.11.8-roms1+deb10)
+Replaces: libfreerdp-shadow2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp-shadow2-2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: FreeRDP Remote Desktop Protocol shadow libraries
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shadow libraries.
+Filename: pool/main/f/freerdp2/libfreerdp-shadow2-2_2.11.8-roms1+deb10_amd64.deb
+Size: 81952
+MD5sum: 6cef0c7bb7d81ff6382492d880fb81f4
+SHA1: c584c8ba8ac3e0e617d30eefbee26238c0064cdd
+SHA256: bca13131d0d4f7d449054c23406f8ddc989975be47aed8e3fe5c34d8655660b8
+
+Package: libfreerdp-shadow2-2
+Source: freerdp2
+Version: 2.11.8-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 249
+Depends: libc6 (>= 2.14), libfreerdp-server2-2 (= 2.11.8-roms4+deb10), libfreerdp2-2 (>= 2.3.0+dfsg1), libwinpr-tools2-2 (= 2.11.8-roms4+deb10), libwinpr2-2 (>= 2.4.1+dfsg1)
+Breaks: libfreerdp-shadow2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp-shadow2-2 (<< 2.11.8-roms4+deb10)
+Replaces: libfreerdp-shadow2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp-shadow2-2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: FreeRDP Remote Desktop Protocol shadow libraries
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shadow libraries.
+Filename: pool/main/f/freerdp2/libfreerdp-shadow2-2_2.11.8-roms4+deb10_amd64.deb
+Size: 81972
+MD5sum: ef7e810d0ecf6d019faa4c53043548dd
+SHA1: 29c43abe5569e9c6d481f4ebd73a742a299bebe4
+SHA256: 69522ef2498542130b4018087b8e34fbff0be63c9846f66ac1e14fe127f40da8
+
+Package: libfreerdp-shadow3-3
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 139
+Depends: libc6 (>= 2.14), libfreerdp-server3-3 (= 3.34.1-roms1+deb10), libfreerdp3-3 (>= 3.34.1-roms1+deb10), libwinpr-tools3-3 (= 3.34.1-roms1+deb10), libwinpr3-3 (>= 3.17.0)
+Section: libs
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: FreeRDP Remote Desktop Protocol shadow libraries
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shadow libraries.
+Filename: pool/main/f/freerdp3/libfreerdp-shadow3-3_3.34.1-roms1+deb10_amd64.deb
+Size: 48312
+MD5sum: cb13bb02bd1b0c532e1ca79f617a054c
+SHA1: 5726f20b8e6e8c6b211291077b3e318da3b5e931
+SHA256: 5866d6cb21770dfb17d415dac7e88117b0a19e05ea1533a5722efb987272cf40
+
+Package: libfreerdp-shadow3-3
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 139
+Depends: libc6 (>= 2.14), libfreerdp-server3-3 (= 3.34.1-roms4+deb10), libfreerdp3-3 (>= 3.34.1-roms4+deb10), libwinpr-tools3-3 (= 3.34.1-roms4+deb10), libwinpr3-3 (>= 3.17.0)
+Section: libs
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: FreeRDP Remote Desktop Protocol shadow libraries
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shadow libraries.
+Filename: pool/main/f/freerdp3/libfreerdp-shadow3-3_3.34.1-roms4+deb10_amd64.deb
+Size: 48468
+MD5sum: 9743efc5c89ce626a83f227ebe8ad12a
+SHA1: 5dd32cf31cd06a55cf6cffafc6a3f0d329c52f50
+SHA256: 7bfc9f3a2ff6076cd0c34a5c9bc71dfef601a36714ef95c9a95aa38ee31fc2a0
+
+Package: libfreerdp2-2
+Source: freerdp2
+Version: 2.11.8-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 1714
+Depends: libavcodec58 (>= 7:4.0), libavutil56 (>= 7:4.0), libc6 (>= 2.28), libgsm1 (>= 1.0.18), libjpeg62-turbo (>= 1.3.1), libopenh264-8 (>= 2.7.0), libssl1.1 (>= 1.1.0), libswresample3 (>= 7:4.0), libswscale5 (>= 7:4.0), libwinpr2-2 (= 2.11.8-roms1+deb10), libx11-6, libxkbfile1
+Suggests: freerdp2-x11
+Breaks: libfreerdp2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp2-2 (<< 2.11.8-roms1+deb10)
+Replaces: libfreerdp2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp2-2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (core library)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library with all core functionality.
+Filename: pool/main/f/freerdp2/libfreerdp2-2_2.11.8-roms1+deb10_amd64.deb
+Size: 566316
+MD5sum: 0ff89752bf19d189893652caa31c28c3
+SHA1: b033e714e3ffa217deeb887bb24e7ecc955c8c81
+SHA256: e68cc8729a311d670caffaf2eb68598a7590a30ba7952e4f2a098f3b50e8d731
+
+Package: libfreerdp2-2
+Source: freerdp2
+Version: 2.11.8-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 1714
+Depends: libavcodec58 (>= 7:4.0), libavutil56 (>= 7:4.0), libc6 (>= 2.28), libgsm1 (>= 1.0.18), libjpeg62-turbo (>= 1.3.1), libopenh264-8 (>= 2.7.0), libssl1.1 (>= 1.1.0), libswresample3 (>= 7:4.0), libswscale5 (>= 7:4.0), libwinpr2-2 (= 2.11.8-roms4+deb10), libx11-6, libxkbfile1
+Suggests: freerdp2-x11
+Breaks: libfreerdp2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp2-2 (<< 2.11.8-roms4+deb10)
+Replaces: libfreerdp2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp2-2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (core library)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library with all core functionality.
+Filename: pool/main/f/freerdp2/libfreerdp2-2_2.11.8-roms4+deb10_amd64.deb
+Size: 565492
+MD5sum: 0fc568feab7b20c5d4ba6150e315fd6a
+SHA1: a3c3aea5aa8303b834349c279de0903dc204eade
+SHA256: 934ee60f75c09e92bf3b9726d960a54dffd8a64c9741dcfa0831ac74774ab6b5
+
+Package: libfreerdp3-3
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 2328
+Depends: libavcodec58 (>= 7:4.0), libavutil56 (>= 7:4.0), libc6 (>= 2.28), libgsm1 (>= 1.0.18), libice6 (>= 1:1.0.0), libopenh264-8 (>= 2.7.0), libopus0 (>= 1.1), libsm6, libssl1.1 (>= 1.1.1), libswresample3 (>= 7:4.0), libswscale5 (>= 7:4.0), libwinpr3-3 (= 3.34.1-roms1+deb10), libx11-6, libxext6, libxkbfile1, zlib1g (>= 1:1.1.4)
+Suggests: freerdp-x11
+Section: libs
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (core library)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library with all core functionality.
+Filename: pool/main/f/freerdp3/libfreerdp3-3_3.34.1-roms1+deb10_amd64.deb
+Size: 790772
+MD5sum: b99654c5034136fadd30e5d1a12d6921
+SHA1: 528c337cb8a39e21f86df1e4f4d10c88fb25f21b
+SHA256: d14fd5f80dedcd455a2432c61af3031f532797315a60e6671c681a271751dfb8
+
+Package: libfreerdp3-3
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 2328
+Depends: libavcodec58 (>= 7:4.0), libavutil56 (>= 7:4.0), libc6 (>= 2.28), libgsm1 (>= 1.0.18), libice6 (>= 1:1.0.0), libopenh264-8 (>= 2.7.0), libopus0 (>= 1.1), libsm6, libssl1.1 (>= 1.1.1), libswresample3 (>= 7:4.0), libswscale5 (>= 7:4.0), libwinpr3-3 (= 3.34.1-roms4+deb10), libx11-6, libxext6, libxkbfile1, zlib1g (>= 1:1.1.4)
+Suggests: freerdp-x11
+Section: libs
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (core library)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library with all core functionality.
+Filename: pool/main/f/freerdp3/libfreerdp3-3_3.34.1-roms4+deb10_amd64.deb
+Size: 790876
+MD5sum: 03d35dbda70f707934c1069b9982f2f3
+SHA1: aac9637540ae73cca582ae0abe3cca1fe2920706
+SHA256: 7fd94b8d17bb97976986bd6db955433b5be30a6b84738a76e042c6c0f9b5e5b4
+
+Package: libopenh264-8
+Source: openh264
+Version: 2.7.0-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 1201
+Depends: libc6 (>= 2.27), libgcc1 (>= 1:3.0), libstdc++6 (>= 5)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.openh264.org
+Description: OpenH264 Video Codec
+ OpenH264 is a codec library which supports H.264 encoding and decoding.
+ It is suitable for use in real time applications such as WebRTC.
+Filename: pool/main/o/openh264/libopenh264-8_2.7.0-roms1+deb10_amd64.deb
+Size: 413592
+MD5sum: 6f2bff316b2e5a1dd7592a4ff6816101
+SHA1: 5b2b63926e814648e677218ec3105ce58e295d2d
+SHA256: 57c9ec2abd511f21725e96873358c3e16ba72ee243ea06ac499017f05779c201
+
+Package: libopenh264-8
+Source: openh264
+Version: 2.7.0-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 1201
+Depends: libc6 (>= 2.27), libgcc1 (>= 1:3.0), libstdc++6 (>= 5)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.openh264.org
+Description: OpenH264 Video Codec
+ OpenH264 is a codec library which supports H.264 encoding and decoding.
+ It is suitable for use in real time applications such as WebRTC.
+Filename: pool/main/o/openh264/libopenh264-8_2.7.0-roms4+deb10_amd64.deb
+Size: 413672
+MD5sum: 29b233164ac1b49762abfde7a12f3efb
+SHA1: bb45297cf4081dc752100f574aa84092ecb2118e
+SHA256: 3e27c847bedaf6711a3f364bb9d230b0b64440e2f9876207ccb9e86c8d672874
+
+Package: libopenh264-dev
+Source: openh264
+Version: 2.7.0-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 1850
+Depends: libopenh264-8 (= 2.7.0-roms1+deb10)
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.openh264.org
+Description: OpenH264 Video Codec - development files
+ OpenH264 is a codec library which supports H.264 encoding and decoding.
+ It is suitable for use in real time applications such as WebRTC.
+ .
+ This package contains the development files.
+Filename: pool/main/o/openh264/libopenh264-dev_2.7.0-roms1+deb10_amd64.deb
+Size: 453916
+MD5sum: bbae723f0b3e634166138c7567cd8fc0
+SHA1: c0597c4db1c997d6eb1e4756a9c352cba9e82f8f
+SHA256: f2c5acd021c6bfc531f1cf940a7016dbec3299460f7a0b76458484561068c990
+
+Package: libopenh264-dev
+Source: openh264
+Version: 2.7.0-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 1850
+Depends: libopenh264-8 (= 2.7.0-roms4+deb10)
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.openh264.org
+Description: OpenH264 Video Codec - development files
+ OpenH264 is a codec library which supports H.264 encoding and decoding.
+ It is suitable for use in real time applications such as WebRTC.
+ .
+ This package contains the development files.
+Filename: pool/main/o/openh264/libopenh264-dev_2.7.0-roms4+deb10_amd64.deb
+Size: 453792
+MD5sum: 7a64e95e02ffee183cdf9706d06cdabd
+SHA1: 31ae021c9d76941752cb5203e4760f09f0ab83bb
+SHA256: 6c9d878a7273180a0e80202cfc0f3f05a0559ac7a25f58e3ff9ceca1a728752c
+
+Package: libpcsclite-dev
+Source: pcsc-lite
+Version: 2.4.1-roms1+deb10
+Architecture: amd64
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 209
+Depends: libpcsclite1 (= 2.4.1-roms1+deb10), libc6 (>= 2.25)
+Recommends: python3
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://pcsclite.apdu.fr/
+Description: Middleware to access a smart card using PC/SC (development files)
+ The purpose of PC/SC Lite is to provide a Windows(R) SCard interface
+ in a very small form factor for communicating to smart cards and
+ smart cards readers.
+ .
+ This package contains the files needed for compiling and linking
+ an application that communicates to any reader available to the
+ PC/SC daemon.
+ .
+ This package also contains the PC/SC spying library: libpcscspy.so
+ See http://ludovicrousseau.blogspot.com/2011/11/pcsc-api-spy-third-try.html
+Filename: pool/main/p/pcsc-lite/libpcsclite-dev_2.4.1-roms1+deb10_amd64.deb
+Size: 78332
+MD5sum: aa873b9cf983dd8f05fc3b4182ea46c8
+SHA1: 63ea5060d53021ea89151157b795e7cc7f466c80
+SHA256: 4c1c7447c37a1261a63c02e8c255d63406d87282cf62c882cef00e39bea7d5e2
+
+Package: libpcsclite-dev
+Source: pcsc-lite
+Version: 2.4.1-roms4+deb10
+Architecture: amd64
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 209
+Depends: libpcsclite1 (= 2.4.1-roms4+deb10), libc6 (>= 2.25)
+Recommends: python3
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://pcsclite.apdu.fr/
+Description: Middleware to access a smart card using PC/SC (development files)
+ The purpose of PC/SC Lite is to provide a Windows(R) SCard interface
+ in a very small form factor for communicating to smart cards and
+ smart cards readers.
+ .
+ This package contains the files needed for compiling and linking
+ an application that communicates to any reader available to the
+ PC/SC daemon.
+ .
+ This package also contains the PC/SC spying library: libpcscspy.so
+ See http://ludovicrousseau.blogspot.com/2011/11/pcsc-api-spy-third-try.html
+Filename: pool/main/p/pcsc-lite/libpcsclite-dev_2.4.1-roms4+deb10_amd64.deb
+Size: 78332
+MD5sum: efb54d187ee29ef02971aa5ff884ccf2
+SHA1: b1244bacc84a420c57cec6b565b21659bc28b413
+SHA256: 5ead476181e4bbc8880a04a732217bc68adde016f42dd803b3d30261d43ea0bd
+
+Package: libpcsclite-dev
+Source: pcsc-lite
+Version: 2.4.1-roms5+deb10
+Architecture: amd64
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 209
+Depends: libpcsclite1 (= 2.4.1-roms5+deb10), libc6 (>= 2.25)
+Recommends: python3
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://pcsclite.apdu.fr/
+Description: Middleware to access a smart card using PC/SC (development files)
+ The purpose of PC/SC Lite is to provide a Windows(R) SCard interface
+ in a very small form factor for communicating to smart cards and
+ smart cards readers.
+ .
+ This package contains the files needed for compiling and linking
+ an application that communicates to any reader available to the
+ PC/SC daemon.
+ .
+ This package also contains the PC/SC spying library: libpcscspy.so
+ See http://ludovicrousseau.blogspot.com/2011/11/pcsc-api-spy-third-try.html
+Filename: pool/main/p/pcsc-lite/libpcsclite-dev_2.4.1-roms5+deb10_amd64.deb
+Size: 78352
+MD5sum: b220abc1ece47fbe787eb35884d93173
+SHA1: bc029d3ba4b43001d1425765a2f9d7d62f59828e
+SHA256: 06dc39e966a40c5aed2669a31b45191532d8f55ecf7d96b829e3f55cee25117f
+
+Package: libpcsclite1
+Source: pcsc-lite
+Version: 2.4.1-roms1+deb10
+Architecture: amd64
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 71
+Depends: libc6 (>= 2.25)
+Suggests: pcscd (= 2.4.1-roms1+deb10)
+Breaks: libpcsclite-dev (<< 2.4.1-roms1+deb10), pcscd (<< 2.4.1-roms1+deb10)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://pcsclite.apdu.fr/
+Description: Middleware to access a smart card using PC/SC (library)
+ The purpose of PC/SC Lite is to provide a Windows(R) SCard interface
+ in a very small form factor for communicating to smartcards and
+ readers.
+ .
+ The PC/SC Lite library is used to connect to the PC/SC daemon from
+ a client application and provide access to the desired reader.
+Filename: pool/main/p/pcsc-lite/libpcsclite1_2.4.1-roms1+deb10_amd64.deb
+Size: 48988
+MD5sum: 1bce90e2d042479559ffc87e35ab7364
+SHA1: c6a68e5198b64b0f99904e537ad9a55137aa59ba
+SHA256: 456727ee362fa89fb722a0e0bfb8d519fbe4ba32ac75eb045f5b7d06e9ff70cf
+
+Package: libpcsclite1
+Source: pcsc-lite
+Version: 2.4.1-roms4+deb10
+Architecture: amd64
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 71
+Depends: libc6 (>= 2.25)
+Suggests: pcscd (= 2.4.1-roms4+deb10)
+Breaks: libpcsclite-dev (<< 2.4.1-roms4+deb10), pcscd (<< 2.4.1-roms4+deb10)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://pcsclite.apdu.fr/
+Description: Middleware to access a smart card using PC/SC (library)
+ The purpose of PC/SC Lite is to provide a Windows(R) SCard interface
+ in a very small form factor for communicating to smartcards and
+ readers.
+ .
+ The PC/SC Lite library is used to connect to the PC/SC daemon from
+ a client application and provide access to the desired reader.
+Filename: pool/main/p/pcsc-lite/libpcsclite1_2.4.1-roms4+deb10_amd64.deb
+Size: 49008
+MD5sum: 0e52cc00fa0b88e77e1d4a4925e544de
+SHA1: 9f7889a56a18668e247c1ca37c16a7fc94f218ca
+SHA256: b14759d21f8173bc962a31f79d9d4a74d1c5f4d658ae02ca304d2d08a3d54ddc
+
+Package: libpcsclite1
+Source: pcsc-lite
+Version: 2.4.1-roms5+deb10
+Architecture: amd64
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 119
+Depends: libc6 (>= 2.25)
+Suggests: pcscd (= 2.4.1-roms5+deb10)
+Breaks: libpcsclite-dev (<< 2.4.1-roms5+deb10), pcscd (<< 2.4.1-roms5+deb10)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://pcsclite.apdu.fr/
+Description: Middleware to access a smart card using PC/SC (library)
+ The purpose of PC/SC Lite is to provide a Windows(R) SCard interface
+ in a very small form factor for communicating to smartcards and
+ readers.
+ .
+ The PC/SC Lite library is used to connect to the PC/SC daemon from
+ a client application and provide access to the desired reader.
+Filename: pool/main/p/pcsc-lite/libpcsclite1_2.4.1-roms5+deb10_amd64.deb
+Size: 63560
+MD5sum: aaa3f638ffa20661afddd9efe298f6af
+SHA1: 17af467902b00dc69df85c6a60086e78f41305d0
+SHA256: 920f3b7b1179d30778fe7bd48404f770435bddb71e26a85d206827816cd50d56
+
+Package: libusb-1.0-0-dev
+Source: libusb-1.0
+Version: 2:1.0.30-roms1+deb10
+Architecture: amd64
+Maintainer: Aurelien Jarno <aurel32@debian.org>
+Installed-Size: 348
+Depends: libusb-1.0-0 (= 2:1.0.30-roms1+deb10)
+Recommends: libusb-1.0-doc
+Section: libdevel
+Multi-Arch: same
+Homepage: http://www.libusb.info
+Description: userspace USB programming library development files
+ Library for programming USB applications without the knowledge
+ of Linux kernel internals.
+ .
+ This package contains what you need for compiling sources that
+ use this library in your own code.
+Filename: pool/main/libu/libusb-1.0/libusb-1.0-0-dev_1.0.30-roms1+deb10_amd64.deb
+Size: 90624
+MD5sum: 65aabaf4909254f6ab0969d7b861646e
+SHA1: ed65132182f30b5bbf6b88c3418cacd14b9602fe
+SHA256: ca57098640d2bdb92e02e4cbaae2ff3bbfa84e317ef1a54b6ba96099722fbf41
+
+Package: libusb-1.0-0-dev
+Source: libusb-1.0
+Version: 2:1.0.30-roms4+deb10
+Architecture: amd64
+Maintainer: Aurelien Jarno <aurel32@debian.org>
+Installed-Size: 348
+Depends: libusb-1.0-0 (= 2:1.0.30-roms4+deb10)
+Recommends: libusb-1.0-doc
+Section: libdevel
+Multi-Arch: same
+Homepage: http://www.libusb.info
+Description: userspace USB programming library development files
+ Library for programming USB applications without the knowledge
+ of Linux kernel internals.
+ .
+ This package contains what you need for compiling sources that
+ use this library in your own code.
+Filename: pool/main/libu/libusb-1.0/libusb-1.0-0-dev_1.0.30-roms4+deb10_amd64.deb
+Size: 90468
+MD5sum: 2c76992e3d8b383e2001aa1ccf4175e8
+SHA1: fef9387c478cec7bbb3f6426e24ce54d4abc24f3
+SHA256: 62c3bc1e7970ad29f09884004c9dd84f0961a39a35f615682c0f3b7fea6f8af9
+
+Package: libusb-1.0-0
+Source: libusb-1.0
+Version: 2:1.0.30-roms1+deb10
+Architecture: amd64
+Maintainer: Aurelien Jarno <aurel32@debian.org>
+Installed-Size: 165
+Depends: libc6 (>= 2.17), libudev1 (>= 183)
+Section: libs
+Multi-Arch: same
+Homepage: http://www.libusb.info
+Description: userspace USB programming library
+ Library for programming USB applications without the knowledge
+ of Linux kernel internals.
+ .
+ This package contains what you need to run programs that use this
+ library.
+Filename: pool/main/libu/libusb-1.0/libusb-1.0-0_1.0.30-roms1+deb10_amd64.deb
+Size: 67476
+MD5sum: f51d946cca34c14f0cefd119ea1759a0
+SHA1: b13d43c10574c05bc24436492f612f75c703d0dc
+SHA256: 08a63622d9aa6b30451d5aa1660ac9c2a2007a1870903ba917a63661e4b8af2b
+
+Package: libusb-1.0-0
+Source: libusb-1.0
+Version: 2:1.0.30-roms4+deb10
+Architecture: amd64
+Maintainer: Aurelien Jarno <aurel32@debian.org>
+Installed-Size: 165
+Depends: libc6 (>= 2.17), libudev1 (>= 183)
+Section: libs
+Multi-Arch: same
+Homepage: http://www.libusb.info
+Description: userspace USB programming library
+ Library for programming USB applications without the knowledge
+ of Linux kernel internals.
+ .
+ This package contains what you need to run programs that use this
+ library.
+Filename: pool/main/libu/libusb-1.0/libusb-1.0-0_1.0.30-roms4+deb10_amd64.deb
+Size: 67448
+MD5sum: 585f508ecdea3766f14e045e4bc3e139
+SHA1: edad165572dd769e9255db99940e80640e1e86d9
+SHA256: a3c64d6ab856bb6720443140a74e6b8b3ed2a22435c8864db2edfda781241231
+
+Package: libusb-1.0-doc
+Source: libusb-1.0
+Version: 2:1.0.30-roms1+deb10
+Architecture: all
+Maintainer: Aurelien Jarno <aurel32@debian.org>
+Installed-Size: 1726
+Section: doc
+Multi-Arch: foreign
+Homepage: http://www.libusb.info
+Description: documentation for userspace USB programming
+ Library for programming USB applications without the knowledge
+ of Linux kernel internals.
+ .
+ This package contains the libusb 1.0 API reference manual in HTML format.
+Filename: pool/main/libu/libusb-1.0/libusb-1.0-doc_1.0.30-roms1+deb10_all.deb
+Size: 204656
+MD5sum: d4b3fc75deb0a4b3bf5f6839812258e2
+SHA1: 5dfc97ad6083f96dce6df4cfd21636401176a25d
+SHA256: 74678fef7c32ae416582a143d76a59da835d08d7fd55ef335073af15aaa8bd91
+
+Package: libusb-1.0-doc
+Source: libusb-1.0
+Version: 2:1.0.30-roms4+deb10
+Architecture: all
+Maintainer: Aurelien Jarno <aurel32@debian.org>
+Installed-Size: 1726
+Section: doc
+Multi-Arch: foreign
+Homepage: http://www.libusb.info
+Description: documentation for userspace USB programming
+ Library for programming USB applications without the knowledge
+ of Linux kernel internals.
+ .
+ This package contains the libusb 1.0 API reference manual in HTML format.
+Filename: pool/main/libu/libusb-1.0/libusb-1.0-doc_1.0.30-roms4+deb10_all.deb
+Size: 204608
+MD5sum: 50602e28e4b43d5484d69846b2bf0ede
+SHA1: bbed5957b278e5f582b540a1631e032dcc123d97
+SHA256: 125527f52a19bdb99abc31fe4f5d9cac40079c6d311c0ef46278c97b2b06096d
+
+Package: libuwac0-0
+Source: freerdp2
+Version: 2.11.8-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 209
+Depends: libc6 (>= 2.28), libfreerdp2-2 (= 2.11.8-roms1+deb10), libwayland-client0 (>= 1.9.91), libwayland-cursor0 (>= 1.0.2), libxkbcommon0 (>= 0.5.0)
+Breaks: libuwac0 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libuwac0-0 (<< 2.11.8-roms1+deb10)
+Replaces: libuwac0 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libuwac0-0
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Using wayland as a client library
+ Using wayland as a client (uwac) is a library to provide common
+ functionality for wayland clients.
+ .
+ This package contains the using wayland as a client library.
+Filename: pool/main/f/freerdp2/libuwac0-0_2.11.8-roms1+deb10_amd64.deb
+Size: 56880
+MD5sum: 6c47ad36a34cad98d02a35f9a3a3ddfc
+SHA1: 314763a2cdc576daa82dee4229bcce6448cb2ebb
+SHA256: c84008578e8e2d24ae5ab664e0fa21aed49deb75fc314b13d48e2954bb7fcdd0
+
+Package: libuwac0-0
+Source: freerdp2
+Version: 2.11.8-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 209
+Depends: libc6 (>= 2.28), libfreerdp2-2 (= 2.11.8-roms4+deb10), libwayland-client0 (>= 1.9.91), libwayland-cursor0 (>= 1.0.2), libxkbcommon0 (>= 0.5.0)
+Breaks: libuwac0 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libuwac0-0 (<< 2.11.8-roms4+deb10)
+Replaces: libuwac0 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libuwac0-0
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Using wayland as a client library
+ Using wayland as a client (uwac) is a library to provide common
+ functionality for wayland clients.
+ .
+ This package contains the using wayland as a client library.
+Filename: pool/main/f/freerdp2/libuwac0-0_2.11.8-roms4+deb10_amd64.deb
+Size: 56932
+MD5sum: 9bb385d3b3088efc486374550dd236dd
+SHA1: 2b7ea2e1fd5b8bb50a5e2f1f117e7918d7ba3e31
+SHA256: 539770a51b3739403b6af7e8e28fdc0048b5980e4d10b63cc1cb710c436c9b40
+
+Package: libuwac0-dev
+Source: freerdp2
+Version: 2.11.8-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 181
+Depends: libuwac0-0 (= 2.11.8-roms1+deb10)
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Using wayland as a client (development files)
+ Using wayland as a client (uwac) is a library to provide common
+ functionality for wayland clients.
+ .
+ This package contains the libuwac development files
+Filename: pool/main/f/freerdp2/libuwac0-dev_2.11.8-roms1+deb10_amd64.deb
+Size: 45520
+MD5sum: b5d0bcd88d6170250271c4275bf47945
+SHA1: 664fbaa6e0fb8192c22781c4451bdd6d220e4b05
+SHA256: 3ba981437c8319126eaa75705ea402eef33d539de6d2faee0570fc02384a34ab
+
+Package: libuwac0-dev
+Source: freerdp2
+Version: 2.11.8-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 181
+Depends: libuwac0-0 (= 2.11.8-roms4+deb10)
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Using wayland as a client (development files)
+ Using wayland as a client (uwac) is a library to provide common
+ functionality for wayland clients.
+ .
+ This package contains the libuwac development files
+Filename: pool/main/f/freerdp2/libuwac0-dev_2.11.8-roms4+deb10_amd64.deb
+Size: 45532
+MD5sum: 6d3b2a561edd9437931a54a67707ac08
+SHA1: f9d9aa8c93e220f4ecc2325b608d4b2da529dc78
+SHA256: 7237468c45c970f8356703e596d2a8cd62f9ff824a5674392fd00640b7ddaf4a
+
+Package: libwinpr-tools2-2
+Source: freerdp2
+Version: 2.11.8-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 180
+Depends: libc6 (>= 2.4), libssl1.1 (>= 1.1.0), libwinpr2-2 (= 2.11.8-roms1+deb10)
+Breaks: libwinpr-tools2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libwinpr-tools2-2 (<< 2.11.8-roms1+deb10)
+Replaces: libwinpr-tools2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libwinpr-tools2-2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime Tools library
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library for Windows Portable Runtime
+ utilities and tools.
+Filename: pool/main/f/freerdp2/libwinpr-tools2-2_2.11.8-roms1+deb10_amd64.deb
+Size: 46936
+MD5sum: aa3e0b70fc49cf09d33beb4eb93805a1
+SHA1: f33c961d8d8b9fecfaca80a2d539c114e0aefdec
+SHA256: 424b86b04e56436e3bdcdd7bcc4c547089905361de065677216024a6230c899e
+
+Package: libwinpr-tools2-2
+Source: freerdp2
+Version: 2.11.8-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 180
+Depends: libc6 (>= 2.4), libssl1.1 (>= 1.1.0), libwinpr2-2 (= 2.11.8-roms4+deb10)
+Breaks: libwinpr-tools2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libwinpr-tools2-2 (<< 2.11.8-roms4+deb10)
+Replaces: libwinpr-tools2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libwinpr-tools2-2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime Tools library
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library for Windows Portable Runtime
+ utilities and tools.
+Filename: pool/main/f/freerdp2/libwinpr-tools2-2_2.11.8-roms4+deb10_amd64.deb
+Size: 46900
+MD5sum: 5630e92c80c0b36755895ae88a1cea0a
+SHA1: bb7b7b45b575cf978ef3640fe2c20893e0c8b839
+SHA256: 86d57852a7fe1dd48dd691d1b15031905395992c19c27c414c45bfa3ca7300b2
+
+Package: libwinpr-tools3-3
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 49
+Depends: libc6 (>= 2.4), libssl1.1 (>= 1.1.1), libwinpr3-3 (= 3.34.1-roms1+deb10)
+Section: libs
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime Tools library
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library for Windows Portable Runtime
+ utilities and tools.
+Filename: pool/main/f/freerdp3/libwinpr-tools3-3_3.34.1-roms1+deb10_amd64.deb
+Size: 10556
+MD5sum: 8cfbcecdef48f3200c5f7e083e3a0074
+SHA1: f1c05973bc5d30c5887d3bd6fa0d3ea8614970fc
+SHA256: 197b03781e3f44b4b3e056400ebe5adcc3d4e24d7506118b18bb4cf04af9657a
+
+Package: libwinpr-tools3-3
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 49
+Depends: libc6 (>= 2.4), libssl1.1 (>= 1.1.1), libwinpr3-3 (= 3.34.1-roms4+deb10)
+Section: libs
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime Tools library
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library for Windows Portable Runtime
+ utilities and tools.
+Filename: pool/main/f/freerdp3/libwinpr-tools3-3_3.34.1-roms4+deb10_amd64.deb
+Size: 10560
+MD5sum: 2a8514cd7b61be9691b8cc7652a1134f
+SHA1: 08a1e8fad0875070889e83f0fdcafd439b8cc2ec
+SHA256: 58c6c7c8fc9d88d3d4aaaefac412d45f05dc87a5b4fa1b7c76b4e19ca613c468
+
+Package: libwinpr2-2
+Source: freerdp2
+Version: 2.11.8-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 1360
+Depends: libc6 (>= 2.28), libicu63 (>= 63.1-1~), libssl1.1 (>= 1.1.0), libsystemd0
+Suggests: freerdp2-x11
+Breaks: libwinpr2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libwinpr2-2 (<< 2.11.8-roms1+deb10)
+Replaces: libwinpr2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libwinpr2-2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime library
+ WinPR is a spin-off project of FreeRDP which aims at providing a portable
+ implementation of important portions of the Windows API. Just like FreeRDP,
+ WinPR is released under the Apache license. Unlike Wine, WinPR does not provide
+ binary compatibility, and does not require applications to be built for
+ Windows. Instead, WinPR provides API compatibility for applications targeting
+ non-Windows environments. When on Windows, the original native API is being
+ used instead of the equivalent WinPR implementation, without having to modify
+ the code using it.
+ .
+ This package contains the WinPR shared library.
+Filename: pool/main/f/freerdp2/libwinpr2-2_2.11.8-roms1+deb10_amd64.deb
+Size: 356920
+MD5sum: a6027a555ff2a7bf10ba5e1ab89c6f16
+SHA1: 11957ae8398529478028d583640503f9061fe1e9
+SHA256: 2ee697b5ec73d3fd90378d48c7d7092f0808c52bb133354b29422f65500747d7
+
+Package: libwinpr2-2
+Source: freerdp2
+Version: 2.11.8-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 1360
+Depends: libc6 (>= 2.28), libicu63 (>= 63.1-1~), libssl1.1 (>= 1.1.0), libsystemd0
+Suggests: freerdp2-x11
+Breaks: libwinpr2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libwinpr2-2 (<< 2.11.8-roms4+deb10)
+Replaces: libwinpr2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libwinpr2-2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime library
+ WinPR is a spin-off project of FreeRDP which aims at providing a portable
+ implementation of important portions of the Windows API. Just like FreeRDP,
+ WinPR is released under the Apache license. Unlike Wine, WinPR does not provide
+ binary compatibility, and does not require applications to be built for
+ Windows. Instead, WinPR provides API compatibility for applications targeting
+ non-Windows environments. When on Windows, the original native API is being
+ used instead of the equivalent WinPR implementation, without having to modify
+ the code using it.
+ .
+ This package contains the WinPR shared library.
+Filename: pool/main/f/freerdp2/libwinpr2-2_2.11.8-roms4+deb10_amd64.deb
+Size: 356616
+MD5sum: 70589d57023f25d26ac970dc9d7d117e
+SHA1: ff2aec6be1fa6fe77a850b6b8ef06b2af1f3b8e5
+SHA256: dde1b3b8f5c7638620d98ab892964bf4f6f711567fa615c4ffca5db0fb498393
+
+Package: libwinpr2-dev
+Source: freerdp2
+Version: 2.11.8-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 1132
+Depends: libssl-dev, libwinpr-tools2-2 (= 2.11.8-roms1+deb10), libwinpr2-2 (= 2.11.8-roms1+deb10)
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime library (development files)
+ WinPR is a spin-off project of FreeRDP which aims at providing a portable
+ implementation of important portions of the Windows API. Just like FreeRDP,
+ WinPR is released under the Apache license. Unlike Wine, WinPR does not provide
+ binary compatibility, and does not require applications to be built for
+ Windows. Instead, WinPR provides API compatibility for applications targeting
+ non-Windows environments. When on Windows, the original native API is being
+ used instead of the equivalent WinPR implementation, without having to modify
+ the code using it.
+ .
+ This package contains the WinPR development files.
+Filename: pool/main/f/freerdp2/libwinpr2-dev_2.11.8-roms1+deb10_amd64.deb
+Size: 179572
+MD5sum: 92fbd4ac0089c6defc7744846dbfc598
+SHA1: fbebb0c7c0dfbc5042d0a19d8d763bf8fed5f70c
+SHA256: 39981be33e36857607146ecd3a6413aa9d643a377779d7ed7e20a2dfef44be7e
+
+Package: libwinpr2-dev
+Source: freerdp2
+Version: 2.11.8-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 1132
+Depends: libssl-dev, libwinpr-tools2-2 (= 2.11.8-roms4+deb10), libwinpr2-2 (= 2.11.8-roms4+deb10)
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime library (development files)
+ WinPR is a spin-off project of FreeRDP which aims at providing a portable
+ implementation of important portions of the Windows API. Just like FreeRDP,
+ WinPR is released under the Apache license. Unlike Wine, WinPR does not provide
+ binary compatibility, and does not require applications to be built for
+ Windows. Instead, WinPR provides API compatibility for applications targeting
+ non-Windows environments. When on Windows, the original native API is being
+ used instead of the equivalent WinPR implementation, without having to modify
+ the code using it.
+ .
+ This package contains the WinPR development files.
+Filename: pool/main/f/freerdp2/libwinpr2-dev_2.11.8-roms4+deb10_amd64.deb
+Size: 179496
+MD5sum: 176e8d42e0b13872a84d0164fccd7836
+SHA1: 210706ced928447f27bc2e0910031cbcf15dd45e
+SHA256: 20149277ef1c12a9fd0c9e5649ecb6ca0ef435b84cb7eb27d0e2d1d2de448053
+
+Package: libwinpr3-3
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 1624
+Depends: libc6 (>= 2.28), libcjson1 (>= 1.7.5), libcom-err2 (>= 1.43.9), libgcc1 (>= 1:3.3), libicu63 (>= 63.1-1~), libjpeg62-turbo (>= 1.3.1), libk5crypto3 (>= 1.8+dfsg), libkrb5-3 (>= 1.15~beta1), libpng16-16 (>= 1.6.2-1), libssl1.1 (>= 1.1.0), libsystemd0, libwebp6 (>= 0.5.1), zlib1g (>= 1:1.1.4)
+Suggests: freerdp-x11
+Replaces: libwinpr2-2, libwinpr2-2t64
+Section: libs
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime library
+ WinPR is a spin-off project of FreeRDP which aims at providing a portable
+ implementation of important portions of the Windows API. Just like FreeRDP,
+ WinPR is released under the Apache license. Unlike Wine, WinPR does not provide
+ binary compatibility, and does not require applications to be built for
+ Windows. Instead, WinPR provides API compatibility for applications targeting
+ non-Windows environments. When on Windows, the original native API is being
+ used instead of the equivalent WinPR implementation, without having to modify
+ the code using it.
+ .
+ This package contains the WinPR shared library.
+Filename: pool/main/f/freerdp3/libwinpr3-3_3.34.1-roms1+deb10_amd64.deb
+Size: 469396
+MD5sum: dca1bb5533f6f9b472c75a1c83ccae4d
+SHA1: 740202b94bdb9a4310204f376677cce8d7aab009
+SHA256: ace4ae92face11e0c3f2a7765999d81cb5f12dd7a49868cb91aea6ee051b6afb
+
+Package: libwinpr3-3
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 1624
+Depends: libc6 (>= 2.28), libcjson1 (>= 1.7.5), libcom-err2 (>= 1.43.9), libgcc1 (>= 1:3.3), libicu63 (>= 63.1-1~), libjpeg62-turbo (>= 1.3.1), libk5crypto3 (>= 1.8+dfsg), libkrb5-3 (>= 1.15~beta1), libpng16-16 (>= 1.6.2-1), libssl1.1 (>= 1.1.0), libsystemd0, libwebp6 (>= 0.5.1), zlib1g (>= 1:1.1.4)
+Suggests: freerdp-x11
+Replaces: libwinpr2-2, libwinpr2-2t64
+Section: libs
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime library
+ WinPR is a spin-off project of FreeRDP which aims at providing a portable
+ implementation of important portions of the Windows API. Just like FreeRDP,
+ WinPR is released under the Apache license. Unlike Wine, WinPR does not provide
+ binary compatibility, and does not require applications to be built for
+ Windows. Instead, WinPR provides API compatibility for applications targeting
+ non-Windows environments. When on Windows, the original native API is being
+ used instead of the equivalent WinPR implementation, without having to modify
+ the code using it.
+ .
+ This package contains the WinPR shared library.
+Filename: pool/main/f/freerdp3/libwinpr3-3_3.34.1-roms4+deb10_amd64.deb
+Size: 468984
+MD5sum: 488c578888be3fa07645ba102dfc651c
+SHA1: 4dcebf6896c4a2c0375eb652c12a72e029b04a7e
+SHA256: 8aa661bd8d32bf3a30bca8d68f436371c1f33bbbc8d6156392469bd3b1aaf982
+
+Package: libwinpr3-dev
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 1237
+Depends: libssl-dev, libjson-c-dev, libwinpr-tools3-3 (= 3.34.1-roms1+deb10), libwinpr3-3 (= 3.34.1-roms1+deb10)
+Section: libdevel
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime library (development files)
+ WinPR is a spin-off project of FreeRDP which aims at providing a portable
+ implementation of important portions of the Windows API. Just like FreeRDP,
+ WinPR is released under the Apache license. Unlike Wine, WinPR does not provide
+ binary compatibility, and does not require applications to be built for
+ Windows. Instead, WinPR provides API compatibility for applications targeting
+ non-Windows environments. When on Windows, the original native API is being
+ used instead of the equivalent WinPR implementation, without having to modify
+ the code using it.
+ .
+ This package contains the WinPR development files.
+Filename: pool/main/f/freerdp3/libwinpr3-dev_3.34.1-roms1+deb10_amd64.deb
+Size: 165680
+MD5sum: 44ecd9aa561dbdecf975701dd6703c72
+SHA1: ae6fe6eadce3c26384dbb16d8e1bb0ef5227dc28
+SHA256: cd91cecbda090259f3c20839b3f5528d70e0c02b8e967926475fc021c9ba046c
+
+Package: libwinpr3-dev
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 1237
+Depends: libssl-dev, libjson-c-dev, libwinpr-tools3-3 (= 3.34.1-roms4+deb10), libwinpr3-3 (= 3.34.1-roms4+deb10)
+Section: libdevel
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime library (development files)
+ WinPR is a spin-off project of FreeRDP which aims at providing a portable
+ implementation of important portions of the Windows API. Just like FreeRDP,
+ WinPR is released under the Apache license. Unlike Wine, WinPR does not provide
+ binary compatibility, and does not require applications to be built for
+ Windows. Instead, WinPR provides API compatibility for applications targeting
+ non-Windows environments. When on Windows, the original native API is being
+ used instead of the equivalent WinPR implementation, without having to modify
+ the code using it.
+ .
+ This package contains the WinPR development files.
+Filename: pool/main/f/freerdp3/libwinpr3-dev_3.34.1-roms4+deb10_amd64.deb
+Size: 165724
+MD5sum: 3f2ae7dc8e743ecce90390e0c1543840
+SHA1: 355cc750a0d266f4afd2c5a8ede26845c81d97d6
+SHA256: 919cb257003b61a63fb3af9c22dd9c2c6357a7e3533f00239096c290643dd0e7
+
+Package: pcsc-tools
+Version: 1.7.5-roms1+deb10
+Architecture: amd64
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 875
+Depends: libc6 (>= 2.4), libpcsclite1 (>= 1.3.0), libpcsc-perl, libintl-perl
+Recommends: libgtk3-perl
+Section: utils
+Homepage: https://pcsc-tools.apdu.fr/
+Description: Some tools to use with smart cards and PC/SC
+ This archive contains some tools useful for a PC/SC user. The tools
+ provided are:
+ .
+ pcsc_scan(1) scans available smart card readers and print detected
+ events: card insertion with ATR, card removal;
+ .
+ ATR_analysis(1) analyses a smart card ATR (Answer To Reset)
+ .
+ scriptor(1) Perl script to send commands to a smart card using a
+ batch file or stdin;
+ .
+ gscriptor(1) the same idea as scriptor.pl(1) but with Perl-Gtk GUI.
+Filename: pool/main/p/pcsc-tools/pcsc-tools_1.7.5-roms1+deb10_amd64.deb
+Size: 309596
+MD5sum: c6892b9b71a76397d36a38b0702da827
+SHA1: dde17b5b9797a1af475cceb9ea1736894293ce2b
+SHA256: 11474704e12ec4c37b366fe7c265de6d145d8214162aa19e819db54d242928c6
+
+Package: pcsc-tools
+Version: 1.7.5-roms4+deb10
+Architecture: amd64
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 875
+Depends: libc6 (>= 2.4), libpcsclite1 (>= 1.3.0), libpcsc-perl, libintl-perl
+Recommends: libgtk3-perl
+Section: utils
+Homepage: https://pcsc-tools.apdu.fr/
+Description: Some tools to use with smart cards and PC/SC
+ This archive contains some tools useful for a PC/SC user. The tools
+ provided are:
+ .
+ pcsc_scan(1) scans available smart card readers and print detected
+ events: card insertion with ATR, card removal;
+ .
+ ATR_analysis(1) analyses a smart card ATR (Answer To Reset)
+ .
+ scriptor(1) Perl script to send commands to a smart card using a
+ batch file or stdin;
+ .
+ gscriptor(1) the same idea as scriptor.pl(1) but with Perl-Gtk GUI.
+Filename: pool/main/p/pcsc-tools/pcsc-tools_1.7.5-roms4+deb10_amd64.deb
+Size: 309560
+MD5sum: 1edb1b2b821bbaf9d6e69a26704d1138
+SHA1: b1403f3eed796160171b3ca26e3489d3b9163a82
+SHA256: 34a905e7711823585db6580c5e1e2549cef4f2588dab002e32892a2b2a91d187
+
+Package: pcscd
+Source: pcsc-lite
+Version: 2.4.1-roms1+deb10
+Architecture: amd64
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 206
+Pre-Depends: init-system-helpers (>= 1.54~)
+Depends: libccid | pcsc-ifd-handler, libc6 (>= 2.25), libsystemd0, libudev1 (>= 183), libpcsclite1 (= 2.4.1-roms1+deb10)
+Suggests: systemd
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://pcsclite.apdu.fr/
+Description: Middleware to access a smart card using PC/SC (daemon side)
+ The purpose of PC/SC Lite is to provide a Windows(R) SCard interface
+ in a very small form factor for communicating to smart cards and
+ smart cards readers.
+ .
+ The PC/SC daemon is used to dynamically allocate/deallocate reader
+ drivers at runtime and manage connections to the readers.
+Filename: pool/main/p/pcsc-lite/pcscd_2.4.1-roms1+deb10_amd64.deb
+Size: 102444
+MD5sum: 3c010619418b73bb41f4ad3fce78539b
+SHA1: 4d3540120d10f2e65ca01b2bc53f4d0711a1ef81
+SHA256: 563bfa4e075005b63c84fb3223134ec8e8a1803c701383ed7338c154bb7ddf46
+
+Package: pcscd
+Source: pcsc-lite
+Version: 2.4.1-roms4+deb10
+Architecture: amd64
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 206
+Pre-Depends: init-system-helpers (>= 1.54~)
+Depends: libccid | pcsc-ifd-handler, libc6 (>= 2.25), libsystemd0, libudev1 (>= 183), libpcsclite1 (= 2.4.1-roms4+deb10)
+Suggests: systemd
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://pcsclite.apdu.fr/
+Description: Middleware to access a smart card using PC/SC (daemon side)
+ The purpose of PC/SC Lite is to provide a Windows(R) SCard interface
+ in a very small form factor for communicating to smart cards and
+ smart cards readers.
+ .
+ The PC/SC daemon is used to dynamically allocate/deallocate reader
+ drivers at runtime and manage connections to the readers.
+Filename: pool/main/p/pcsc-lite/pcscd_2.4.1-roms4+deb10_amd64.deb
+Size: 102460
+MD5sum: 67a8bdbb0e7e1e44f5e361d9195e2ba9
+SHA1: 6df5f87ab1b689527f8d15259b7f545fcc7c256b
+SHA256: 8a7934be3b42527c8c95589107eda477a8ec324f097533edcdeeebccd0ff2791
+
+Package: pcscd
+Source: pcsc-lite
+Version: 2.4.1-roms5+deb10
+Architecture: amd64
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 210
+Pre-Depends: init-system-helpers (>= 1.54~)
+Depends: libccid | pcsc-ifd-handler, libc6 (>= 2.25), libsystemd0, libudev1 (>= 183), libpcsclite1 (= 2.4.1-roms5+deb10)
+Suggests: systemd
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://pcsclite.apdu.fr/
+Description: Middleware to access a smart card using PC/SC (daemon side)
+ The purpose of PC/SC Lite is to provide a Windows(R) SCard interface
+ in a very small form factor for communicating to smart cards and
+ smart cards readers.
+ .
+ The PC/SC daemon is used to dynamically allocate/deallocate reader
+ drivers at runtime and manage connections to the readers.
+Filename: pool/main/p/pcsc-lite/pcscd_2.4.1-roms5+deb10_amd64.deb
+Size: 102732
+MD5sum: 847a166258e5b9edd3b1c0bec4b53cb6
+SHA1: c82642b0f395da224c8f5285c9ff36629f0b480a
+SHA256: 6a0d9082095167df6c7df746beb727231183cffdeec5efdaa37bfaf723c35411
+
+Package: remmina-common
+Source: remmina
+Version: 1.4.44-roms1+deb10
+Architecture: all
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 5120
+Recommends: remmina
+Section: x11
+Multi-Arch: foreign
+Homepage: https://www.remmina.org/
+Description: Common files for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the common files.
+Filename: pool/main/r/remmina/remmina-common_1.4.44-roms1+deb10_all.deb
+Size: 823880
+MD5sum: 86eed8270a1459f46c490c2835ef48b9
+SHA1: 5a8f37b2eb1db51cec0fbab76501a2c9e1b35fd6
+SHA256: b8c64a89d0d5b5717a27703ed1c9e15e2a8dbe57f0a9a91df9db39eefa416567
+
+Package: remmina-common
+Source: remmina
+Version: 1.4.44-roms4+deb10
+Architecture: all
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 5120
+Recommends: remmina
+Section: x11
+Multi-Arch: foreign
+Homepage: https://www.remmina.org/
+Description: Common files for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the common files.
+Filename: pool/main/r/remmina/remmina-common_1.4.44-roms4+deb10_all.deb
+Size: 823100
+MD5sum: 0913a9a1dd6cf509b5dc30e26db24b5f
+SHA1: a4e383eb7fddf5aa0845b5b8f29d59264ae659cd
+SHA256: fd52369bebc5ac127e71e24dcc545d79efc120e371892a5baba8793cf81e28d9
+
+Package: remmina-dev
+Source: remmina
+Version: 1.4.44-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 67
+Depends: remmina (= 1.4.44-roms1+deb10)
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: Headers for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the development headers for Remmina, to develop
+ new plugins.
+Filename: pool/main/r/remmina/remmina-dev_1.4.44-roms1+deb10_amd64.deb
+Size: 24428
+MD5sum: a212c702405db9f698f12793822b1373
+SHA1: 4724c1d8d2140798b778c1451446a4634f24fb7e
+SHA256: 865bc0cd3fd136e7a1bb63f69be5bf45e4b4c2d6647fb0fea8461a4c282b9b57
+
+Package: remmina-dev
+Source: remmina
+Version: 1.4.44-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 67
+Depends: remmina (= 1.4.44-roms4+deb10)
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: Headers for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the development headers for Remmina, to develop
+ new plugins.
+Filename: pool/main/r/remmina/remmina-dev_1.4.44-roms4+deb10_amd64.deb
+Size: 24428
+MD5sum: 49bd940ba633dd667505adc4b0b6dfa7
+SHA1: 0dc11e469c747993ad3b701a5fcea0132718cf93
+SHA256: f13ba614b0eb035f9929039268293a1fbee09cb8e0b9950400b87fd4fd0b2e95
+
+Package: remmina-plugin-exec
+Source: remmina
+Version: 1.4.44-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 57
+Depends: remmina (= 1.4.44-roms1+deb10), libc6 (>= 2.4), libcairo2 (>= 1.2.4), libgdk-pixbuf2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.28.0), libgtk-3-0 (>= 3.0.0), libpango-1.0-0 (>= 1.14.0), libwayland-client0 (>= 1.0.2)
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: EXEC plugin for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the EXEC plugin for Remmina.
+Filename: pool/main/r/remmina/remmina-plugin-exec_1.4.44-roms1+deb10_amd64.deb
+Size: 24496
+MD5sum: a66062129044fbb4fb7b657d71c32adb
+SHA1: 17d40f22ee90fee54582923d5d751b4edaa6d9b6
+SHA256: 4db7f94d84dc373ad799d2c6fb3504709c4365bc179709a01849411c0bf757f1
+
+Package: remmina-plugin-exec
+Source: remmina
+Version: 1.4.44-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 57
+Depends: remmina (= 1.4.44-roms4+deb10), libc6 (>= 2.4), libcairo2 (>= 1.2.4), libgdk-pixbuf2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.28.0), libgtk-3-0 (>= 3.0.0), libpango-1.0-0 (>= 1.14.0), libwayland-client0 (>= 1.0.2)
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: EXEC plugin for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the EXEC plugin for Remmina.
+Filename: pool/main/r/remmina/remmina-plugin-exec_1.4.44-roms4+deb10_amd64.deb
+Size: 24496
+MD5sum: 7be198d82d7ca9e0151431e592d70958
+SHA1: 4896c8c2d75e6e2134449cfe266e7dcc26be28eb
+SHA256: 614ca18e2defe3e9b0211ac04d6b285565e268c92512ba17cfa4b08af7a5696c
+
+Package: remmina-plugin-kiosk
+Source: remmina
+Version: 1.4.44-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 41
+Depends: remmina (= 1.4.44-roms1+deb10)
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: Kiosk plugin for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the Kiosk plugin for Remmina.
+Filename: pool/main/r/remmina/remmina-plugin-kiosk_1.4.44-roms1+deb10_amd64.deb
+Size: 20700
+MD5sum: 7524b2489a7594fc8842df01fb40a43d
+SHA1: 550decd14b1e0a9a3d27b0c2f5069d776eabe598
+SHA256: 0a32465fabc0fdd85aead138e0bcdb92948ceb7fc0c1787ced2d62bd455aa95e
+
+Package: remmina-plugin-kiosk
+Source: remmina
+Version: 1.4.44-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 41
+Depends: remmina (= 1.4.44-roms4+deb10)
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: Kiosk plugin for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the Kiosk plugin for Remmina.
+Filename: pool/main/r/remmina/remmina-plugin-kiosk_1.4.44-roms4+deb10_amd64.deb
+Size: 20692
+MD5sum: 2d0621f1ae5f1808f2a72630c0fd57c7
+SHA1: 2e952e537af354adeab01d38a152174ce12ac085
+SHA256: 7bcb2827da2dd2a117f36b55184e26f5cb22d7575abd7ac0c102b6c2b9a5107a
+
+Package: remmina-plugin-kwallet
+Source: remmina
+Version: 1.4.44-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 53
+Depends: remmina (= 1.4.44-roms1+deb10), libc6 (>= 2.4), libgcc1 (>= 1:3.0), libglib2.0-0 (>= 2.31.8), libkf5wallet-bin, libkf5wallet5 (>= 4.96.0), libqt5core5a (>= 5.11.0~rc1), libqt5gui5 (>= 5.0.2), libstdc++6 (>= 4.1.1)
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: KWallet plugin for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the KWallet plugin for Remmina, which
+ allows one to store and retrieve passwords using the KDE wallet.
+Filename: pool/main/r/remmina/remmina-plugin-kwallet_1.4.44-roms1+deb10_amd64.deb
+Size: 24224
+MD5sum: e8f6a3aa5e7baa71ac7b1075630ba789
+SHA1: 1145d05c931d170151a8c7bd5d702f6185000548
+SHA256: befdda725026e5944530058ed4a5ac66e8c173dc679af3b78cca2c07bade8c42
+
+Package: remmina-plugin-kwallet
+Source: remmina
+Version: 1.4.44-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 53
+Depends: remmina (= 1.4.44-roms4+deb10), libc6 (>= 2.4), libgcc1 (>= 1:3.0), libglib2.0-0 (>= 2.31.8), libkf5wallet-bin, libkf5wallet5 (>= 4.96.0), libqt5core5a (>= 5.11.0~rc1), libqt5gui5 (>= 5.0.2), libstdc++6 (>= 4.1.1)
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: KWallet plugin for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the KWallet plugin for Remmina, which
+ allows one to store and retrieve passwords using the KDE wallet.
+Filename: pool/main/r/remmina/remmina-plugin-kwallet_1.4.44-roms4+deb10_amd64.deb
+Size: 24220
+MD5sum: b81bde373bb5ee29083fd085c7456782
+SHA1: 79662e3f7fc76d6b0f52098087b04c85032b3447
+SHA256: 9903f4eaf42610a590536f72114d803aa18195c8a9bec1c50ecd06ac3406f7cc
+
+Package: remmina-plugin-python
+Source: remmina
+Version: 1.4.44-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 107
+Depends: remmina (= 1.4.44-roms1+deb10), libc6 (>= 2.14), libcairo2 (>= 1.2.4), libgdk-pixbuf2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.16.0), libgtk-3-0 (>= 3.0.0), libpango-1.0-0 (>= 1.14.0), libpython3.7 (>= 3.7.0), libwayland-client0 (>= 1.0.2)
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: Python support for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the Python API, it can be used to run and
+ develop plugins for Remmina in Python.
+Filename: pool/main/r/remmina/remmina-plugin-python_1.4.44-roms1+deb10_amd64.deb
+Size: 39576
+MD5sum: 364487504a023a6b5755b80e793e4db0
+SHA1: d782584380a49110c71f4bdef2d3c6762423d937
+SHA256: 5a490c1c0115405131e9eb8f579475db4b5ad4de6929e6a7aeb9210860339ca9
+
+Package: remmina-plugin-python
+Source: remmina
+Version: 1.4.44-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 107
+Depends: remmina (= 1.4.44-roms4+deb10), libc6 (>= 2.14), libcairo2 (>= 1.2.4), libgdk-pixbuf2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.16.0), libgtk-3-0 (>= 3.0.0), libpango-1.0-0 (>= 1.14.0), libpython3.7 (>= 3.7.0), libwayland-client0 (>= 1.0.2)
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: Python support for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the Python API, it can be used to run and
+ develop plugins for Remmina in Python.
+Filename: pool/main/r/remmina/remmina-plugin-python_1.4.44-roms4+deb10_amd64.deb
+Size: 39604
+MD5sum: 1c302ad865ab434046ca3b19803cd865
+SHA1: c3c29fe0569fc93a731daf79dd534c323d24e794
+SHA256: 816114a2395db654c1f7dd7e1ab0c7ea5691b3219c11643749d78353479481cf
+
+Package: remmina-plugin-rdp
+Source: remmina
+Version: 1.4.44-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 212
+Depends: remmina (= 1.4.44-roms1+deb10), libc6 (>= 2.14), libcairo2 (>= 1.6.0), libcups2 (>= 1.6.0), libfreerdp-client3-3 (>= 3.0.0), libfreerdp3-3 (>= 3.11.1), libgdk-pixbuf2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.41.1), libgtk-3-0 (>= 3.19.12), libpango-1.0-0 (>= 1.14.0), libsoup2.4-1 (>= 2.4.0), libwayland-client0 (>= 1.0.2), libwebkit2gtk-4.0-37 (>= 2.19.1), libwinpr3-3 (>= 3.17.0)
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: RDP plugin for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the RDP plugin for Remmina.
+Filename: pool/main/r/remmina/remmina-plugin-rdp_1.4.44-roms1+deb10_amd64.deb
+Size: 76124
+MD5sum: d2367ba17ed6565ab6584292e00dd7c6
+SHA1: b5cd8d4b5a710f52549eb71cdc9f7c202a2aece2
+SHA256: bf3865f5c4c4b4738fc32dc191c1e6259e36f5940c955d5c3cfa3deacdb07a3c
+
+Package: remmina-plugin-rdp
+Source: remmina
+Version: 1.4.44-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 212
+Depends: remmina (= 1.4.44-roms4+deb10), libc6 (>= 2.14), libcairo2 (>= 1.6.0), libcups2 (>= 1.6.0), libfreerdp-client3-3 (>= 3.0.0), libfreerdp3-3 (>= 3.11.1), libgdk-pixbuf2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.41.1), libgtk-3-0 (>= 3.19.12), libpango-1.0-0 (>= 1.14.0), libsoup2.4-1 (>= 2.4.0), libwayland-client0 (>= 1.0.2), libwebkit2gtk-4.0-37 (>= 2.19.1), libwinpr3-3 (>= 3.17.0)
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: RDP plugin for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the RDP plugin for Remmina.
+Filename: pool/main/r/remmina/remmina-plugin-rdp_1.4.44-roms4+deb10_amd64.deb
+Size: 76128
+MD5sum: f973c610e61be38a2d9a2944512b323f
+SHA1: 84938d990820b3ff0771ac5653a942f3052a9fdb
+SHA256: 1754a793f7eed3997addc6d46e94d1359e01f40b3432aa2567148b4acb1faa42
+
+Package: remmina-plugin-secret
+Source: remmina
+Version: 1.4.44-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 53
+Depends: remmina (= 1.4.44-roms1+deb10), libc6 (>= 2.4), libcairo2 (>= 1.2.4), libgdk-pixbuf2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.16.0), libgtk-3-0 (>= 3.0.0), libpango-1.0-0 (>= 1.14.0), libsecret-1-0 (>= 0.7), libwayland-client0 (>= 1.0.2)
+Breaks: remmina-plugin-gnome
+Replaces: remmina-plugin-gnome
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: Secret plugin for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the secret plugin for Remmina, which
+ allows one to store and retrieve passwords from GNOME Keyring
+ or KWallet.
+Filename: pool/main/r/remmina/remmina-plugin-secret_1.4.44-roms1+deb10_amd64.deb
+Size: 23204
+MD5sum: 580cf6969370637c3d93ca549082171c
+SHA1: 3fde13bdba2a2b5b180adf8bd95529e53de1acd3
+SHA256: 8eefbb888dfe8af9f0432d19c5630cf1c096cd00de2acbf880edf0f8914c98de
+
+Package: remmina-plugin-secret
+Source: remmina
+Version: 1.4.44-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 53
+Depends: remmina (= 1.4.44-roms4+deb10), libc6 (>= 2.4), libcairo2 (>= 1.2.4), libgdk-pixbuf2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.16.0), libgtk-3-0 (>= 3.0.0), libpango-1.0-0 (>= 1.14.0), libsecret-1-0 (>= 0.7), libwayland-client0 (>= 1.0.2)
+Breaks: remmina-plugin-gnome
+Replaces: remmina-plugin-gnome
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: Secret plugin for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the secret plugin for Remmina, which
+ allows one to store and retrieve passwords from GNOME Keyring
+ or KWallet.
+Filename: pool/main/r/remmina/remmina-plugin-secret_1.4.44-roms4+deb10_amd64.deb
+Size: 23208
+MD5sum: f5c10afdaee23bad0feec354f47faf19
+SHA1: 9313ab36a2962529e3188c43bcf4cb7b71e9fc8a
+SHA256: bfb3627cc37786e670e4d12c7bcf10910b33962fd67c588fb3efc8a752b174b5
+
+Package: remmina-plugin-spice
+Source: remmina
+Version: 1.4.44-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 85
+Depends: remmina (= 1.4.44-roms1+deb10), libc6 (>= 2.14), libcairo2 (>= 1.2.4), libgdk-pixbuf2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.39.4), libgtk-3-0 (>= 3.9.12), libpango-1.0-0 (>= 1.14.0), libspice-client-glib-2.0-8 (>= 0.35), libspice-client-gtk-3.0-5 (>= 0.32), libwayland-client0 (>= 1.0.2)
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: Spice plugin for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the Spice plugin for Remmina.
+Filename: pool/main/r/remmina/remmina-plugin-spice_1.4.44-roms1+deb10_amd64.deb
+Size: 33372
+MD5sum: 5e24f4e8ff4a90a43c0e02f8d0551731
+SHA1: 6afa40b8f18dbc45f321eda593b7ee92a1a2a567
+SHA256: 7cdc699b8d7e2cea052e68998c660323e2589fe0d6ad49f8e2a789835f4ed68d
+
+Package: remmina-plugin-spice
+Source: remmina
+Version: 1.4.44-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 85
+Depends: remmina (= 1.4.44-roms4+deb10), libc6 (>= 2.14), libcairo2 (>= 1.2.4), libgdk-pixbuf2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.39.4), libgtk-3-0 (>= 3.9.12), libpango-1.0-0 (>= 1.14.0), libspice-client-glib-2.0-8 (>= 0.35), libspice-client-gtk-3.0-5 (>= 0.32), libwayland-client0 (>= 1.0.2)
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: Spice plugin for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the Spice plugin for Remmina.
+Filename: pool/main/r/remmina/remmina-plugin-spice_1.4.44-roms4+deb10_amd64.deb
+Size: 33348
+MD5sum: 1c77c447752742b08ac92eae507b2bfc
+SHA1: 8f4aa33b373878921eaae6c164082be4db3da722
+SHA256: e19ddc045f65801672f656c043c86e1af6e2b3ae4e4bf2cfb04f6270c02df03f
+
+Package: remmina-plugin-vnc
+Source: remmina
+Version: 1.4.44-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 94
+Depends: remmina (= 1.4.44-roms1+deb10), libc6 (>= 2.15), libcairo2 (>= 1.6.0), libgdk-pixbuf2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.26.0), libgtk-3-0 (>= 3.9.12), libpango-1.0-0 (>= 1.14.0), libvncclient1 (>= 0.9.10), libvncserver1 (>= 0.9.10), libwayland-client0 (>= 1.0.2)
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: VNC plugin for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the VNC plugin for Remmina.
+Filename: pool/main/r/remmina/remmina-plugin-vnc_1.4.44-roms1+deb10_amd64.deb
+Size: 37576
+MD5sum: 142bd2b4f215d2274f1749d53779aa53
+SHA1: 46c8e719480aa31b73b810f69ea04167f60e899f
+SHA256: 04f177a3a7c13c10678622fa722585700e2900509533a82e0dc0e05da38fbe66
+
+Package: remmina-plugin-vnc
+Source: remmina
+Version: 1.4.44-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 94
+Depends: remmina (= 1.4.44-roms4+deb10), libc6 (>= 2.15), libcairo2 (>= 1.6.0), libgdk-pixbuf2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.26.0), libgtk-3-0 (>= 3.9.12), libpango-1.0-0 (>= 1.14.0), libvncclient1 (>= 0.9.10), libvncserver1 (>= 0.9.10), libwayland-client0 (>= 1.0.2)
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: VNC plugin for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the VNC plugin for Remmina.
+Filename: pool/main/r/remmina/remmina-plugin-vnc_1.4.44-roms4+deb10_amd64.deb
+Size: 37608
+MD5sum: d81873d5203e5a408ba0c9a20b003107
+SHA1: e1dc0f0c4fbb9336c789fe827865b0751ad5789e
+SHA256: fe81d14e393bf1c78e7e998c12f1791edb0db875ee19bc1d06318bb6a698d827
+
+Package: remmina-plugin-www
+Source: remmina
+Version: 1.4.44-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 77
+Depends: remmina (= 1.4.44-roms1+deb10), libc6 (>= 2.4), libcairo2 (>= 1.2.4), libgdk-pixbuf2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.41.2), libgtk-3-0 (>= 3.0.0), libpango-1.0-0 (>= 1.14.0), libsoup2.4-1 (>= 2.4.0), libwayland-client0 (>= 1.0.2), libwebkit2gtk-4.0-37 (>= 2.31.1)
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: WWW plugin for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, EXEC and SSH are supported.
+ .
+ This package contains the WWW plugin for Remmina, used to open
+ Web based consoles.
+Filename: pool/main/r/remmina/remmina-plugin-www_1.4.44-roms1+deb10_amd64.deb
+Size: 29988
+MD5sum: 6d6407288a0a7d7acdd57bd8c39ccb27
+SHA1: c9af992fad69c613232883b00924e9627d7d2db1
+SHA256: d867e5c798d26b3618b85f36d692427af6cce19a61bd0ca3b87147d511f41473
+
+Package: remmina-plugin-www
+Source: remmina
+Version: 1.4.44-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 77
+Depends: remmina (= 1.4.44-roms4+deb10), libc6 (>= 2.4), libcairo2 (>= 1.2.4), libgdk-pixbuf2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.41.2), libgtk-3-0 (>= 3.0.0), libpango-1.0-0 (>= 1.14.0), libsoup2.4-1 (>= 2.4.0), libwayland-client0 (>= 1.0.2), libwebkit2gtk-4.0-37 (>= 2.31.1)
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: WWW plugin for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, EXEC and SSH are supported.
+ .
+ This package contains the WWW plugin for Remmina, used to open
+ Web based consoles.
+Filename: pool/main/r/remmina/remmina-plugin-www_1.4.44-roms4+deb10_amd64.deb
+Size: 29992
+MD5sum: 119c737629e20c333ea0616ab8883a94
+SHA1: fa5658ca0c658e099abaef50bc3d55ccb9385c0f
+SHA256: f777330bcc8c872d5a2e38eac6838c04cf8e5f62465c55e0317b75aeddf69e29
+
+Package: remmina-plugin-x2go
+Source: remmina
+Version: 1.4.44-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 105
+Depends: pyhoca-cli, remmina (= 1.4.44-roms1+deb10), libc6 (>= 2.4), libcairo2 (>= 1.2.4), libgdk-pixbuf2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.31.8), libgtk-3-0 (>= 3.0.0), libpango-1.0-0 (>= 1.14.0), libssh-4 (>= 0.8.1), libwayland-client0 (>= 1.0.2), libx11-6
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: X2Go plugin for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the X2Go plugin for Remmina.
+Filename: pool/main/r/remmina/remmina-plugin-x2go_1.4.44-roms1+deb10_amd64.deb
+Size: 42700
+MD5sum: d7e4669ac584bf318bb83410bb0f650c
+SHA1: 3b02cb339d279e6c51ddbbd926f6543343f6bc7a
+SHA256: c1c374a507905da3ac1fb572997dd31370498087d59342b3a1a884eb687f966a
+
+Package: remmina-plugin-x2go
+Source: remmina
+Version: 1.4.44-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 105
+Depends: pyhoca-cli, remmina (= 1.4.44-roms4+deb10), libc6 (>= 2.4), libcairo2 (>= 1.2.4), libgdk-pixbuf2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.31.8), libgtk-3-0 (>= 3.0.0), libpango-1.0-0 (>= 1.14.0), libssh-4 (>= 0.8.1), libwayland-client0 (>= 1.0.2), libx11-6
+Section: x11
+Multi-Arch: same
+Homepage: https://www.remmina.org/
+Description: X2Go plugin for Remmina
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+ .
+ This package contains the X2Go plugin for Remmina.
+Filename: pool/main/r/remmina/remmina-plugin-x2go_1.4.44-roms4+deb10_amd64.deb
+Size: 42700
+MD5sum: b252c469822a1130ae12bf45fde80a76
+SHA1: 4d0ef6b376d97e96d72b8c569b6c16ca4d0a055c
+SHA256: 863005d2544ea3c5f054d2fccf2a99095613bb255377eeac138c6c6e978b255b
+
+Package: remmina
+Version: 1.4.44-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 1082
+Depends: default-dbus-session-bus | dbus-session-bus, remmina-common (= 1.4.44-roms1+deb10), libavahi-client3 (>= 0.6.16), libavahi-common3 (>= 0.6.16), libavahi-ui-gtk3-0 (>= 0.6.30), libayatana-appindicator3-1 (>= 0.4.90), libc6 (>= 2.15), libcairo2 (>= 1.6.0), libcurl4 (>= 7.16.2), libgcrypt20 (>= 1.8.0), libgdk-pixbuf2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.55.1), libgtk-3-0 (>= 3.21.5), libjson-glib-1.0-0 (>= 1.2.0), libpango-1.0-0 (>= 1.14.0), libsodium23 (>= 1.0.10), libssh-4 (>= 0.8.1), libssl1.1 (>= 1.1.0), libvte-2.91-0 (>= 0.51.90), libwayland-client0 (>= 1.0.2)
+Recommends: remmina-plugin-rdp, remmina-plugin-secret, remmina-plugin-vnc
+Suggests: remmina-plugin-exec, remmina-plugin-kwallet, remmina-plugin-python, remmina-plugin-spice, remmina-plugin-www, remmina-plugin-x2go
+Section: x11
+Multi-Arch: foreign
+Homepage: https://www.remmina.org/
+Description: GTK+ Remote Desktop Client
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+Filename: pool/main/r/remmina/remmina_1.4.44-roms1+deb10_amd64.deb
+Size: 281408
+MD5sum: 5e61f45fdef848992dfc34fb919af03f
+SHA1: 5c5372ffecfb26f29fc53acda2a5043bfa743114
+SHA256: 1de1146767a78c48846a0462b950f3af1e29833f2f797012c005de21ef36597d
+
+Package: remmina
+Version: 1.4.44-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 1082
+Depends: default-dbus-session-bus | dbus-session-bus, remmina-common (= 1.4.44-roms4+deb10), libavahi-client3 (>= 0.6.16), libavahi-common3 (>= 0.6.16), libavahi-ui-gtk3-0 (>= 0.6.30), libayatana-appindicator3-1 (>= 0.4.90), libc6 (>= 2.15), libcairo2 (>= 1.6.0), libcurl4 (>= 7.16.2), libgcrypt20 (>= 1.8.0), libgdk-pixbuf2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.55.1), libgtk-3-0 (>= 3.21.5), libjson-glib-1.0-0 (>= 1.2.0), libpango-1.0-0 (>= 1.14.0), libsodium23 (>= 1.0.10), libssh-4 (>= 0.8.1), libssl1.1 (>= 1.1.0), libvte-2.91-0 (>= 0.51.90), libwayland-client0 (>= 1.0.2)
+Recommends: remmina-plugin-rdp, remmina-plugin-secret, remmina-plugin-vnc
+Suggests: remmina-plugin-exec, remmina-plugin-kwallet, remmina-plugin-python, remmina-plugin-spice, remmina-plugin-www, remmina-plugin-x2go
+Section: x11
+Multi-Arch: foreign
+Homepage: https://www.remmina.org/
+Description: GTK+ Remote Desktop Client
+ Remmina is a remote desktop client written in GTK+, aiming to be
+ useful for system administrators and travellers, who need to work
+ with lots of remote computers in front of either large monitors or
+ tiny netbooks.
+ .
+ Remmina supports multiple network protocols in an integrated and
+ consistent user interface.
+ .
+ Currently RDP, VNC, SPICE, WWW, X2Go, EXEC and SSH are supported.
+Filename: pool/main/r/remmina/remmina_1.4.44-roms4+deb10_amd64.deb
+Size: 281588
+MD5sum: 6f94527ae8de000f3a00d6c52ed807fe
+SHA1: 525b32597cadd1113b3434a3e3738ab35782cbfe
+SHA256: a61cd92a499cf97f2bca136d5bb0c36d888f18d78ba3598ca5378ef3f5539fa6
+
+Package: tusbd-dkms
+Source: usb-redirector
+Version: 3.13-roms1+deb10
+Architecture: all
+Maintainer: raspberry-roms CI <raspberry-roms@users.noreply.github.com>
+Installed-Size: 1074
+Depends: dkms
+Provides: tusbd-modules
+Section: non-free/net
+Priority: optional
+Homepage: https://www.incentivespro.com/usb-redirector-linux.html
+Description: module noyau tusbd de USB Redirector (source DKMS)
+ Source GPL du module tusbd, compilé par DKMS pour chaque noyau installé,
+ en mode serveur (VHCI=n STUB=y). Les en-têtes du noyau (linux-headers-*)
+ sont nécessaires à la compilation.
+Filename: pool/main/u/usb-redirector/tusbd-dkms_3.13-roms1+deb10_all.deb
+Size: 91964
+MD5sum: 72ac1bb53182764128aa57e08bc3ce48
+SHA1: 33d7cfdb5382ea37e5be401df0fe4a718c07e4bb
+SHA256: f59ce9609c1f959fd2fb9eb3587b3af90809a3d769db067e58f0ce96b2f601de
+
+Package: tusbd-dkms
+Source: usb-redirector
+Version: 3.13-roms4+deb10
+Architecture: all
+Maintainer: raspberry-roms CI <raspberry-roms@users.noreply.github.com>
+Installed-Size: 1074
+Depends: dkms
+Provides: tusbd-modules
+Section: non-free/net
+Priority: optional
+Homepage: https://www.incentivespro.com/usb-redirector-linux.html
+Description: module noyau tusbd de USB Redirector (source DKMS)
+ Source GPL du module tusbd, compilé par DKMS pour chaque noyau installé,
+ en mode serveur (VHCI=n STUB=y). Les en-têtes du noyau (linux-headers-*)
+ sont nécessaires à la compilation.
+Filename: pool/main/u/usb-redirector/tusbd-dkms_3.13-roms4+deb10_all.deb
+Size: 91896
+MD5sum: 67130ee3a9daa41ea847adcc83fcb611
+SHA1: af5a81f66607c4c00789e65eb7c8bc64ccde5a31
+SHA256: 0e25d145519beebdc24f1a1acedcb4b786ea6ee2e33bb8886d64964044a0b25c
+
+Package: tusbd-modules-4.19.0-27-amd64
+Source: tusbd-modules-amd64
+Version: 3.13+4.19+105+deb10u22-roms1+deb10
+Architecture: amd64
+Maintainer: raspberry-roms CI <raspberry-roms@users.noreply.github.com>
+Installed-Size: 224
+Depends: linux-image-4.19.0-27-amd64
+Provides: tusbd-modules
+Section: kernel
+Priority: optional
+Homepage: https://www.incentivespro.com/usb-redirector-linux.html
+Description: module tusbd de USB Redirector pour Linux 4.19.0-27-amd64
+ Module noyau tusbd de USB Redirector for Linux 3.13, précompilé pour le
+ noyau 4.19.0-27-amd64 (en-têtes 4.19+105+deb10u22), en mode serveur. Tant qu'il est installé,
+ tusbd-dkms ne compile pas tusbd pour ce noyau ; tusbd-dkms reste le repli
+ pour les autres noyaux, et pour celui-ci si ce paquet est retiré.
+Filename: pool/main/t/tusbd-modules-amd64/tusbd-modules-4.19.0-27-amd64_3.13+4.19+105+deb10u22-roms1+deb10_amd64.deb
+Size: 32600
+MD5sum: fea76be8128b9a911662dead417032af
+SHA1: b150096f1ce53013a04eaf58fbec03cf65837da2
+SHA256: b6094c23d4f3f25649c8d5c544d54f2ae8c7f86ab9ca22052bc5b95f0d1d1f49
+
+Package: tusbd-modules-amd64
+Version: 3.13+4.19+105+deb10u22-roms1+deb10
+Architecture: amd64
+Maintainer: raspberry-roms CI <raspberry-roms@users.noreply.github.com>
+Installed-Size: 24
+Depends: tusbd-modules-4.19.0-27-amd64 (= 3.13+4.19+105+deb10u22-roms1+deb10)
+Section: kernel
+Priority: optional
+Homepage: https://www.incentivespro.com/usb-redirector-linux.html
+Description: module tusbd de USB Redirector pour le dernier noyau amd64
+ Méta-paquet : installe le module tusbd précompilé pour le dernier noyau
+ amd64 (debian), actuellement 4.19.0-27-amd64, et suit les noyaux suivants (comme
+ linux-image-amd64).
+Filename: pool/main/t/tusbd-modules-amd64/tusbd-modules-amd64_3.13+4.19+105+deb10u22-roms1+deb10_amd64.deb
+Size: 1360
+MD5sum: 392e253fb020ba3b60f12f466854a415
+SHA1: 7cda98e44664694e0edfbe6e0aefeb083daa2f94
+SHA256: c06f3c06a4fd7381f796ea64ee0da433d6ebc34562b0b40684ce29985748f31c
+
+Package: usb-redirector
+Version: 3.13-roms1+deb10
+Architecture: amd64
+Maintainer: raspberry-roms CI <raspberry-roms@users.noreply.github.com>
+Installed-Size: 2298
+Depends: libc6 (>= 2.7), libgcc1 (>= 1:3.0), libstdc++6 (>= 4.6), psmisc, kmod, tusbd-dkms (= 3.13-roms1+deb10) | tusbd-modules
+Section: non-free/net
+Priority: optional
+Homepage: https://www.incentivespro.com/usb-redirector-linux.html
+Description: USB Redirector for Linux (Incentives Pro), mode serveur
+ Partage des périphériques USB du poste vers la session RDP (canal usbrdr
+ de FreeRDP 2, client USB Redirector sous Windows).
+ .
+ Programmes usbsrv et usbsrvd (usbsrvd = usbsrvd-srv, mode serveur), unité
+ systemd usbsrvd.service (port TCP 32032, partage manuel).
+ Logiciel propriétaire d'Incentives Pro (voir /usr/share/doc/usb-redirector).
+Filename: pool/main/u/usb-redirector/usb-redirector_3.13-roms1+deb10_amd64.deb
+Size: 357684
+MD5sum: 30b73b28364e680f2de993983e956f21
+SHA1: 953bb6f2eed10192d1f9d65d820d644a4196686b
+SHA256: e021f118968cfe1942264e1053c59eb974daa1d3d73696436073660b420f234a
+
+Package: usb-redirector
+Version: 3.13-roms4+deb10
+Architecture: amd64
+Maintainer: raspberry-roms CI <raspberry-roms@users.noreply.github.com>
+Installed-Size: 2298
+Depends: libc6 (>= 2.7), libgcc1 (>= 1:3.0), libstdc++6 (>= 4.6), psmisc, kmod, tusbd-dkms (= 3.13-roms4+deb10) | tusbd-modules
+Section: non-free/net
+Priority: optional
+Homepage: https://www.incentivespro.com/usb-redirector-linux.html
+Description: USB Redirector for Linux (Incentives Pro), mode serveur
+ Partage des périphériques USB du poste vers la session RDP (canal usbrdr
+ de FreeRDP 2, client USB Redirector sous Windows).
+ .
+ Programmes usbsrv et usbsrvd (usbsrvd = usbsrvd-srv, mode serveur), unité
+ systemd usbsrvd.service (port TCP 32032, partage manuel).
+ Logiciel propriétaire d'Incentives Pro (voir /usr/share/doc/usb-redirector).
+Filename: pool/main/u/usb-redirector/usb-redirector_3.13-roms4+deb10_amd64.deb
+Size: 357988
+MD5sum: 82e61088a0634223af948e2a51314aac
+SHA1: b9ea8f35a87302dae033f328792d6a2141372c93
+SHA256: 2be46b79d016e3586b2479ab29248cfd47f7659058bdc5b3118ec7d6da35762f
+
+Package: winpr-utils
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 46
+Depends: libc6 (>= 2.4), libwinpr-tools3-3 (= 3.34.1-roms1+deb10), libwinpr3-3 (>= 3.0.0)
+Section: utils
+Multi-Arch: foreign
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime library command line utilities
+ WinPR is a spin-off project of FreeRDP which aims at providing a portable
+ implementation of important portions of the Windows API. Just like FreeRDP,
+ WinPR is released under the Apache license. Unlike Wine, WinPR does not provide
+ binary compatibility, and does not require applications to be built for
+ Windows. Instead, WinPR provides API compatibility for applications targeting
+ non-Windows environments. When on Windows, the original native API is being
+ used instead of the equivalent WinPR implementation, without having to modify
+ the code using it.
+ .
+ This package contains WinPR command line utils (winpr-hash, winpr-makecert).
+Filename: pool/main/f/freerdp3/winpr-utils_3.34.1-roms1+deb10_amd64.deb
+Size: 7580
+MD5sum: 5c20acb82556dae66981a005769db000
+SHA1: 28682d9a4ed90317eec9c2581aa0acadc22dba1c
+SHA256: 52e4be689ffffee4e02b79b51b683a189ea465b800d875abebe6262636cb9c5b
+
+Package: winpr-utils
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: amd64
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 46
+Depends: libc6 (>= 2.4), libwinpr-tools3-3 (= 3.34.1-roms4+deb10), libwinpr3-3 (>= 3.0.0)
+Section: utils
+Multi-Arch: foreign
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime library command line utilities
+ WinPR is a spin-off project of FreeRDP which aims at providing a portable
+ implementation of important portions of the Windows API. Just like FreeRDP,
+ WinPR is released under the Apache license. Unlike Wine, WinPR does not provide
+ binary compatibility, and does not require applications to be built for
+ Windows. Instead, WinPR provides API compatibility for applications targeting
+ non-Windows environments. When on Windows, the original native API is being
+ used instead of the equivalent WinPR implementation, without having to modify
+ the code using it.
+ .
+ This package contains WinPR command line utils (winpr-hash, winpr-makecert).
+Filename: pool/main/f/freerdp3/winpr-utils_3.34.1-roms4+deb10_amd64.deb
+Size: 7592
+MD5sum: 9717af6bcf9f701badc94e9d0be61163
+SHA1: b630629eaa67096b02f54741ec518d21916ac0fa
+SHA256: d69c2079138bf9fbc6cab8345819a240391814989933e4eff6dca8bca5125008
+
+Package: winpr3-utils
+Source: freerdp3
+Version: 3.34.1-roms1+deb10
+Architecture: all
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 220
+Depends: winpr-utils
+Section: oldlibs
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime library command line utilities (transitional package)
+ This package provides compatibility links for transition from winpr3-utils
+ to winpr-utils.
+Filename: pool/main/f/freerdp3/winpr3-utils_3.34.1-roms1+deb10_all.deb
+Size: 98360
+MD5sum: a53b9230835cd3ec5201b4350b0ed41c
+SHA1: 9203370eaa4f21eb39812a71a5b567e02f3b92e4
+SHA256: 57c2b0b79984e8c245b133d0e1857335f06d4a41de4c27a156747588bf3d8245
+
+Package: winpr3-utils
+Source: freerdp3
+Version: 3.34.1-roms4+deb10
+Architecture: all
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 220
+Depends: winpr-utils
+Section: oldlibs
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime library command line utilities (transitional package)
+ This package provides compatibility links for transition from winpr3-utils
+ to winpr-utils.
+Filename: pool/main/f/freerdp3/winpr3-utils_3.34.1-roms4+deb10_all.deb
+Size: 98340
+MD5sum: c5660586f786c9059364058d0f68cf3e
+SHA1: 35c1d39dc3ab5403b7bd69428f7529beb7ed2898
+SHA256: cc964d05607824302c82237b5e4a9400d139da41649b9b73202dfaa53f553d58
