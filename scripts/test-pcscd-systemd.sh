@@ -6,7 +6,8 @@
 #
 #   bash scripts/test-pcscd-systemd.sh <distribution> <plateforme docker> <image>   (sur l'hôte)
 #
-# Limites : sous QEMU (armhf), seccomp n'est pas émulé, le filtre d'appels n'est donc pas vérifié ;
+# Limites : sous QEMU (armhf), seccomp n'est pas émulé, le filtre d'appels n'est donc pas vérifié, et
+# systemd 257 (trixie) n'y crée pas les espaces de noms du service (statut 226) : test sans isolation ;
 # systemd de jessie et stretch (215, 232) ne démarre pas dans un conteneur sur un hôte en cgroup v2 :
 # avertissement seulement pour ces cas.
 set -eu
@@ -74,10 +75,30 @@ case ${1:-} in
     systemctl restart pcscd.socket
   }
   restart_socket || { journal; fail "pcscd.socket ne démarre pas"; }
+  arret() {
+    cat /tmp/pcsc_scan.log; journal; systemctl status --no-pager pcscd.service || true
+    fail "pcscd.service arrêté après la connexion d'un client$1 (Result=$(st Result), code $(st ExecMainCode), statut $(st ExecMainStatus) ; 31 = SIGSYS : appel système interdit par SystemCallFilter ; 226 : espaces de noms)"
+  }
   # activation par le socket
   if ! clients; then
-    cat /tmp/pcsc_scan.log; journal
-    fail "pcscd.service arrêté après la connexion d'un client (Result=$(st Result), code $(st ExecMainCode), statut $(st ExecMainStatus) ; 31 = SIGSYS : appel système interdit par SystemCallFilter)"
+    # QEMU (armhf) : systemd 257 (trixie) n'y crée pas les espaces de noms du bac à sable (ProtectSystem,
+    # PrivateTmp…), pcscd ne démarre pas (statut 226, EXIT_NAMESPACE), alors que la même unité passe
+    # en natif (amd64, arm64) : test refait sans isolation de montage, le reste est vérifié
+    if [ "$(st ExecMainStatus)" = 226 ] && [ "$(dpkg --print-architecture)" = armhf ]; then
+      echo "::warning::QEMU : espaces de noms de pcscd.service non créés (statut 226), test refait sans isolation de montage"
+      d=/run/systemd/system/pcscd.service.d
+      mkdir -p "$d"
+      printf '%s\n' '[Service]' PrivateTmp=no PrivateDevices=no PrivateUsers=no PrivateNetwork=no PrivateIPC=no \
+        PrivateMounts=no ProtectSystem=no ProtectHome=no ProtectKernelTunables=no ProtectKernelModules=no \
+        ProtectKernelLogs=no ProtectControlGroups=no ProtectClock=no ProtectHostname=no ProtectProc=default \
+        ProcSubset=all ReadWritePaths= ReadOnlyPaths= InaccessiblePaths= NoExecPaths= ExecPaths= \
+        > "$d/qemu-sans-namespace.conf"
+      systemctl daemon-reload
+      restart_socket || { journal; fail "pcscd.socket ne démarre pas"; }
+      clients || arret " (sans isolation de montage)"
+    else
+      arret ""
+    fi
   fi
   cat /tmp/pcsc_scan.log
   # réponse selon la version de pcsc-tools : « Scanning present readers », « No reader found »…
