@@ -50,17 +50,30 @@ case ${1:-} in
   ok "pcscd.service chargé par systemd"
   systemctl stop pcscd.service > /dev/null 2>&1 || true
   systemctl restart pcscd.socket || { journal; fail "pcscd.socket ne démarre pas"; }
-  # activation par le socket : premier client (aucun lecteur dans le conteneur), puis un second
-  for i in 1 2; do
-    timeout 20 pcsc_scan -r > /tmp/pcsc_scan.log 2>&1 || true
-    sleep 2
-    if [ "$(st ActiveState)" != active ]; then
-      cat /tmp/pcsc_scan.log; journal
-      fail "pcscd.service arrêté après la connexion d'un client $i (Result=$(st Result), code $(st ExecMainCode), statut $(st ExecMainStatus) ; 31 = SIGSYS : appel système interdit par SystemCallFilter)"
-    fi
-  done
+  # deux clients (aucun lecteur dans le conteneur) ; échec si pcscd ne reste pas actif
+  clients() {
+    local i
+    for i in 1 2; do
+      timeout 20 pcsc_scan -r > /tmp/pcsc_scan.log 2>&1 || true
+      sleep 2
+      [ "$(st ActiveState)" = active ] || return 1
+    done
+  }
+  restart_socket() {
+    systemctl stop pcscd.service > /dev/null 2>&1 || true
+    systemctl reset-failed pcscd.service pcscd.socket > /dev/null 2>&1 || true
+    systemctl restart pcscd.socket
+  }
+  restart_socket || { journal; fail "pcscd.socket ne démarre pas"; }
+  # activation par le socket
+  if ! clients; then
+    cat /tmp/pcsc_scan.log; journal
+    fail "pcscd.service arrêté après la connexion d'un client (Result=$(st Result), code $(st ExecMainCode), statut $(st ExecMainStatus) ; 31 = SIGSYS : appel système interdit par SystemCallFilter)"
+  fi
   cat /tmp/pcsc_scan.log
-  grep -q 'Scanning present readers' /tmp/pcsc_scan.log || { journal; fail "pcsc_scan -r : pas de réponse de pcscd sous systemd"; }
+  # réponse selon la version de pcsc-tools : « Scanning present readers », « No reader found »…
+  ! grep -q 'SCardEstablishContext' /tmp/pcsc_scan.log && grep -qi 'reader' /tmp/pcsc_scan.log \
+    || { journal; fail "pcsc_scan -r : pas de réponse de pcscd sous systemd"; }
   ok "pcscd.service démarré par le socket, toujours actif après deux clients (PID $(st MainPID))"
   if journalctl -b --no-pager 2> /dev/null | grep -qE 'pcscd.*(SIGSYS|status=31/SYS)|comm="pcscd".*sig=31'; then
     journal; fail "pcscd : appel système interdit dans le journal"
@@ -69,6 +82,31 @@ case ${1:-} in
   sleep 2
   [ "$(st ActiveState)" = active ] || { journal; fail "pcscd.service ne redémarre pas"; }
   ok "pcscd.service redémarre"
+
+  # Contre-épreuve (GLib < 2.76) : sched_setattr de nouveau interdit par un drop-in, pcscd doit être
+  # tué par SIGSYS ; sinon le test ne reproduit plus la panne qu'il surveille (avertissement)
+  frag=$(st FragmentPath)
+  if grep -q '^SystemCallFilter=sched_setattr' "$frag"; then
+    if [ "$(dpkg --print-architecture)" = armhf ]; then
+      echo "::notice::contre-épreuve sched_setattr non faite (QEMU : seccomp non émulé)"
+    else
+      d=/run/systemd/system/pcscd.service.d
+      mkdir -p "$d"
+      printf '[Service]\nSystemCallFilter=~sched_setattr\n' > "$d/contre-epreuve.conf"
+      systemctl daemon-reload
+      restart_socket
+      if clients; then
+        echo "::warning::contre-épreuve : pcscd reste actif avec sched_setattr interdit, le test ne reproduit pas la panne de seccomp"
+      elif [ "$(st ExecMainStatus)" = 31 ]; then
+        ok "contre-épreuve : sched_setattr interdit → pcscd tué par SIGSYS (panne reproduite, la correction est nécessaire)"
+      else
+        echo "::warning::contre-épreuve : pcscd arrêté sans SIGSYS (Result=$(st Result), statut $(st ExecMainStatus))"
+      fi
+      rm -f "$d/contre-epreuve.conf"
+      systemctl daemon-reload
+      restart_socket
+    fi
+  fi
   exit 0
   ;;
 esac

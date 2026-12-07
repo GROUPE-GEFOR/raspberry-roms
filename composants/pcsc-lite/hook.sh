@@ -88,3 +88,29 @@ if [ -n "$sd" ] && dpkg --compare-versions "$sd" lt 256 && grep -q '^u!' etc/pcs
   echo "::notice::systemd $sd sur $DIST : « u! » remplacé par « u » dans pcscd-sysusers.conf"
   sed -i 's/^u!/u/' etc/pcscd-sysusers.conf
 fi
+
+# Donneur 1.x (jessie à buster) : pcscd 2.x tourne sous le compte pcscd (User= de pcscd.service,
+# SocketUser= de pcscd.socket), que ce packaging ne crée pas (dh_installsysusers n'existe pas avant
+# debhelper 13) : sans lui, pcscd.socket ne démarre pas (« Failed to resolve user pcscd »).
+# Fichier sysusers.d installé, compte créé par le postinst, avant le démarrage du socket (#DEBHELPER#).
+if grep -q '^User=pcscd' etc/pcscd.service.in && [ -f etc/pcscd-sysusers.conf ] \
+   && ! grep -qs sysusers debian/rules debian/pcscd.install debian/pcscd.postinst; then
+  [ ! -f debian/pcscd.postinst ] || die "debian/pcscd.postinst du donneur : création du compte pcscd à revoir"
+  echo "::notice::pcscd : compte système pcscd créé par le postinst (donneur sans sysusers)"
+  mkdir -p debian/roms-sysusers
+  cp etc/pcscd-sysusers.conf debian/roms-sysusers/pcscd.conf
+  echo "debian/roms-sysusers/pcscd.conf usr/lib/sysusers.d" >> debian/pcscd.install
+  cat > debian/pcscd.postinst << 'EOF'
+#!/bin/sh
+set -e
+# compte système pcscd (User= de pcscd.service, SocketUser= de pcscd.socket) (raspberry-roms)
+if [ "$1" = configure ] && ! getent passwd pcscd > /dev/null; then
+  if command -v systemd-sysusers > /dev/null; then
+    systemd-sysusers pcscd.conf
+  elif command -v adduser > /dev/null; then
+    adduser --quiet --system --group --no-create-home --home /nonexistent --gecos "PC/SC Smart Card Daemon" pcscd
+  fi
+fi
+#DEBHELPER#
+EOF
+fi

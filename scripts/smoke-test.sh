@@ -122,6 +122,11 @@ if has pcscd; then
     ! grep -nE '@[A-Za-z_]+@' "$u" || fail "$u garde un marqueur @...@ non remplacé"
   done
   ok "pcscd.service et pcscd.socket sans marqueur @...@"
+  # compte du service (User=, SocketUser=) créé à l'installation
+  for usr in $(sed -n -E 's/^(User|SocketUser)=//p' "$unit" "${unit%.service}.socket" | sort -u); do
+    getent passwd "$usr" > /dev/null || fail "compte $usr (pcscd.service, pcscd.socket) absent après l'installation"
+    ok "compte $usr présent"
+  done
   # libpcsclite.so.1 (pcsc-lite 2.x) n'est qu'un relais : la bibliothèque qu'il charge doit être installée
   lib=$(ls /usr/lib/*/libpcsclite.so.1 /lib/*/libpcsclite.so.1 2> /dev/null | head -1)
   [ -n "$lib" ] || fail "libpcsclite.so.1 absente"
@@ -143,7 +148,9 @@ if has pcscd; then
     timeout 20 pcsc_scan -r > /tmp/pcsc_scan.log 2>&1 || true
     cat /tmp/pcsc_scan.log
     ! grep -qiE 'loading .*failed|libpcsclite_real' /tmp/pcsc_scan.log || fail "pcsc_scan : libpcsclite ne charge pas sa bibliothèque"
-    grep -q 'Scanning present readers' /tmp/pcsc_scan.log || { cat /tmp/pcscd.log; fail "pcsc_scan -r : pas de réponse de pcscd"; }
+    # réponse selon la version de pcsc-tools : « Scanning present readers », « No reader found »…
+    ! grep -q 'SCardEstablishContext' /tmp/pcsc_scan.log && grep -qiE 'reader' /tmp/pcsc_scan.log \
+      || { cat /tmp/pcscd.log; fail "pcsc_scan -r : pas de réponse de pcscd"; }
     ok "pcsc_scan joint pcscd"
   fi
   kill %1 || true
