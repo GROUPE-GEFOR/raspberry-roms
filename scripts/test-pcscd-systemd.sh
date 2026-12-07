@@ -7,7 +7,8 @@
 #   bash scripts/test-pcscd-systemd.sh <distribution> <plateforme docker> <image>   (sur l'hôte)
 #
 # Limites : sous QEMU (armhf), seccomp n'est pas émulé, le filtre d'appels n'est donc pas vérifié, et
-# systemd 257 (trixie) n'y crée pas les espaces de noms du service (statut 226) : test sans isolation ;
+# systemd 257 (trixie) n'y crée pas les espaces de noms du service (statut 226) et polkit 126 y refuse
+# le client : test refait sans isolation de montage, puis sans polkit (avertissements) ;
 # systemd de jessie et stretch (215, 232) ne démarre pas dans un conteneur sur un hôte en cgroup v2 :
 # avertissement seulement pour ces cas.
 set -eu
@@ -101,6 +102,21 @@ case ${1:-} in
     fi
   fi
   cat /tmp/pcsc_scan.log
+  # QEMU (armhf) : polkit 126 (trixie) y refuse le client (« Access denied »), alors que la même unité
+  # l'accepte en natif (amd64, arm64) : état de polkit affiché, test refait avec pcscd --disable-polkit
+  if grep -q 'Access denied' /tmp/pcsc_scan.log && [ "$(dpkg --print-architecture)" = armhf ]; then
+    echo "::warning::QEMU : polkit refuse le client de pcscd, test refait sans polkit"
+    systemctl status --no-pager polkit.service 2> /dev/null | tail -15 || true
+    journalctl -b --no-pager 2> /dev/null | grep -iE 'polkit|pcscd' | tail -20 || true
+    exe=$(grep -m1 '^ExecStart=' "$(st FragmentPath)" | cut -d= -f2-)
+    d=/run/systemd/system/pcscd.service.d
+    mkdir -p "$d"
+    printf '[Service]\nExecStart=\nExecStart=%s --disable-polkit\n' "$exe" > "$d/qemu-sans-polkit.conf"
+    systemctl daemon-reload
+    restart_socket || { journal; fail "pcscd.socket ne démarre pas"; }
+    clients || arret " (sans polkit)"
+    cat /tmp/pcsc_scan.log
+  fi
   # réponse selon la version de pcsc-tools : « Scanning present readers », « No reader found »…
   ! grep -q 'SCardEstablishContext' /tmp/pcsc_scan.log && grep -qi 'reader' /tmp/pcsc_scan.log \
     || { journal; fail "pcsc_scan -r : pas de réponse de pcscd sous systemd"; }
