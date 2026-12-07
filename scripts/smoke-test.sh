@@ -145,7 +145,12 @@ if has pcscd; then
   ok "pcscd démarre"
   if command -v pcsc_scan > /dev/null; then
     # client réel : libpcsclite charge sa bibliothèque et joint pcscd (aucun lecteur dans le conteneur)
-    timeout 20 pcsc_scan -r > /tmp/pcsc_scan.log 2>&1 || true
+    # -r n'existe pas avant pcsc-tools 1.5 (stretch : 1.4.27, qui attend alors un lecteur)
+    if pcsc_scan -h 2>&1 | grep -qE '(^|[[:space:]])-r([[:space:]]|$)'; then
+      timeout 20 pcsc_scan -r > /tmp/pcsc_scan.log 2>&1 || true
+    else
+      timeout 5 pcsc_scan > /tmp/pcsc_scan.log 2>&1 || true
+    fi
     cat /tmp/pcsc_scan.log
     ! grep -qiE 'loading .*failed|libpcsclite_real' /tmp/pcsc_scan.log || fail "pcsc_scan : libpcsclite ne charge pas sa bibliothèque"
     # réponse selon la version de pcsc-tools : « Scanning present readers », « No reader found »…

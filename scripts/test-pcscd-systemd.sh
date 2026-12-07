@@ -50,11 +50,20 @@ case ${1:-} in
   ok "pcscd.service chargé par systemd"
   systemctl stop pcscd.service > /dev/null 2>&1 || true
   systemctl restart pcscd.socket || { journal; fail "pcscd.socket ne démarre pas"; }
+  # client pcsc_scan : -r (liste les lecteurs et s'arrête) n'existe pas avant pcsc-tools 1.5 (stretch :
+  # 1.4.27), qui attend alors un lecteur jusqu'au délai
+  scan() {
+    if pcsc_scan -h 2>&1 | grep -qE '(^|[[:space:]])-r([[:space:]]|$)'; then
+      timeout 20 pcsc_scan -r > /tmp/pcsc_scan.log 2>&1 || true
+    else
+      timeout 5 pcsc_scan > /tmp/pcsc_scan.log 2>&1 || true
+    fi
+  }
   # deux clients (aucun lecteur dans le conteneur) ; échec si pcscd ne reste pas actif
   clients() {
     local i
     for i in 1 2; do
-      timeout 20 pcsc_scan -r > /tmp/pcsc_scan.log 2>&1 || true
+      scan
       sleep 2
       [ "$(st ActiveState)" = active ] || return 1
     done
