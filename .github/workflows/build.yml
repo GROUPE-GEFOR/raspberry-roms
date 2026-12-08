@@ -250,3 +250,10 @@ jobs:
           git add -A
           git commit -q -m "Dépôt APT : run ${GITHUB_RUN_NUMBER}"
           git push -q -f origin publication:gh-pages
+      # Tableau « Versions par distribution » du README : versions réellement publiées
+      - name: Versions du README
+        if: steps.ok.outputs.rien != '1'
+        run: |
+          cd depot
+          bash scripts/maj-readme.sh ../site/paquets.txt "${{ github.event.repository.default_branch }}" \
+            || echo "::warning::README non mis à jour (relancer le workflow « Versions du README »)"

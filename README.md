@@ -12,6 +12,8 @@ FreeRDP 2 n'est pas compilé pour Debian 13 : la version 2.11 ne gère pas l'aud
 
 Pour les distributions anciennes, chaque composant est à la version la plus récente qui compile et passe les tests (plafond dans [`targets.conf`](targets.conf)). Liste exacte des paquets publiés : [paquets.txt](https://groupe-gefor.github.io/raspberry-roms/paquets.txt).
 
+Le tableau est mis à jour automatiquement à chaque publication, d'après les paquets réellement publiés ([`scripts/readme-versions.py`](scripts/readme-versions.py)) ; à la demande : action **Versions du README**.
+
 | Composant | trixie (13) | bookworm (12) | bullseye (11) | buster (10) | stretch (9) | jessie (8) ⁷ |
 |---|---|---|---|---|---|---|
 | libusb | 1.0.30 | 1.0.30 | 1.0.30 | 1.0.30 | 1.0.30 | 1.0.30 |

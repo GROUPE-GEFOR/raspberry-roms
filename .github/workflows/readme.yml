@@ -1,0 +1,25 @@
+name: Versions du README
+
+# Le tableau « Versions par distribution » est mis à jour à chaque publication (build.yml).
+# Ce workflow le remet à jour à la demande, d'après le dépôt APT en ligne.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme
+  cancel-in-progress: false
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Outils
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends python3-apt
+      - name: README
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/paquets.txt" "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/paquets.txt"
+          bash scripts/maj-readme.sh "$RUNNER_TEMP/paquets.txt" "${{ github.event.repository.default_branch }}"
