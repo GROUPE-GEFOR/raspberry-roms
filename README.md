@@ -17,7 +17,7 @@ Le tableau est mis à jour automatiquement à chaque publication, d'après les p
 | Composant | trixie (13) | bookworm (12) | bullseye (11) | buster (10) | stretch (9) | jessie (8) ⁷ |
 |---|---|---|---|---|---|---|
 | libusb | 1.0.30 | 1.0.30 | 1.0.30 | 1.0.30 | 1.0.30 | 1.0.30 |
-| pcsc-lite | 2.5.4 | 2.5.4 | 2.5.4 | 2.4.1 ¹ | 2.4.1 ¹ | 2.4.1 ¹ |
+| pcsc-lite | 2.5.5 | 2.5.5 | 2.5.5 | 2.4.1 ¹ | 2.4.1 ¹ | 2.4.1 ¹ |
 | ccid | 1.8.4 | 1.8.4 | 1.8.4 | 1.7.1 ² | 1.7.1 ² | 1.7.1 ² |
 | pcsc-tools | 1.7.5 | 1.7.5 | 1.7.5 | 1.7.5 | 1.7.5 | 1.7.5 |
 | OpenH264 | 2.7.0 | 2.7.0 | 2.7.0 | 2.7.0 | 2.7.0 | 2.7.0 |
