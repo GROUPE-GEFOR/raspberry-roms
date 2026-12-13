@@ -78,9 +78,12 @@ set_upstream() {   # $1 composant, $2 distribution, $3 version upstream (ou -) :
   ' targets.conf > targets.conf.new && mv targets.conf.new targets.conf
 }
 push_targets() {   # $1 message
+  # Identité dans la config du dépôt (pas « git -c » sur le seul commit) : le « pull --rebase »
+  # réécrit ce commit quand origin a avancé (README poussé par build.yml) et l'exige aussi.
+  git config user.name "github-actions[bot]"
+  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
   git add targets.conf
-  git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-    commit -q -m "$1"
+  git commit -q -m "$1"
   git pull -q --rebase && git push -q
 }
 # run_build <distribution> <architectures> <composant> [essai] : lance build.yml (tests et publication),
