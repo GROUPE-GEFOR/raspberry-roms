@@ -27,6 +27,9 @@ apt-get install -y -q --no-install-recommends dpkg-dev ca-certificates file
 (cd "$OUT" && dpkg-scanpackages --multiversion . > Packages 2> /dev/null)
 echo "deb [trusted=yes] file:$OUT ./" > /etc/apt/sources.list.d/local.list
 printf 'Package: *\nPin: origin ""\nPin-Priority: 1001\n' > /etc/apt/preferences.d/local
+# composants compilés seuls (marque posée par build.sh) : leurs dépendances roms viennent du dépôt publié
+ROMS_PUBLIE=no
+if [ -e "$OUT/depot-publie" ]; then . /src/scripts/depot-roms.sh "$DIST"; ROMS_PUBLIE=yes; fi
 apt-get update -q
 
 PKGS=()
@@ -259,14 +262,9 @@ if [ -n "$MODS" ]; then
   done
 
   echo "--- coexistence avec tusbd-dkms"
-  if ! has tusbd-dkms; then
+  if ! has tusbd-dkms && [ $ROMS_PUBLIE = no ]; then
     # composant tusbd-modules compilé seul : tusbd-dkms du dépôt publié
-    apt-get install -y -q --no-install-recommends curl apt-transport-https > /dev/null 2>&1 \
-      || apt-get install -y -q --no-install-recommends curl > /dev/null
-    install -d /etc/apt/keyrings
-    curl -fsSL --retry 3 -o /etc/apt/keyrings/raspberry-roms.gpg https://groupe-gefor.github.io/raspberry-roms/raspberry-roms.gpg
-    echo "deb [signed-by=/etc/apt/keyrings/raspberry-roms.gpg] https://groupe-gefor.github.io/raspberry-roms $DIST main" \
-      > /etc/apt/sources.list.d/raspberry-roms.list
+    . /src/scripts/depot-roms.sh "$DIST"; ROMS_PUBLIE=yes
     apt-get update -q > /tmp/upd.log 2>&1 || { cat /tmp/upd.log; fail "apt-get update (dépôt raspberry-roms publié)"; }
   fi
   apt-get install -y -q --no-install-recommends tusbd-dkms > /tmp/dkms-inst.log 2>&1 \

@@ -65,6 +65,12 @@ refresh_local_repo() {
   (cd "$OUT" && dpkg-scanpackages --multiversion . > Packages 2> /dev/null)
   apt-get update -q
 }
+# Une partie seulement des composants : les autres (dépendances, comme openh264 pour FreeRDP) viennent
+# du dépôt publié. Marque « depot-publie » : le test d'installation (smoke-test.sh) fait de même.
+if [ ${#COMPS[@]} -lt ${#ALL[@]} ]; then
+  . "$ROOT/scripts/depot-roms.sh" "$DIST"
+  echo "${COMPS[*]}" > "$OUT/depot-publie"
+fi
 refresh_local_repo
 
 WORK=$(mktemp -d /tmp/raspberry-roms.XXXXXX)
