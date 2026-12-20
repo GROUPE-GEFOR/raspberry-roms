@@ -37,9 +37,11 @@ if [ -z "$cbor" ] || [ "$cbor" = "(none)" ] || dpkg --compare-versions "$cbor" l
   printf '\n# raspberry-roms : libcbor trop ancienne sur %s\nDEB_CMAKE_EXTRA_FLAGS += -DCHANNEL_RDPEWA=OFF -DCHANNEL_RDPEWA_CLIENT=OFF\n' "$DIST" >> debian/rules
 fi
 # FFmpeg 4 (Debian 11) : décodage H.264 par FFmpeg impossible (SWScale >= 6.4.100 requis) ; le H.264
-# passe par OpenH264, les codecs audio FFmpeg (AAC, MP3…) restent
+# passe par OpenH264, les codecs audio FFmpeg (AAC, MP3…) restent.
+# FreeRDP >= 3.35 n'utilise plus swscale pour le H.264 : rien à adapter.
 sws=$(apt-cache policy libswscale-dev | awk '/Candidate:/ {print $2}')
-if [ -n "$sws" ] && dpkg --compare-versions "$sws" lt 7:6.4; then
+if [ -n "$sws" ] && dpkg --compare-versions "$sws" lt 7:6.4 \
+  && grep -qx '#error "Need SWScale >= 6.4.100"' libfreerdp/codec/h264_ffmpeg.c; then
   # sws_scale_frame n'existe pas : sws_scale à la place (chemin du décodage matériel seulement,
   # indisponible avec ce FFmpeg ; FFmpeg reste utilisé pour l'audio et le H.264 logiciel)
   echo "::notice::libswscale $sws sur $DIST : sws_scale à la place de sws_scale_frame"
