@@ -22,7 +22,7 @@ Le tableau est mis à jour automatiquement à chaque publication, d'après les p
 | pcsc-tools | 1.7.5 | 1.7.5 | 1.7.5 | 1.7.5 | 1.7.5 | 1.7.5 |
 | OpenH264 | 2.7.0 | 2.7.0 | 2.7.0 | 2.7.0 | 2.7.0 | 2.7.0 |
 | FreeRDP 2 | — ³ | 2.11.8 | 2.11.8 | 2.11.8 | 2.11.8 | 2.11.8 ⁸ |
-| FreeRDP 3 | 3.35.0 | 3.35.0 | 3.34.2 | 3.34.2 ⁴ | — ⁵ | — ⁵ |
+| FreeRDP 3 | 3.35.0 | 3.35.0 | 3.35.0 | 3.34.2 ⁴ | — ⁵ | — ⁵ |
 | Remmina | 1.4.44 | 1.4.44 | 1.4.44 | 1.4.44 | — ⁶ | — ⁶ |
 | usb-redirector | 3.13 | 3.13 | 3.13 | 3.13 | 3.13 | 3.13 |
 | tusbd précompilé | Debian, Pi | Debian, Pi | Debian | Debian | Debian | Debian ⁹ |
