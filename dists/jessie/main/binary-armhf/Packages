@@ -1,0 +1,733 @@
+Package: freerdp2-dev
+Source: freerdp2
+Version: 2.11.8-roms1+deb8
+Architecture: armhf
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 947
+Depends: libfreerdp-client2-2 (= 2.11.8-roms1+deb8), libfreerdp-server2-2 (= 2.11.8-roms1+deb8), libfreerdp-shadow-subsystem2-2 (= 2.11.8-roms1+deb8), libfreerdp-shadow2-2 (= 2.11.8-roms1+deb8), libfreerdp2-2 (= 2.11.8-roms1+deb8), libwinpr2-dev (= 2.11.8-roms1+deb8), winpr-utils (= 2.11.8-roms1+deb8)
+Section: devel
+Priority: optional
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (development files)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the FreeRDP development files.
+Filename: pool/main/f/freerdp2/freerdp2-dev_2.11.8-roms1+deb8_armhf.deb
+Size: 147724
+MD5sum: a67899dc332b4a8fdfb8e903d21f036a
+SHA1: 8d3bd930aeccff726a513fec9274f20e357e3840
+SHA256: 7ff783ab5bc553c6f84cda6062872bc064c76b6aa71c5ccd6aabf128bbc74a81
+
+Package: freerdp2-shadow-x11
+Source: freerdp2
+Version: 2.11.8-roms1+deb8
+Architecture: armhf
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 180
+Depends: libc6 (>= 2.4), libfreerdp-shadow-subsystem2-2 (= 2.11.8-roms1+deb8), libfreerdp-shadow2-2 (>= 2.0.0~git20160317.1.75ae3f5+dfsg1), libwinpr2-2 (>= 2.1.0+dfsg1)
+Provides: freerdp
+Section: x11
+Priority: optional
+Homepage: https://www.freerdp.com/
+Description: FreeRDP x11 shadowing server
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains a "shadowing" server that can be used to
+ share an already started X11 DISPLAY.
+Filename: pool/main/f/freerdp2/freerdp2-shadow-x11_2.11.8-roms1+deb8_armhf.deb
+Size: 42106
+MD5sum: 9f75075b7805fc67c71ac2f1a9f9b4e7
+SHA1: a3ca725a6a9afe3273dc3587c93eb531fb5b8c5d
+SHA256: 410edcbe587e97e168fe5cd097564eccccdac6d4d19eff9028fdb68ca2467d49
+
+Package: freerdp2-x11
+Source: freerdp2
+Version: 2.11.8-roms1+deb8
+Architecture: armhf
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 542
+Depends: libc6 (>= 2.4), libfreerdp-client2-2 (= 2.11.8-roms1+deb8), libfreerdp2-2 (>= 2.8.0+dfsg1), libwinpr2-2 (>= 2.8.0+dfsg1), libx11-6 (>= 2:1.2.99.901), libxcursor1 (>> 1.1.2), libxext6, libxfixes3, libxi6 (>= 2:1.2.99.4), libxinerama1, libxrandr2, libxrender1, libxv1
+Provides: freerdp
+Section: x11
+Priority: optional
+Homepage: https://www.freerdp.com/
+Description: RDP client for Windows Terminal Services (X11 client)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ Currently, the FreeRDP client supports the following Windows Versions:
+ .
+  * Windows NT Server
+  * Windows 2000 Terminal Server
+  * Windows XP
+  * Windows 2003 Server
+  * Windows Vista
+  * Windows 2008/2008r2/2011SBS Server
+  * Windows 7
+  * Windows 2012/2012r2 Server
+  * Windows 8
+  * Windows 10
+ .
+ This package contains the X11 based client.
+Filename: pool/main/f/freerdp2/freerdp2-x11_2.11.8-roms1+deb8_armhf.deb
+Size: 109172
+MD5sum: 765d76093fd96b00e5d585b9a39f7812
+SHA1: 37e7b02b429b0508f53c6f3543371975717cc62c
+SHA256: d04d3c68438276924e12863e2d6de526a278922c31d30efa8fcdc482c3778397
+
+Package: libccid
+Source: ccid
+Version: 1.7.1-roms1+deb8
+Architecture: armhf
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 313
+Depends: libc6 (>= 2.17), libusb-1.0-0 (>= 2:1.0.16)
+Suggests: pcmciautils
+Provides: pcsc-ifd-handler
+Section: libs
+Priority: optional
+Homepage: https://ccid.apdu.fr/
+Description: PC/SC driver for USB CCID smart card readers
+ This library provides a PC/SC IFD handler implementation for the USB smart
+ card drivers compliant to the CCID protocol.
+ .
+ This package is needed to communicate with the CCID smartcard readers through
+ the PC/SC Lite resource manager (pcscd).
+ .
+ For an exhaustive list of supported reader see
+ https://ccid.apdu.fr/select_readers/
+ .
+ This driver also supports the GemPC Twin connected to a serial port and
+ the GemPC Card (PCMCIA, through the suggested pcmciautils package) and
+ Gemplus GemPC Express (Express54 card).
+Filename: pool/main/c/ccid/libccid_1.7.1-roms1+deb8_armhf.deb
+Size: 78992
+MD5sum: 2a9ced579410ee868a458e07514cb526
+SHA1: 12d73da2dececd11815023bc252cdf5f681ab9b1
+SHA256: 74daf06489ddbb27f610c4875db95a12a25528bf885d0f68353d386644d5cf22
+
+Package: libfreerdp-client2-2
+Source: freerdp2
+Version: 2.11.8-roms1+deb8
+Architecture: armhf
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 729
+Pre-Depends: multiarch-support
+Depends: libasound2 (>= 1.0.18), libc6 (>= 2.15), libcups2 (>= 1.7.0), libfreerdp2-2 (= 2.11.8-roms1+deb8), libpulse0 (>= 0.99.1), libusb-1.0-0 (>= 2:1.0.19), libwinpr2-2 (>= 2.9.0+dfsg1)
+Breaks: libfreerdp-client2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp-client2-2 (<< 2.11.8-roms1+deb8)
+Replaces: libfreerdp-client2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp-client2-2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (client library)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library for common client functionality.
+Filename: pool/main/f/freerdp2/libfreerdp-client2-2_2.11.8-roms1+deb8_armhf.deb
+Size: 287700
+MD5sum: ac187239d9fe54a1e5d754d050883148
+SHA1: c96c87c92fc1417699de4aa7b0c16aaa2cde616c
+SHA256: 5052808b41ad8ac6b46a98955f4553ac6b73d3f9452752a5c9eb50c1f9d8fdcd
+
+Package: libfreerdp-server2-2
+Source: freerdp2
+Version: 2.11.8-roms1+deb8
+Architecture: armhf
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 366
+Pre-Depends: multiarch-support
+Depends: libc6 (>= 2.4), libfreerdp2-2 (= 2.11.8-roms1+deb8), libwinpr2-2 (>= 2.8.0+dfsg1)
+Breaks: libfreerdp-server2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp-server2-2 (<< 2.11.8-roms1+deb8)
+Replaces: libfreerdp-server2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp-server2-2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (server library)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library with common server functionality.
+Filename: pool/main/f/freerdp2/libfreerdp-server2-2_2.11.8-roms1+deb8_armhf.deb
+Size: 129890
+MD5sum: 181d99129a74aed839058ab942a155f2
+SHA1: c9623ce29606fddbea1c98ca729f8d1c41da8393
+SHA256: 356d69d8a2cb6001cf375408dbeb9a9a2f18b1fd16f1900453d568dc0ffcd3a3
+
+Package: libfreerdp-shadow-subsystem2-2
+Source: freerdp2
+Version: 2.11.8-roms1+deb8
+Architecture: armhf
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 187
+Pre-Depends: multiarch-support
+Depends: libc6 (>= 2.4), libfreerdp-shadow2-2 (= 2.11.8-roms1+deb8), libfreerdp2-2 (>= 2.0.0~git20160317.1.75ae3f5+dfsg1), libpam0g (>= 0.99.7.1), libwinpr2-2 (>= 2.4.1+dfsg1), libx11-6, libxdamage1 (>= 1:1.1), libxext6, libxfixes3, libxinerama1, libxtst6
+Breaks: libfreerdp-shadow-subsystem2-2 (<< 2.11.8-roms1+deb8), libfreerdp-shadow2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~)
+Replaces: libfreerdp-shadow-subsystem2-2, libfreerdp-shadow2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: FreeRDP Remote Desktop Protocol shadow subsystem libraries
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shadow subsystem libraries.
+Filename: pool/main/f/freerdp2/libfreerdp-shadow-subsystem2-2_2.11.8-roms1+deb8_armhf.deb
+Size: 47732
+MD5sum: 4337ca1b59271b673d9933602a224cc9
+SHA1: 291fbceb726fa6ee88e0305209831afcfd07e98d
+SHA256: f1c3dc54df49c5fb78b3f6e6210e68f1f2885026b4e150b723e1f4a74a5dd6a0
+
+Package: libfreerdp-shadow2-2
+Source: freerdp2
+Version: 2.11.8-roms1+deb8
+Architecture: armhf
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 239
+Pre-Depends: multiarch-support
+Depends: libc6 (>= 2.4), libfreerdp-server2-2 (= 2.11.8-roms1+deb8), libfreerdp2-2 (>= 2.3.0+dfsg1), libwinpr-tools2-2 (= 2.11.8-roms1+deb8), libwinpr2-2 (>= 2.4.1+dfsg1)
+Breaks: libfreerdp-shadow2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp-shadow2-2 (<< 2.11.8-roms1+deb8)
+Replaces: libfreerdp-shadow2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp-shadow2-2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: FreeRDP Remote Desktop Protocol shadow libraries
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shadow libraries.
+Filename: pool/main/f/freerdp2/libfreerdp-shadow2-2_2.11.8-roms1+deb8_armhf.deb
+Size: 78196
+MD5sum: f5908f8f0643494803fcf78d97629bf7
+SHA1: e709de4e27a871e2527456c58b7d97b286a10d42
+SHA256: 227f3518ca04ae8e59fe2c271b4143f4981645588674eb790aef01d41f2a867d
+
+Package: libfreerdp2-2
+Source: freerdp2
+Version: 2.11.8-roms1+deb8
+Architecture: armhf
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 1250
+Pre-Depends: multiarch-support
+Depends: libavcodec57 (>= 7:3.2.10) | libavcodec-extra57 (>= 7:3.2.10), libavutil55 (>= 7:3.2.10), libc6 (>= 2.7), libgsm1 (>= 1.0.13), libjpeg62-turbo (>= 1.3.1), libopenh264-8, libssl1.0.0 (>= 1.0.0), libswresample2 (>= 7:3.2.10), libswscale4 (>= 7:3.2.10), libwinpr2-2 (= 2.11.8-roms1+deb8), libx11-6, libxkbfile1
+Suggests: freerdp2-x11
+Breaks: libfreerdp2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp2-2 (<< 2.11.8-roms1+deb8)
+Replaces: libfreerdp2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libfreerdp2-2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Free Remote Desktop Protocol library (core library)
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library with all core functionality.
+Filename: pool/main/f/freerdp2/libfreerdp2-2_2.11.8-roms1+deb8_armhf.deb
+Size: 529474
+MD5sum: e78db9006214c68fcb51f387ba90982f
+SHA1: 8e527bf97ba840025deed9e087aee103250d6028
+SHA256: 8ee4374fd027daba6cd9c78b5b0b1a6c1e37f8531739b91d9fb436fd8c2a8f44
+
+Package: libopenh264-8
+Source: openh264
+Version: 2.7.0-roms1+deb8
+Architecture: armhf
+Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 791
+Depends: libc6 (>= 2.6), libgcc1 (>= 1:4.4.0), libstdc++6 (>= 4.3.0)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.openh264.org
+Description: OpenH264 Video Codec
+ OpenH264 is a codec library which supports H.264 encoding and decoding.
+ It is suitable for use in real time applications such as WebRTC.
+Filename: pool/main/o/openh264/libopenh264-8_2.7.0-roms1+deb8_armhf.deb
+Size: 357310
+MD5sum: f33745a14cfff3d0c6e20b0ddf7b870f
+SHA1: 218ecc1a5010fde7c1abb111d11a38e198a3e348
+SHA256: 458b1c5258671ffcfc90df77e345539fdc5cc2dbc14b5d99d0bb8d431d87bf59
+
+Package: libopenh264-dev
+Source: openh264
+Version: 2.7.0-roms1+deb8
+Architecture: armhf
+Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 1321
+Depends: libopenh264-8 (= 2.7.0-roms1+deb8)
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.openh264.org
+Description: OpenH264 Video Codec - development files
+ OpenH264 is a codec library which supports H.264 encoding and decoding.
+ It is suitable for use in real time applications such as WebRTC.
+ .
+ This package contains the development files.
+Filename: pool/main/o/openh264/libopenh264-dev_2.7.0-roms1+deb8_armhf.deb
+Size: 406114
+MD5sum: 1f84e7c25c763a7bbde7e63b71a1cb6a
+SHA1: a5600f95f36e0d4cea1e374599aa818bbbf4ace6
+SHA256: a9a2ffde7f15308ae4410925e549628e526958d9358ca69d564b31b712a79708
+
+Package: libpcsclite-dev
+Source: pcsc-lite
+Version: 2.4.1-roms1+deb8
+Architecture: armhf
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 232
+Pre-Depends: multiarch-support
+Depends: libpcsclite1 (= 2.4.1-roms1+deb8), libc6 (>= 2.17)
+Recommends: python3
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://pcsclite.apdu.fr/
+Description: Middleware to access a smart card using PC/SC (development files)
+ The purpose of PC/SC Lite is to provide a Windows(R) SCard interface
+ in a very small form factor for communicating to smart cards and
+ smart cards readers.
+ .
+ This package contains the files needed for compiling and linking
+ an application that communicates to any reader available to the
+ PC/SC daemon.
+ .
+ This package also contains the PC/SC spying library: libpcscspy.so
+ See http://ludovicrousseau.blogspot.com/2011/11/pcsc-api-spy-third-try.html
+Filename: pool/main/p/pcsc-lite/libpcsclite-dev_2.4.1-roms1+deb8_armhf.deb
+Size: 78826
+MD5sum: 0f4221f9dda069ac1aed1617066b97f6
+SHA1: fe8df236e0b244bc1391fa1d3e6c6d2d14c777ac
+SHA256: 5939bf90807a6f4411e9d226d13c9a256b66f01ee8616a85985d36a7fbbd1270
+
+Package: libpcsclite-dev
+Source: pcsc-lite
+Version: 2.4.1-roms5+deb8
+Architecture: armhf
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 232
+Pre-Depends: multiarch-support
+Depends: libpcsclite1 (= 2.4.1-roms5+deb8), libc6 (>= 2.17)
+Recommends: python3
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://pcsclite.apdu.fr/
+Description: Middleware to access a smart card using PC/SC (development files)
+ The purpose of PC/SC Lite is to provide a Windows(R) SCard interface
+ in a very small form factor for communicating to smart cards and
+ smart cards readers.
+ .
+ This package contains the files needed for compiling and linking
+ an application that communicates to any reader available to the
+ PC/SC daemon.
+ .
+ This package also contains the PC/SC spying library: libpcscspy.so
+ See http://ludovicrousseau.blogspot.com/2011/11/pcsc-api-spy-third-try.html
+Filename: pool/main/p/pcsc-lite/libpcsclite-dev_2.4.1-roms5+deb8_armhf.deb
+Size: 78822
+MD5sum: 86876139b4453026d7381b7664fc8a92
+SHA1: 6cf60370307efc6458fb2bbe692befd35409d614
+SHA256: 36867b807379bda2e04a172d7cc9b39fb602ebd1f7bce2e9adfd3e05070edbc3
+
+Package: libpcsclite1
+Source: pcsc-lite
+Version: 2.4.1-roms1+deb8
+Architecture: armhf
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 86
+Pre-Depends: multiarch-support
+Depends: libc6 (>= 2.17)
+Suggests: pcscd (= 2.4.1-roms1+deb8)
+Breaks: libpcsclite-dev (<< 2.4.1-roms1+deb8), pcscd (<< 2.4.1-roms1+deb8)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://pcsclite.apdu.fr/
+Description: Middleware to access a smart card using PC/SC (library)
+ The purpose of PC/SC Lite is to provide a Windows(R) SCard interface
+ in a very small form factor for communicating to smartcards and
+ readers.
+ .
+ The PC/SC Lite library is used to connect to the PC/SC daemon from
+ a client application and provide access to the desired reader.
+Filename: pool/main/p/pcsc-lite/libpcsclite1_2.4.1-roms1+deb8_armhf.deb
+Size: 48888
+MD5sum: 0b5d202bacbde6b6f8712083dd40fa80
+SHA1: a6b64976fabd50e9933fe92b24244b45cb221373
+SHA256: 8a80498d37086457d4d3a0ac3c8e0f634e4b29c9a9f3cee308bc447574dbb9e6
+
+Package: libpcsclite1
+Source: pcsc-lite
+Version: 2.4.1-roms5+deb8
+Architecture: armhf
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 112
+Pre-Depends: multiarch-support
+Depends: libc6 (>= 2.17)
+Suggests: pcscd (= 2.4.1-roms5+deb8)
+Breaks: libpcsclite-dev (<< 2.4.1-roms5+deb8), pcscd (<< 2.4.1-roms5+deb8)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://pcsclite.apdu.fr/
+Description: Middleware to access a smart card using PC/SC (library)
+ The purpose of PC/SC Lite is to provide a Windows(R) SCard interface
+ in a very small form factor for communicating to smartcards and
+ readers.
+ .
+ The PC/SC Lite library is used to connect to the PC/SC daemon from
+ a client application and provide access to the desired reader.
+Filename: pool/main/p/pcsc-lite/libpcsclite1_2.4.1-roms5+deb8_armhf.deb
+Size: 60750
+MD5sum: 24a69d415cda60b8f9a820adf4ea22f0
+SHA1: 7b54b05616c1a3b32d176be3dac527a2301fcc17
+SHA256: 9438e050fb67e59719b4b63836ac30e5185444f5166a258fc3954a63c3b57203
+
+Package: libusb-1.0-0-dev
+Source: libusb-1.0
+Version: 2:1.0.30-roms1+deb8
+Architecture: armhf
+Maintainer: Aurelien Jarno <aurel32@debian.org>
+Installed-Size: 289
+Depends: libusb-1.0-0 (= 2:1.0.30-roms1+deb8)
+Recommends: libusb-1.0-doc
+Section: libdevel
+Multi-Arch: same
+Homepage: http://www.libusb.info
+Description: userspace USB programming library development files
+ Library for programming USB applications without the knowledge
+ of Linux kernel internals.
+ .
+ This package contains what you need for compiling sources that
+ use this library in your own code.
+Filename: pool/main/libu/libusb-1.0/libusb-1.0-0-dev_1.0.30-roms1+deb8_armhf.deb
+Size: 82952
+MD5sum: ae4f1e2c0235c804146af568cd642722
+SHA1: 7587230a34de9f71f90310d25de5a1cb2fd9e534
+SHA256: 15bcd43b615dcef11a10c844d39a407737ccc8283f963d459b83cf78c24c3c50
+
+Package: libusb-1.0-0
+Source: libusb-1.0
+Version: 2:1.0.30-roms1+deb8
+Architecture: armhf
+Maintainer: Aurelien Jarno <aurel32@debian.org>
+Installed-Size: 139
+Pre-Depends: multiarch-support
+Depends: libc6 (>= 2.17), libudev1 (>= 183)
+Section: libs
+Multi-Arch: same
+Homepage: http://www.libusb.info
+Description: userspace USB programming library
+ Library for programming USB applications without the knowledge
+ of Linux kernel internals.
+ .
+ This package contains what you need to run programs that use this
+ library.
+Filename: pool/main/libu/libusb-1.0/libusb-1.0-0_1.0.30-roms1+deb8_armhf.deb
+Size: 60954
+MD5sum: 57d6962fb16fe9217413c0a4030aff25
+SHA1: bbbc8a3a01ea4177d6a3607a9e515ead42c6aebf
+SHA256: c7d9c50ec77cc92ed1d2aa82e86af60b20c9083f93dad019a82629234f9166b1
+
+Package: libusb-1.0-doc
+Source: libusb-1.0
+Version: 2:1.0.30-roms1+deb8
+Architecture: all
+Maintainer: Aurelien Jarno <aurel32@debian.org>
+Installed-Size: 1535
+Section: doc
+Multi-Arch: foreign
+Homepage: http://www.libusb.info
+Description: documentation for userspace USB programming
+ Library for programming USB applications without the knowledge
+ of Linux kernel internals.
+ .
+ This package contains the libusb 1.0 API reference manual in HTML format.
+Filename: pool/main/libu/libusb-1.0/libusb-1.0-doc_1.0.30-roms1+deb8_all.deb
+Size: 154504
+MD5sum: 392817668db4c28c71fde1cb60f74245
+SHA1: 4c73e98acfafad5806a6a8165deaf4ed5314b45f
+SHA256: 5dd102995ebea239c118b78bfc2abc74bef475eb1b4e69865596727eaa813528
+
+Package: libwinpr-tools2-2
+Source: freerdp2
+Version: 2.11.8-roms1+deb8
+Architecture: armhf
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 185
+Pre-Depends: multiarch-support
+Depends: libc6 (>= 2.4), libssl1.0.0 (>= 1.0.0), libwinpr2-2 (= 2.11.8-roms1+deb8)
+Breaks: libwinpr-tools2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libwinpr-tools2-2 (<< 2.11.8-roms1+deb8)
+Replaces: libwinpr-tools2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libwinpr-tools2-2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime Tools library
+ FreeRDP is a libre client/server implementation of the Remote
+ Desktop Protocol (RDP).
+ .
+ This package contains the shared library for Windows Portable Runtime
+ utilities and tools.
+Filename: pool/main/f/freerdp2/libwinpr-tools2-2_2.11.8-roms1+deb8_armhf.deb
+Size: 45950
+MD5sum: 375370fba6b109d81324c1e639fb4164
+SHA1: e336e6f842ce665cdf1ed24c0958caefcda1edde
+SHA256: 75dcd510e30fdfe92a418693a78bb9a1774ee455963cd8c0a0b3dc059f6a36ef
+
+Package: libwinpr2-2
+Source: freerdp2
+Version: 2.11.8-roms1+deb8
+Architecture: armhf
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 989
+Pre-Depends: multiarch-support
+Depends: libc6 (>= 2.15), libicu52 (>= 52~m1-1~), libssl1.0.0 (>= 1.0.0), libsystemd0
+Suggests: freerdp2-x11
+Breaks: libwinpr2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libwinpr2-2 (<< 2.11.8-roms1+deb8)
+Replaces: libwinpr2 (<< 2.0.0~git20170725.1.1648deb+dfsg1-1~), libwinpr2-2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime library
+ WinPR is a spin-off project of FreeRDP which aims at providing a portable
+ implementation of important portions of the Windows API. Just like FreeRDP,
+ WinPR is released under the Apache license. Unlike Wine, WinPR does not provide
+ binary compatibility, and does not require applications to be built for
+ Windows. Instead, WinPR provides API compatibility for applications targeting
+ non-Windows environments. When on Windows, the original native API is being
+ used instead of the equivalent WinPR implementation, without having to modify
+ the code using it.
+ .
+ This package contains the WinPR shared library.
+Filename: pool/main/f/freerdp2/libwinpr2-2_2.11.8-roms1+deb8_armhf.deb
+Size: 309382
+MD5sum: 5e006986ad16969f1fe9b928609bb0ce
+SHA1: 3e397600b03e6842571318aaf1dd7ef8ed87b428
+SHA256: 72e9efdb7dba369c523e38b66899fd06cfc4d562f2fdab06caab0eec40927b6e
+
+Package: libwinpr2-dev
+Source: freerdp2
+Version: 2.11.8-roms1+deb8
+Architecture: armhf
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 1132
+Depends: libssl-dev, libwinpr-tools2-2 (= 2.11.8-roms1+deb8), libwinpr2-2 (= 2.11.8-roms1+deb8)
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime library (development files)
+ WinPR is a spin-off project of FreeRDP which aims at providing a portable
+ implementation of important portions of the Windows API. Just like FreeRDP,
+ WinPR is released under the Apache license. Unlike Wine, WinPR does not provide
+ binary compatibility, and does not require applications to be built for
+ Windows. Instead, WinPR provides API compatibility for applications targeting
+ non-Windows environments. When on Windows, the original native API is being
+ used instead of the equivalent WinPR implementation, without having to modify
+ the code using it.
+ .
+ This package contains the WinPR development files.
+Filename: pool/main/f/freerdp2/libwinpr2-dev_2.11.8-roms1+deb8_armhf.deb
+Size: 179976
+MD5sum: 7ddf7d52f63ce2f92b1cc88183ce9106
+SHA1: 646e2ac74a6aa8bf64224a79ae1df918cc3fe48b
+SHA256: 19ce3bcdd2b4ccf934223532ee5389049da7a2d6573112eba324401dc8c337ab
+
+Package: pcsc-tools
+Version: 1.7.5-roms1+deb8
+Architecture: armhf
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 915
+Depends: libc6 (>= 2.4), libpcsclite1 (>= 1.3.0), libpcsc-perl, libintl-perl
+Recommends: libgtk3-perl
+Section: utils
+Homepage: https://pcsc-tools.apdu.fr/
+Description: Some tools to use with smart cards and PC/SC
+ This archive contains some tools useful for a PC/SC user. The tools
+ provided are:
+ .
+ pcsc_scan(1) scans available smart card readers and print detected
+ events: card insertion with ATR, card removal;
+ .
+ ATR_analysis(1) analyses a smart card ATR (Answer To Reset)
+ .
+ scriptor(1) Perl script to send commands to a smart card using a
+ batch file or stdin;
+ .
+ gscriptor(1) the same idea as scriptor.pl(1) but with Perl-Gtk GUI.
+Filename: pool/main/p/pcsc-tools/pcsc-tools_1.7.5-roms1+deb8_armhf.deb
+Size: 309046
+MD5sum: a622fc1b793e9b7598b0719db5908fc8
+SHA1: 5885792ce4db86a4afc4b8e97dfdfcf42f0e8277
+SHA256: ab4c57cdd7b2a183d31c817608065e8d6ce935cda96827119ae7e11c9050ba64
+
+Package: pcscd
+Source: pcsc-lite
+Version: 2.4.1-roms1+deb8
+Architecture: armhf
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 200
+Depends: libccid | pcsc-ifd-handler, libc6 (>= 2.17), libsystemd0, libudev1 (>= 183), init-system-helpers (>= 1.18~), libpcsclite1 (= 2.4.1-roms1+deb8)
+Suggests: systemd
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://pcsclite.apdu.fr/
+Description: Middleware to access a smart card using PC/SC (daemon side)
+ The purpose of PC/SC Lite is to provide a Windows(R) SCard interface
+ in a very small form factor for communicating to smart cards and
+ smart cards readers.
+ .
+ The PC/SC daemon is used to dynamically allocate/deallocate reader
+ drivers at runtime and manage connections to the readers.
+Filename: pool/main/p/pcsc-lite/pcscd_2.4.1-roms1+deb8_armhf.deb
+Size: 92766
+MD5sum: 58a60607a73872541b1f4f9a0280c7a7
+SHA1: 86c06f9dd97ab91fe5f511d8ca6bfcb1bb3c84f7
+SHA256: 0799c3030008dbe50104830cc383a0f98f8036124c75e409de544e03ede6bb9e
+
+Package: pcscd
+Source: pcsc-lite
+Version: 2.4.1-roms5+deb8
+Architecture: armhf
+Maintainer: Ludovic Rousseau <rousseau@debian.org>
+Installed-Size: 209
+Depends: libccid | pcsc-ifd-handler, libc6 (>= 2.17), libsystemd0, libudev1 (>= 183), init-system-helpers (>= 1.18~), libpcsclite1 (= 2.4.1-roms5+deb8)
+Suggests: systemd
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://pcsclite.apdu.fr/
+Description: Middleware to access a smart card using PC/SC (daemon side)
+ The purpose of PC/SC Lite is to provide a Windows(R) SCard interface
+ in a very small form factor for communicating to smart cards and
+ smart cards readers.
+ .
+ The PC/SC daemon is used to dynamically allocate/deallocate reader
+ drivers at runtime and manage connections to the readers.
+Filename: pool/main/p/pcsc-lite/pcscd_2.4.1-roms5+deb8_armhf.deb
+Size: 93100
+MD5sum: 453a091c23dcb35909568d3177cf8474
+SHA1: caa9ca43df9ec652827df43d08319f3aaeb84283
+SHA256: b31ed138b75662c7faff426193050e9036846388f0260c4a03824b67a57b75dc
+
+Package: tusbd-dkms
+Source: usb-redirector
+Version: 3.13-roms1+deb8
+Architecture: all
+Maintainer: raspberry-roms CI <raspberry-roms@users.noreply.github.com>
+Installed-Size: 1132
+Depends: dkms
+Provides: tusbd-modules
+Section: non-free/net
+Priority: optional
+Homepage: https://www.incentivespro.com/usb-redirector-linux.html
+Description: module noyau tusbd de USB Redirector (source DKMS)
+ Source GPL du module tusbd, compilé par DKMS pour chaque noyau installé,
+ en mode serveur (VHCI=n STUB=y). Les en-têtes du noyau (linux-headers-*)
+ sont nécessaires à la compilation.
+Filename: pool/main/u/usb-redirector/tusbd-dkms_3.13-roms1+deb8_all.deb
+Size: 92886
+MD5sum: 7aebbaac0f22fcebbbc07aaa3d357137
+SHA1: 44119aabe3924c932427190b0cb434279330add6
+SHA256: 3f6fb75a0a7c666e4db0d88464c0330264252bae1f2f2eb0ee132d26bc39615e
+
+Package: tusbd-modules-3.16.0-11-armmp
+Source: tusbd-modules-armmp
+Version: 3.13+3.16+63+deb8u7-roms1+deb8
+Architecture: armhf
+Maintainer: raspberry-roms CI <raspberry-roms@users.noreply.github.com>
+Installed-Size: 156
+Depends: linux-image-3.16.0-11-armmp
+Provides: tusbd-modules
+Section: kernel
+Priority: optional
+Homepage: https://www.incentivespro.com/usb-redirector-linux.html
+Description: module tusbd de USB Redirector pour Linux 3.16.0-11-armmp
+ Module noyau tusbd de USB Redirector for Linux 3.13, précompilé pour le
+ noyau 3.16.0-11-armmp (en-têtes 3.16+63+deb8u7), en mode serveur. Tant qu'il est installé,
+ tusbd-dkms ne compile pas tusbd pour ce noyau ; tusbd-dkms reste le repli
+ pour les autres noyaux, et pour celui-ci si ce paquet est retiré.
+Filename: pool/main/t/tusbd-modules-armmp/tusbd-modules-3.16.0-11-armmp_3.13+3.16+63+deb8u7-roms1+deb8_armhf.deb
+Size: 28830
+MD5sum: cd5f86bd868453cb5e17acc999a00d5c
+SHA1: 2e2c4360c5b2cad20ae27308bcf1ffd2c0c87536
+SHA256: fbb0bbd615f92dc49b7aa6301ee72ca6aadba27dc09b1526da2f4ee90215fef2
+
+Package: tusbd-modules-armmp
+Version: 3.13+3.16+63+deb8u7-roms1+deb8
+Architecture: armhf
+Maintainer: raspberry-roms CI <raspberry-roms@users.noreply.github.com>
+Installed-Size: 24
+Depends: tusbd-modules-3.16.0-11-armmp (= 3.13+3.16+63+deb8u7-roms1+deb8)
+Section: kernel
+Priority: optional
+Homepage: https://www.incentivespro.com/usb-redirector-linux.html
+Description: module tusbd de USB Redirector pour le dernier noyau armmp
+ Méta-paquet : installe le module tusbd précompilé pour le dernier noyau
+ armmp (debian), actuellement 3.16.0-11-armmp, et suit les noyaux suivants (comme
+ linux-image-armmp).
+Filename: pool/main/t/tusbd-modules-armmp/tusbd-modules-armmp_3.13+3.16+63+deb8u7-roms1+deb8_armhf.deb
+Size: 1330
+MD5sum: c8df968e1b50ac9001f4f7aab495785b
+SHA1: 134b6014c6629f18094d162bb1375cd685a34ab9
+SHA256: 2689507e359cda6a0f85e945964dc2fc6543198f24771ab51ca4520ab98ab43d
+
+Package: usb-redirector
+Version: 3.13-roms1+deb8
+Architecture: armhf
+Maintainer: raspberry-roms CI <raspberry-roms@users.noreply.github.com>
+Installed-Size: 2254
+Depends: libc6 (>= 2.7), libgcc1 (>= 1:4.4.0), libstdc++6 (>= 4.6), psmisc, kmod, tusbd-dkms (= 3.13-roms1+deb8) | tusbd-modules
+Section: non-free/net
+Priority: optional
+Homepage: https://www.incentivespro.com/usb-redirector-linux.html
+Description: USB Redirector for Linux (Incentives Pro), mode serveur
+ Partage des périphériques USB du poste vers la session RDP (canal usbrdr
+ de FreeRDP 2, client USB Redirector sous Windows).
+ .
+ Programmes usbsrv et usbsrvd (usbsrvd = usbsrvd-srv, mode serveur), unité
+ systemd usbsrvd.service (port TCP 32032, partage manuel).
+ Logiciel propriétaire d'Incentives Pro (voir /usr/share/doc/usb-redirector).
+Filename: pool/main/u/usb-redirector/usb-redirector_3.13-roms1+deb8_armhf.deb
+Size: 269534
+MD5sum: e43481b99d9d12663b393fef7f59bef9
+SHA1: 34b3de9677c8bf3c4846dd757ad89101ee6d66e2
+SHA256: e1b0bf34043e7d358f1e1cbf3fc7ebddb9262e80475e47da13b192615ec036e2
+
+Package: winpr-utils
+Source: freerdp2
+Version: 2.11.8-roms1+deb8
+Architecture: armhf
+Maintainer: Debian Remote Maintainers <debian-remote@lists.debian.org>
+Installed-Size: 187
+Depends: libc6 (>= 2.4), libwinpr-tools2-2 (= 2.11.8-roms1+deb8), libwinpr2-2 (>= 2.0.0~git20160317.1.75ae3f5+dfsg1)
+Section: utils
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.freerdp.com/
+Description: Windows Portable Runtime library command line utilities
+ WinPR is a spin-off project of FreeRDP which aims at providing a portable
+ implementation of important portions of the Windows API. Just like FreeRDP,
+ WinPR is released under the Apache license. Unlike Wine, WinPR does not provide
+ binary compatibility, and does not require applications to be built for
+ Windows. Instead, WinPR provides API compatibility for applications targeting
+ non-Windows environments. When on Windows, the original native API is being
+ used instead of the equivalent WinPR implementation, without having to modify
+ the code using it.
+ .
+ This package contains WinPR command line utils (winpr-hash, winpr-makecert).
+Filename: pool/main/f/freerdp2/winpr-utils_2.11.8-roms1+deb8_armhf.deb
+Size: 44614
+MD5sum: fb9eb3fc4c5dcac0bca04e7a9fb02dee
+SHA1: b1375955496f1ff2c04cbec7ca31d82da41651bf
+SHA256: 193dd09d8624c08c76a3c6195090b7246691b5a3b4b5ea3746a13f340b3a3692
